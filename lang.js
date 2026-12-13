@@ -3385,9 +3385,10 @@ window.LANG_SK = {
     }
     v.before(box);
     const st = document.createElement('style');
-    st.textContent = '.lang-pick{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:18px 0 4px}' +
-      '.lang-pick button{font:inherit;font-size:15px;padding:6px 12px;border-radius:999px;border:2px solid #f3d9c4;background:#fff;color:#7a5a48;cursor:pointer}' +
-      '.lang-pick button.on{border-color:#e98fb0;background:#ffe3ee;font-weight:700}';
+    st.textContent = '.lang-pick{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:18px 0 4px}' +
+      '.lang-pick button{font:inherit;font-size:15px;padding:7px 10px;border-radius:14px;white-space:nowrap;border:none;background:var(--card);color:var(--ink);cursor:pointer;' +
+      'box-shadow:0 0 0 1.5px var(--key-edge),0 3px 0 var(--shadow)}' +
+      '.lang-pick button.on{box-shadow:0 0 0 3px var(--ink),0 3px 0 var(--shadow);font-weight:700}';
     document.head.appendChild(st);
   });
   if (lang === 'nl') return;

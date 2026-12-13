@@ -14316,7 +14316,7 @@
 
   // Every screen's back / stop button moves from the bottom to the top left (same button, same click and hold)
   document.querySelectorAll('main > section').forEach(sec => {
-    const backs = [...sec.children].filter(c => c.classList.contains('back'));
+    const backs = [...sec.children].filter(c => c.classList.contains('back') && c.id !== 'changeName');   // 'Ik ben iemand anders' is no back button
     if (!backs.length) return;
     const bar = document.createElement('div'); bar.className = 'topback';
     bar.append(...backs); sec.prepend(bar);
