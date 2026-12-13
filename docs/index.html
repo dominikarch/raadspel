@@ -521,6 +521,8 @@ window.LANG_TEXTS = [
   ["speelt iemand een kaart tegen jou? Tik op Tegen! en die kaart telt niet.", "ktoś zagrywa kartę przeciw tobie? Stuknij Kontra! i ta karta się nie liczy.", "someone plays a card against you? Tap Block! and that card doesn't count."],
 
   // --- Cijferen ---
+  ["📖 Uitleg", "📖 Wyjaśnienie", "📖 Explanation"],
+  ["Uitleg", "Wyjaśnienie", "Explanation"],
   ["Goed! {0} − {1} = {2}. Je leende 10 van links: kijk naar het doorgestreepte cijfer.", "Dobrze! {0} − {1} = {2}. Pożyczyłaś/eś 10 z lewej: zobacz przekreśloną cyfrę.", "Good! {0} − {1} = {2}. You borrowed 10 from the left: look at the crossed-out digit."],
   ["💡 Schrijf eerst een 0: je rekent nu met de {0}.", "💡 Najpierw napisz 0: teraz liczysz z cyfrą {0}.", "💡 First write a 0: now you work with the {0}."],
   ["➕ Drie getallen", "➕ Trzy liczby", "➕ Three numbers"],
@@ -1619,6 +1621,8 @@ window.LANG_TEXTS = [
 
 // Slovak (for Lily's Slovak grandmother), as a list from each Dutch text to its Slovak one; a text missing here shows in English.
 window.LANG_SK = {
+"📖 Uitleg": "📖 Vysvetlenie",
+"Uitleg": "Vysvetlenie",
 "Goed! {0} − {1} = {2}. Je leende 10 van links: kijk naar het doorgestreepte cijfer.": "Dobre! {0} − {1} = {2}. Požičal/a si 10 zľava: pozri sa na prečiarknutú číslicu.",
 "💡 Schrijf eerst een 0: je rekent nu met de {0}.": "💡 Najprv napíš 0: teraz počítaš s {0}.",
 "➕ Drie getallen": "➕ Tri čísla",
@@ -11978,6 +11982,15 @@ window.HELP_UI = {"nl": {"rules": "📖 Zo speel je", "tips": "💡 Tips", "clos
   .cf-divsum { font-size: 1.2rem; } .cf-bites { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; }
   .cf-staart { font-family: ui-monospace, Menlo, monospace; font-size: 1.7rem; font-weight: 700; text-align: left; display: inline-block; margin: 6px auto; }
   .st-line { white-space: pre; line-height: 1.35; } .st-line.under { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 5px; }
+  .cf-tut { display: flex; gap: 8px; align-items: flex-start; margin: 4px 0 8px; }
+  .cf-tut img { width: 84px; height: 84px; border-radius: 50%; object-fit: cover; border: 3px solid #fff; box-shadow: 0 2px 6px rgba(0,0,0,.2); flex: none; }
+  .cf-tut img.hop { animation: cfHop .5s ease-out; }
+  .cf-bubble { position: relative; flex: 1; background: #fff3bf; border-radius: 16px; padding: 10px 12px; text-align: left; }
+  .cf-bubble::before { content: ''; position: absolute; left: -10px; top: 26px; border: 10px solid transparent; border-right-color: #fff3bf; border-left: 0; }
+  .cf-bubble p { margin: 0 0 8px; font-size: 1.15rem; font-weight: 600; line-height: 1.3; }
+  .cf-tutbtns { display: flex; gap: 6px; justify-content: flex-end; align-items: center; flex-wrap: wrap; }
+  .cf-tutbtns .again { margin: 0; padding: 8px 16px; font-size: 1.05rem; width: auto; }
+  .cf-tutbtns .ts-btn { margin: 0; }
   .cf-winpic { width: 100%; border-radius: 14px; margin: 6px 0; }
   .cf-levels { display: grid; grid-template-columns: 1fr; gap: 6px; margin: 6px 0 14px; }
   .cf-lv { border: none; border-radius: 12px; background: var(--key); font: inherit; font-size: 1.05rem; font-weight: 700; color: var(--ink); padding: 10px 12px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
@@ -12037,7 +12050,7 @@ window.HELP_UI = {"nl": {"rules": "📖 Zo speel je", "tips": "💡 Tips", "clos
       <button class="level w2" id="goTogether">👫 Samen spelen<small>Met een vriend op een ander apparaat</small></button>
     </div>
     <button class="back" id="changeName" hidden>Ik ben iemand anders</button>
-    <p class="version" id="version">versie 13-12 10.26</p>
+    <p class="version" id="version">versie 13-12 10.52</p>
   </section>
 
   <!-- Naam -->
@@ -13077,12 +13090,14 @@ window.HELP_UI = {"nl": {"rules": "📖 Zo speel je", "tips": "💡 Tips", "clos
       <div class="cf-duobar" id="cfDuoBar" hidden></div>
       <div class="cf-top"><img class="cf-buddy" id="cfBuddy" alt=""><div class="cf-secret" id="cfSecret"></div></div>
       <div id="cfAsk" hidden></div>
+      <div class="cf-tut" id="cfTut" hidden data-notr="1"><img id="cfTutImg" alt=""><div class="cf-bubble"><p id="cfTutText" data-notr="1"></p>
+        <div class="cf-tutbtns"><button class="ts-btn" id="cfTutAgain" data-notr="1">🔊</button><button class="ts-btn" id="cfTutSkip">Overslaan</button><button class="again" id="cfTutNext" data-notr="1"></button></div></div></div>
       <div id="cfBoard"></div>
       <div id="cfBuild" hidden></div>
       <p class="ttt-status" id="cfMsg"></p>
       <div class="cf-type" id="cfType" hidden><b></b><button data-k="del">⌫</button><button data-k="ok">✔</button></div>
       <div class="cf-pad" id="cfPad"><button data-digit="1">1</button><button data-digit="2">2</button><button data-digit="3">3</button><button data-digit="4">4</button><button data-digit="5">5</button><button data-digit="6">6</button><button data-digit="7">7</button><button data-digit="8">8</button><button data-digit="9">9</button><button data-digit="0">0</button></div>
-      <div class="up-tools"><button class="ts-btn" id="cfHint">💡 Hulp</button></div>
+      <div class="up-tools"><button class="ts-btn" id="cfHint">💡 Hulp</button><button class="ts-btn" id="cfTutBtn" hidden>📖 Uitleg</button></div>
       <div class="up-win" id="cfWin" hidden><b id="cfWinStars"></b><img class="cf-winpic" id="cfWinPic" alt=""><p>10 sommen klaar!</p><button class="again" id="cfNextLv">Volgende level ➡️</button><button class="ts-btn" id="cfToMenu">📋 Levels</button></div>
     </div>
     <button class="back" id="cfBack">← Levels</button>
@@ -24475,6 +24490,9 @@ window.HELP_UI = {"nl": {"rules": "📖 Zo speel je", "tips": "💡 Tips", "clos
     $('cfWin').hidden = true;
     cfSecretDraw(); cfMood('happy');
     show('cijfer');
+    const tut = cfTutFor(track, n);
+    $('cfTutBtn').hidden = !tut;
+    if (tut && !cfTutSeen()[tut]) return cfTutStart(tut);
     cfNext();
   }
   function cfNext() {
@@ -24580,8 +24598,10 @@ window.HELP_UI = {"nl": {"rules": "📖 Zo speel je", "tips": "💡 Tips", "clos
     cfDraw(); cfDuoProgress();
   }
   function cfSolved() {
-    cf.done = true; cfDraw(); blip(900); setTimeout(() => blip(1200), 120); cfUncover();
+    cf.done = true; cfDraw(); blip(900); setTimeout(() => blip(1200), 120);
     $('cfMsg').textContent = `🎉 ${cf.sum.a} ${cf.sum.op} ${cf.sum.b} = ${cf.sum.res}`;
+    if (cf.demo) return;
+    cfUncover();
     if (cf.duo) return cfDuoSolved();
     setTimeout(cfAfter, 1300);
   }
@@ -24611,10 +24631,10 @@ window.HELP_UI = {"nl": {"rules": "📖 Zo speel je", "tips": "💡 Tips", "clos
   }
 
   // --- Getallen bouwen: blocks (duizend, honderd, tien, een) ↔ the number ---
-  function cfBuildStart() {
-    const places = CF_LEVELS.build[cf.n][1], max = 10 ** places - 1, target = cfRand(10 ** (places - 1), max);
-    cf.sum = null; cf.done = false;
-    cf.build = { places, target, have: Array(places).fill(0), way: Math.random() < .5 ? 'blocks' : 'type', typed: '' };
+  function cfBuildStart(fixed) {
+    const places = fixed ? String(fixed).length : CF_LEVELS.build[cf.n][1], max = 10 ** places - 1, target = fixed || cfRand(10 ** (places - 1), max);
+    cf.sum = null; cf.done = false; cf.g = null; cf.dv = null;
+    cf.build = { places, target, have: Array(places).fill(0), way: fixed || Math.random() < .5 ? 'blocks' : 'type', typed: '' };
     if (cf.build.way === 'type') cf.build.have = cfDigits(target, places).map(d => d || 0);
     cfBuildDraw();
   }
@@ -24633,7 +24653,7 @@ window.HELP_UI = {"nl": {"rules": "📖 Zo speel je", "tips": "💡 Tips", "clos
   }
   function cfBuildCheck() {
     const B = cf.build, got = B.have.reduce((s, n, p) => s + n * 10 ** p, 0);
-    if (got === B.target) { blip(900); cfSay(`🎉 ${B.target}!`); cf.build = null; cfMood('happy'); cfUncover(); return setTimeout(cfAfter, 900); }
+    if (got === B.target) { blip(900); cfSay(`🎉 ${B.target}!`); cfMood('happy'); if (cf.demo) return; cf.build = null; cfUncover(); return setTimeout(cfAfter, 900); }
     cf.miss++; blip(180); cfMood('think', 2200);
     cfSay(got < B.target ? `Dat is ${got}. Je hebt nog wat te weinig.` : `Dat is ${got}. Dat is te veel.`);
   }
@@ -24652,10 +24672,10 @@ window.HELP_UI = {"nl": {"rules": "📖 Zo speel je", "tips": "💡 Tips", "clos
     }
   }
 
-  $('cfPad').addEventListener('click', e => { const b = e.target.closest('[data-digit]'); if (!b) return; const d = Number(b.dataset.digit); if (cf.build) cfType(d); else if (cf.dv) cfDivDigit(d); else if (cf.g) cfgDigit(d); else cfDigit(d); });
+  $('cfPad').addEventListener('click', e => { const b = e.target.closest('[data-digit]'); if (!b || cf.demo) return; const d = Number(b.dataset.digit); if (cf.build) cfType(d); else if (cf.dv) cfDivDigit(d); else if (cf.g) cfgDigit(d); else cfDigit(d); });
   $('cfType').addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (!b || !cf.dv) return; if (b.dataset.k === 'del') { cf.dv.typed = cf.dv.typed.slice(0, -1); cfDivDraw(); } else cfDivEnter(); });
-  $('cfBoard').addEventListener('click', e => { const b = e.target.closest('[data-bite]'); if (b) return cfDivBite(Number(b.dataset.bite)); if (e.target.closest('#cfDown')) cfDivDown(); });
-  $('cfBoard').addEventListener('click', e => { const c = e.target.closest('.cf-c.tap'); if (c) cfBorrow(Number(c.dataset.col)); });
+  $('cfBoard').addEventListener('click', e => { if (cf.demo) return; const b = e.target.closest('[data-bite]'); if (b) return cfDivBite(Number(b.dataset.bite)); if (e.target.closest('#cfDown')) cfDivDown(); });
+  $('cfBoard').addEventListener('click', e => { const c = e.target.closest('.cf-c.tap'); if (c && !cf.demo) cfBorrow(Number(c.dataset.col)); });
   $('cfBuild').addEventListener('click', e => {
     const b = e.target.closest('[data-p]');
     if (b) { const B = cf.build, p = Number(b.dataset.p); B.have[p] = Math.max(0, Math.min(9, B.have[p] + Number(b.dataset.d))); blip(500); return cfBuildDraw(); }
@@ -24766,8 +24786,10 @@ window.HELP_UI = {"nl": {"rules": "📖 Zo speel je", "tips": "💡 Tips", "clos
     cfgDraw();
   }
   function cfgSolved() {
-    cf.done = true; cfgDraw(); blip(900); setTimeout(() => blip(1200), 120); cfUncover();
+    cf.done = true; cfgDraw(); blip(900); setTimeout(() => blip(1200), 120);
     cfSay(`🎉 ${cf.g.title} = ${cf.g.res}`);
+    if (cf.demo) return;
+    cfUncover();
     if (cf.duo) return cfDuoSolved();
     setTimeout(cfAfter, 1400);
   }
@@ -24871,8 +24893,10 @@ window.HELP_UI = {"nl": {"rules": "📖 Zo speel je", "tips": "💡 Tips", "clos
   }
   function cfDivSolved() {
     const D = cf.dv;
-    cf.done = true; cfDivDraw(); blip(900); setTimeout(() => blip(1200), 120); cfUncover();
+    cf.done = true; cfDivDraw(); blip(900); setTimeout(() => blip(1200), 120);
     cfSay(`🎉 ${D.a} : ${D.d} = ${D.q}${D.r ? ` rest ${D.r}` : ''}`);
+    if (cf.demo) return;
+    cfUncover();
     if (cf.duo) return cfDuoSolved();
     setTimeout(cfAfter, 1800);
   }
@@ -24889,6 +24913,72 @@ window.HELP_UI = {"nl": {"rules": "📖 Zo speel je", "tips": "💡 Tips", "clos
     if (D.phase === 'diff') return cfSay(`💡 ${D.cur} − ${D.prod} = ${D.cur - D.prod}`);
     if (D.phase === 'down') return cfSay('💡 Tik op de knop met het pijltje.');
   }
+
+
+  // ----- 📖 The tutorials: before a level with a new trick, the reken-maatje shows it on an example sum, step by step,
+  // and says it (ElevenLabs voices, one per animal and language: tut/<lang>/<animal>/<key>-<step>.mp3). Lily taps
+  // "Verder" for each step; then "Nu jij!" starts the level. The texts and actions are made by tut/tutorials.py.
+  const CF_TUTS = {"build": {"at": ["build", 0], "spec": {"build": 47}, "steps": [{"t": {"nl": "Een getal bouw je uit tienen en enen.", "pl": "Liczbę budujesz z dziesiątek i jedności.", "en": "You build a number from tens and ones.", "sk": "Číslo postavíš z desiatok a jednotiek."}, "a": []}, {"t": {"nl": "Bij 47 pak je 4 tienen…", "pl": "Dla 47 bierzesz 4 dziesiątki…", "en": "For 47 you take 4 tens…", "sk": "Pre 47 vezmeš 4 desiatky…"}, "a": [{"b": [1, 4]}]}, {"t": {"nl": "…en 7 enen. Samen is dat 47!", "pl": "…i 7 jedności. Razem to 47!", "en": "…and 7 ones. Together that makes 47!", "sk": "…a 7 jednotiek. Spolu je to 47!"}, "a": [{"b": [0, 7]}, {"check": 1}]}]}, "carry": {"at": ["add", 1], "spec": {"op": "+", "a": 38, "b": 47}, "steps": [{"t": {"nl": "We beginnen altijd rechts, bij de enen.", "pl": "Zawsze zaczynamy od prawej, od jedności.", "en": "We always start on the right, with the ones.", "sk": "Vždy začíname vpravo, pri jednotkách."}, "a": []}, {"t": {"nl": "8 plus 7 is 15. We schrijven de 5.", "pl": "8 plus 7 to 15. Piszemy 5.", "en": "8 plus 7 is 15. We write the 5.", "sk": "8 plus 7 je 15. Píšeme 5."}, "a": [{"d": 5}]}, {"t": {"nl": "De 1 is een tiental: die zetten we boven de tienen.", "pl": "Ta 1 to dziesiątka: piszemy ją nad dziesiątkami.", "en": "The 1 is a ten: we put it above the tens.", "sk": "Tá 1 je desiatka: dáme ju nad desiatky."}, "a": [{"d": 1}]}, {"t": {"nl": "3 plus 4 plus 1 is 8. Klaar: 85!", "pl": "3 plus 4 plus 1 to 8. Wynik: 85!", "en": "3 plus 4 plus 1 is 8. Done: 85!", "sk": "3 plus 4 plus 1 je 8. Hotovo: 85!"}, "a": [{"d": 8}]}]}, "borrow": {"at": ["sub", 1], "spec": {"op": "−", "a": 52, "b": 27}, "steps": [{"t": {"nl": "Bij min begin je ook rechts.", "pl": "Przy odejmowaniu też zaczynasz od prawej.", "en": "With minus you also start on the right.", "sk": "Pri mínus tiež začínaš vpravo."}, "a": []}, {"t": {"nl": "2 min 7 kan niet. We lenen een tiental van de 5.", "pl": "2 minus 7 się nie da. Pożyczamy dziesiątkę od 5.", "en": "2 minus 7 doesn't work. We borrow a ten from the 5.", "sk": "2 mínus 7 nejde. Požičiame si desiatku od 5."}, "a": [{"borrow": 1}]}, {"t": {"nl": "Nu is het 12 min 7: dat is 5.", "pl": "Teraz 12 minus 7: to 5.", "en": "Now it's 12 minus 7: that's 5.", "sk": "Teraz je to 12 mínus 7: to je 5."}, "a": [{"d": 5}]}, {"t": {"nl": "De 5 werd een 4. 4 min 2 is 2. Klaar: 25!", "pl": "Z 5 zrobiło się 4. 4 minus 2 to 2. Wynik: 25!", "en": "The 5 became a 4. 4 minus 2 is 2. Done: 25!", "sk": "Z 5 je 4. 4 mínus 2 sú 2. Hotovo: 25!"}, "a": [{"d": 2}]}]}, "borrow0": {"at": ["sub", 3], "spec": {"op": "−", "a": 402, "b": 157}, "steps": [{"t": {"nl": "2 min 7 kan niet, en ernaast staat een 0.", "pl": "2 minus 7 się nie da, a obok stoi 0.", "en": "2 minus 7 doesn't work, and next to it is a 0.", "sk": "2 mínus 7 nejde a vedľa je 0."}, "a": []}, {"t": {"nl": "Dan lenen we van de 4. De 0 wordt 10, en meteen 9.", "pl": "Pożyczamy więc od 4. Z 0 robi się 10, a zaraz 9.", "en": "So we borrow from the 4. The 0 becomes 10, then 9.", "sk": "Požičiame si od 4. Z 0 je 10 a hneď 9."}, "a": [{"borrow": 2}]}, {"t": {"nl": "12 min 7 is 5. 9 min 5 is 4.", "pl": "12 minus 7 to 5. 9 minus 5 to 4.", "en": "12 minus 7 is 5. 9 minus 5 is 4.", "sk": "12 mínus 7 je 5. 9 mínus 5 sú 4."}, "a": [{"d": 5}, {"d": 4}]}, {"t": {"nl": "3 min 1 is 2. Klaar: 245!", "pl": "3 minus 1 to 2. Wynik: 245!", "en": "3 minus 1 is 2. Done: 245!", "sk": "3 mínus 1 sú 2. Hotovo: 245!"}, "a": [{"d": 2}]}]}, "times": {"at": ["mul", 0], "spec": {"op": "×", "a": 46, "b": 3}, "steps": [{"t": {"nl": "Bij keer begin je ook rechts. 3 keer 6 is 18.", "pl": "Przy mnożeniu też zaczynasz od prawej. 3 razy 6 to 18.", "en": "With times you also start on the right. 3 times 6 is 18.", "sk": "Pri násobení tiež začínaš vpravo. 3 krát 6 je 18."}, "a": []}, {"t": {"nl": "Schrijf de 8 en onthoud de 1.", "pl": "Piszemy 8, a 1 przenosimy.", "en": "Write the 8 and carry the 1.", "sk": "Píšeme 8 a 1 prenesieme."}, "a": [{"d": 8}, {"d": 1}]}, {"t": {"nl": "3 keer 4 is 12, plus 1 is 13.", "pl": "3 razy 4 to 12, plus 1 to 13.", "en": "3 times 4 is 12, plus 1 is 13.", "sk": "3 krát 4 je 12, plus 1 je 13."}, "a": []}, {"t": {"nl": "Schrijf 3, en de 1 ervoor. Klaar: 138!", "pl": "Piszemy 3, a 1 przed nią. Wynik: 138!", "en": "Write 3, and the 1 in front. Done: 138!", "sk": "Píšeme 3 a 1 pred ňu. Hotovo: 138!"}, "a": [{"d": 3}, {"d": 1}]}]}, "rows": {"at": ["mul", 4], "spec": {"op": "×", "a": 23, "b": 14}, "steps": [{"t": {"nl": "Eerst keer de 4: 4 keer 23 is 92.", "pl": "Najpierw razy 4: 4 razy 23 to 92.", "en": "First times the 4: 4 times 23 is 92.", "sk": "Najprv krát 4: 4 krát 23 je 92."}, "a": [{"d": 2}, {"d": 1}, {"d": 9}]}, {"t": {"nl": "Dan de 1. Die staat bij de tienen, dus eerst een 0.", "pl": "Potem 1. Stoi przy dziesiątkach, więc najpierw 0.", "en": "Then the 1. It's with the tens, so first a 0.", "sk": "Potom 1. Je pri desiatkach, preto najprv 0."}, "a": [{"d": 0}]}, {"t": {"nl": "1 keer 23 is 23.", "pl": "1 razy 23 to 23.", "en": "1 times 23 is 23.", "sk": "1 krát 23 je 23."}, "a": [{"d": 3}, {"d": 2}]}, {"t": {"nl": "Tel de rijen op: 92 plus 230 is 322!", "pl": "Dodaj wiersze: 92 plus 230 to 322!", "en": "Add the rows: 92 plus 230 is 322!", "sk": "Sčítaj riadky: 92 plus 230 je 322!"}, "a": [{"d": 2}, {"d": 2}, {"d": 1}, {"d": 3}]}]}, "happen": {"at": ["div", 0], "spec": {"div": "happen", "a": 96, "d": 4}, "steps": [{"t": {"nl": "Delen is eerlijk verdelen. Hoe vaak past 4 in 96?", "pl": "Dzielenie to sprawiedliwe rozdzielanie. Ile razy 4 mieści się w 96?", "en": "Dividing is sharing fairly. How many times does 4 go into 96?", "sk": "Delenie je spravodlivé rozdeľovanie. Koľkokrát sa 4 zmestí do 96?"}, "a": []}, {"t": {"nl": "Een grote hap: 20 keer 4 is 80. Er blijft 16 over.", "pl": "Duży kawałek: 20 razy 4 to 80. Zostaje 16.", "en": "A big chunk: 20 times 4 is 80. 16 is left.", "sk": "Veľký kúsok: 20 krát 4 je 80. Zostane 16."}, "a": [{"bite": 20}, {"type": 80}, {"type": 16}]}, {"t": {"nl": "Nog een hap: 4 keer 4 is 16. Er blijft niets over.", "pl": "Jeszcze kawałek: 4 razy 4 to 16. Nic nie zostaje.", "en": "One more chunk: 4 times 4 is 16. Nothing is left.", "sk": "Ešte kúsok: 4 krát 4 je 16. Nič nezostane."}, "a": [{"bite": 4}, {"type": 16}, {"type": 0}]}, {"t": {"nl": "Tel de happen op: 20 plus 4 is 24!", "pl": "Dodaj kawałki: 20 plus 4 to 24!", "en": "Add up the chunks: 20 plus 4 is 24!", "sk": "Sčítaj kúsky: 20 plus 4 je 24!"}, "a": [{"type": 24}]}]}, "staart": {"at": ["div", 3], "spec": {"div": "staart", "a": 174, "d": 3}, "steps": [{"t": {"nl": "Hoe vaak past 3 in 17? 5 keer.", "pl": "Ile razy 3 mieści się w 17? 5 razy.", "en": "How many times does 3 go into 17? 5 times.", "sk": "Koľkokrát sa 3 zmestí do 17? 5-krát."}, "a": [{"d": 5}]}, {"t": {"nl": "5 keer 3 is 15. 17 min 15 is 2.", "pl": "5 razy 3 to 15. 17 minus 15 to 2.", "en": "5 times 3 is 15. 17 minus 15 is 2.", "sk": "5 krát 3 je 15. 17 mínus 15 sú 2."}, "a": [{"type": 15}, {"type": 2}]}, {"t": {"nl": "Haal de 4 naar beneden: dan heb je 24.", "pl": "Sprowadź 4 w dół: masz 24.", "en": "Bring the 4 down: now you have 24.", "sk": "Zvez 4 dole: máš 24."}, "a": [{"down": 1}]}, {"t": {"nl": "3 past 8 keer in 24. Klaar: 58!", "pl": "3 mieści się 8 razy w 24. Wynik: 58!", "en": "3 goes into 24 8 times. Done: 58!", "sk": "3 sa zmestí 8-krát do 24. Hotovo: 58!"}, "a": [{"d": 8}, {"type": 24}, {"type": 0}]}]}};
+  const cfTutFor = (track, n) => Object.keys(CF_TUTS).find(k => CF_TUTS[k].at[0] === track && CF_TUTS[k].at[1] === n);
+  const cfTutSeen = () => { try { return JSON.parse(localStorage.getItem('raadspel-cf-tut') || '{}'); } catch (e) { return {}; } };
+  const cfTut = { key: null, i: 0, audio: null, timers: [] };
+  function cfTutStart(key) {
+    Object.assign(cfTut, { key, i: 0 });
+    const T = CF_TUTS[key];
+    cf.demo = true; cf.done = false;
+    if (T.spec.build) { cf.g = null; cf.dv = null; cfBuildStart(T.spec.build); } else cfPlay(T.spec);
+    $('cfTitle').innerHTML = `📖 <span>Uitleg</span>`;
+    $('cfTut').hidden = false; $('cfSecret').hidden = true; $('cfBuddy').hidden = true;
+    cfSay('');
+    cfTutStep();
+  }
+  function cfTutStep() {
+    const T = CF_TUTS[cfTut.key], st = T.steps[cfTut.i], L = helpLang();
+    cfTut.timers.forEach(clearTimeout); cfTut.timers = [];
+    $('cfTutText').textContent = st.t[L] || st.t.nl;
+    $('cfTutImg').src = `maatjes/${cfBuddy}-happy.jpg`;
+    const last = cfTut.i === T.steps.length - 1;
+    $('cfTutNext').textContent = last ? ({ nl: 'Nu jij! ➡️', pl: 'Teraz ty! ➡️', en: 'Your turn! ➡️', sk: 'Teraz ty! ➡️' })[L] : ({ nl: 'Verder ➡️', pl: 'Dalej ➡️', en: 'Next ➡️', sk: 'Ďalej ➡️' })[L];
+    cfTutSay();
+    cfTut.ran = 0;
+    st.a.forEach((a, k) => cfTut.timers.push(setTimeout(() => cfTutRun(k), 1500 + k * 900)));
+  }
+  function cfTutSay() {
+    const L = helpLang();
+    try { if (cfTut.audio) cfTut.audio.pause(); cfTut.audio = new Audio(`tut/${L}/${cfBuddy}/${cfTut.key}-${cfTut.i}.mp3`); cfTut.audio.play().catch(() => {}); } catch (e) {}
+    $('cfTutImg').classList.remove('hop'); void $('cfTutImg').offsetWidth; $('cfTutImg').classList.add('hop');
+  }
+  function cfTutRun(k) {                         // the actions of a step happen in order, each once
+    const acts = CF_TUTS[cfTut.key].steps[cfTut.i].a;
+    while (cfTut.ran <= k && cfTut.ran < acts.length) cfTutAct(acts[cfTut.ran++]);
+  }
+  function cfTutAct(a) {
+    if (a.d !== undefined) { if (cf.dv) cfDivDigit(a.d); else if (cf.g) cfgDigit(a.d); else cfDigit(a.d); }
+    else if (a.b) { cf.build.have[a.b[0]] = a.b[1]; blip(500); cfBuildDraw(); }
+    else if (a.check) cfBuildCheck();
+    else if (a.borrow !== undefined) cfBorrow(a.borrow);
+    else if (a.bite) cfDivBite(a.bite);
+    else if (a.type !== undefined) { cf.dv.typed = String(a.type); cfDivEnter(); }
+    else if (a.down) cfDivDown();
+  }
+  function cfTutNext() {
+    const T = CF_TUTS[cfTut.key];
+    cfTut.timers.forEach(clearTimeout); cfTutRun(T.steps[cfTut.i].a.length - 1);   // what was not shown yet happens now
+    if (cfTut.i < T.steps.length - 1) { cfTut.i++; return cfTutStep(); }
+    cfTutEnd();
+  }
+  function cfTutEnd() {
+    cfTut.timers.forEach(clearTimeout); cfTut.timers = [];
+    try { if (cfTut.audio) cfTut.audio.pause(); } catch (e) {}
+    const seen = cfTutSeen(); seen[cfTut.key] = 1; try { localStorage.setItem('raadspel-cf-tut', JSON.stringify(seen)); } catch (e) {}
+    cf.demo = false; cf.done = false; cf.miss = 0; cf.q = 0; cf.build = null;
+    $('cfTut').hidden = true; $('cfSecret').hidden = false; $('cfBuddy').hidden = false;
+    cfNext();
+  }
+  $('cfTutNext').addEventListener('click', cfTutNext);
+  $('cfTutSkip').addEventListener('click', cfTutEnd);
+  $('cfTutAgain').addEventListener('click', cfTutSay);
+  $('cfTutBtn').addEventListener('click', () => { const k = cfTutFor(cf.track, cf.n); if (k && !cf.duo) cfTutStart(k); });
 
   // ----- 🔢 Cijferen samen (two devices): each picks a reken-maatje; in turn one thinks up a sum for the other, who
   // works it out in columns while the first watches live. 6 rounds (3 each), stars per sum (no mistakes = 3).

@@ -103,6 +103,10 @@ maatjes = sorted(p.name for p in (here / 'maatjes').glob('*.jpg'))
 for name in maatjes:
     shutil.copy(here / 'maatjes' / name, here / 'docs' / 'maatjes' / name)
 
+# The voices of the Cijferen tutorials (not kept offline in advance: they load when played)
+if (here / 'tut').exists():
+    shutil.copytree(here / 'tut', here / 'docs' / 'tut', dirs_exist_ok=True, ignore=shutil.ignore_patterns('*.py', '*.json'))
+
 # The chess piece pictures
 (here / 'docs' / 'pieces').mkdir(exist_ok=True)
 pieces = sorted(p.name for p in (here / 'pieces').glob('*.png'))
