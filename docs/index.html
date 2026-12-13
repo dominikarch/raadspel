@@ -521,6 +521,23 @@ window.LANG_TEXTS = [
   ["speelt iemand een kaart tegen jou? Tik op Tegen! en die kaart telt niet.", "ktoś zagrywa kartę przeciw tobie? Stuknij Kontra! i ta karta się nie liczy.", "someone plays a card against you? Tap Block! and that card doesn't count."],
 
   // --- Cijferen ---
+  ["🔢 Cijferen samen", "🔢 Liczymy razem", "🔢 Column sums together"],
+  ["Geef elkaar sommen onder elkaar", "Dawajcie sobie nawzajem działania pisemne", "Give each other column sums"],
+  ["Bedenk een som voor", "Wymyśl działanie dla:", "Think up a sum for"],
+  ["Stuur ➡️", "Wyślij ➡️", "Send ➡️"],
+  ["⏳ {0} bedenkt een som voor jou…", "⏳ {0} wymyśla dla ciebie działanie…", "⏳ {0} is thinking up a sum for you…"],
+  ["Typ twee getallen van 1 tot 9999.", "Wpisz dwie liczby od 1 do 9999.", "Type two numbers from 1 to 9999."],
+  ["Samen mag het niet meer dan 9999 zijn.", "Razem nie może być więcej niż 9999.", "Together it can't be more than 9999."],
+  ["Bij min moet het bovenste getal het grootste zijn.", "Przy odejmowaniu górna liczba musi być największa.", "With minus, the top number must be the biggest."],
+  ["⏳ {0} rekent…", "⏳ {0} liczy…", "⏳ {0} is working it out…"],
+  ["⏳ {0} rekent… ({1} foutje)", "⏳ {0} liczy… ({1} błąd)", "⏳ {0} is working it out… ({1} mistake)"],
+  ["⏳ {0} rekent… ({1} foutjes)", "⏳ {0} liczy… (błędy: {1})", "⏳ {0} is working it out… ({1} mistakes)"],
+  ["{0} geeft jou een som. Begin rechts!", "{0} daje ci działanie. Zacznij od prawej!", "{0} gives you a sum. Start on the right!"],
+  ["Samen", "Razem", "Together"],
+  ["🏆 Jij hebt de meeste sterren!", "🏆 Masz najwięcej gwiazdek!", "🏆 You have the most stars!"],
+  ["🏆 {0} heeft de meeste sterren!", "🏆 {0} ma najwięcej gwiazdek!", "🏆 {0} has the most stars!"],
+  ["🤝 Evenveel sterren!", "🤝 Tyle samo gwiazdek!", "🤝 The same number of stars!"],
+  ["⏳ Wachten op {0}…", "⏳ Czekamy na: {0}…", "⏳ Waiting for {0}…"],
   ["Kies je reken-maatje", "Wybierz kolegę do liczenia", "Choose your maths buddy"],
   ["Regenboog-cheeta", "Tęczowy gepard", "Rainbow cheetah"],
   ["Witte tijger", "Biały tygrys", "White tiger"],
@@ -1542,6 +1559,23 @@ window.LANG_TEXTS = [
 
 // Slovak (for Lily's Slovak grandmother), as a list from each Dutch text to its Slovak one; a text missing here shows in English.
 window.LANG_SK = {
+"🔢 Cijferen samen": "🔢 Počítame spolu",
+"Geef elkaar sommen onder elkaar": "Dávajte si navzájom písomné príklady",
+"Bedenk een som voor": "Vymysli príklad pre:",
+"Stuur ➡️": "Pošli ➡️",
+"⏳ {0} bedenkt een som voor jou…": "⏳ {0} ti vymýšľa príklad…",
+"Typ twee getallen van 1 tot 9999.": "Napíš dve čísla od 1 do 9999.",
+"Samen mag het niet meer dan 9999 zijn.": "Spolu to nesmie byť viac ako 9999.",
+"Bij min moet het bovenste getal het grootste zijn.": "Pri mínus musí byť horné číslo najväčšie.",
+"⏳ {0} rekent…": "⏳ {0} počíta…",
+"⏳ {0} rekent… ({1} foutje)": "⏳ {0} počíta… ({1} chyba)",
+"⏳ {0} rekent… ({1} foutjes)": "⏳ {0} počíta… (chyby: {1})",
+"{0} geeft jou een som. Begin rechts!": "{0} ti dáva príklad. Začni vpravo!",
+"Samen": "Spolu",
+"🏆 Jij hebt de meeste sterren!": "🏆 Máš najviac hviezdičiek!",
+"🏆 {0} heeft de meeste sterren!": "🏆 {0} má najviac hviezdičiek!",
+"🤝 Evenveel sterren!": "🤝 Rovnako hviezdičiek!",
+"⏳ Wachten op {0}…": "⏳ Čakáme na: {0}…",
 "Kies je reken-maatje": "Vyber si kamaráta na počítanie",
 "Regenboog-cheeta": "Dúhový gepard",
 "Witte tijger": "Biely tiger",
@@ -11759,6 +11793,12 @@ window.HELP_UI = {"nl": {"rules": "📖 Zo speel je", "tips": "💡 Tips", "clos
   .cf-secret { width: 150px; aspect-ratio: 4 / 3; border-radius: 10px; background: #ddd center / cover; display: grid; grid-template-columns: repeat(5, 1fr); grid-template-rows: repeat(2, 1fr); overflow: hidden; }
   .cf-secret i { background: #b197fc; border: 1px solid #fff; transition: opacity .6s; } .cf-secret i:nth-child(odd) { background: #9775fa; }
   .cf-secret i.open { opacity: 0; }
+  .cf-duobar { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-size: 1rem; margin-bottom: 6px; }
+  .cf-duobar img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; vertical-align: middle; margin: 0 4px; }
+  .cf-askrow { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 8px 0; }
+  .cf-askrow input { width: 5.2em; font: inherit; font-size: 1.8rem; font-weight: 700; text-align: center; padding: 6px; border: 3px solid var(--key); border-radius: 12px; }
+  .cf-ops { display: flex; flex-direction: column; gap: 4px; } .cf-ops .ts-btn { margin: 0; min-width: 48px; } .cf-ops .ts-btn.on { background: #ffd23f; }
+  .cf-duoend { display: flex; justify-content: center; gap: 10px; } .cf-duoend img { width: 120px; height: 120px; border-radius: 16px; object-fit: cover; }
   .cf-winpic { width: 100%; border-radius: 14px; margin: 6px 0; }
   .cf-levels { display: grid; grid-template-columns: 1fr; gap: 6px; margin: 6px 0 14px; }
   .cf-lv { border: none; border-radius: 12px; background: var(--key); font: inherit; font-size: 1.05rem; font-weight: 700; color: var(--ink); padding: 10px 12px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
@@ -11818,7 +11858,7 @@ window.HELP_UI = {"nl": {"rules": "📖 Zo speel je", "tips": "💡 Tips", "clos
       <button class="level w2" id="goTogether">👫 Samen spelen<small>Met een vriend op een ander apparaat</small></button>
     </div>
     <button class="back" id="changeName" hidden>Ik ben iemand anders</button>
-    <p class="version" id="version">versie 13-12 09.55</p>
+    <p class="version" id="version">versie 13-12 09.59</p>
   </section>
 
   <!-- Naam -->
@@ -11948,6 +11988,7 @@ window.HELP_UI = {"nl": {"rules": "📖 Zo speel je", "tips": "💡 Tips", "clos
         <button class="level l2" id="lobbyTfive">🎯 3-5-8<small>Het slagenspel voor 3</small></button>
         <button class="level w2" id="lobbyTysiac">🃏 Tysiąc<small>Het Poolse kaartspel, met 3 of 4</small></button>
         <button class="level l4" id="lobbyKleur">🦇 Spookkaarten<small>Wie is als eerste al zijn kaarten kwijt?</small></button>
+        <button class="level l3" id="lobbyCijfer">🔢 Cijferen samen<small>Geef elkaar sommen onder elkaar</small></button>
         <button class="level l3" id="lobbyLily">👑 Lily kan alles<small>Vijf wedstrijden: wie is de beste?</small></button>
         <button class="level w1" id="lobbyGravity">🐶 Gravity Run<small>Wie komt het verst?</small></button>
         <button class="level l4" id="lobbyGwint">🗡️ Gwint<small>Het grote kaartspel, wie wint 2 rondes?</small></button>
@@ -12852,7 +12893,9 @@ window.HELP_UI = {"nl": {"rules": "📖 Zo speel je", "tips": "💡 Tips", "clos
   <section id="cijfer" class="hidden">
     <div class="card">
       <p class="who" id="cfTitle"></p>
+      <div class="cf-duobar" id="cfDuoBar" hidden></div>
       <div class="cf-top"><img class="cf-buddy" id="cfBuddy" alt=""><div class="cf-secret" id="cfSecret"></div></div>
+      <div id="cfAsk" hidden></div>
       <div id="cfBoard"></div>
       <div id="cfBuild" hidden></div>
       <p class="ttt-status" id="cfMsg"></p>
@@ -13618,9 +13661,9 @@ window.HELP_UI = {"nl": {"rules": "📖 Zo speel je", "tips": "💡 Tips", "clos
     if (m.type === 'start' && roundHider !== myId) startGuessing(m.max);
     if (m.type === 'guess') onGuess(m.n);
     if (m.type === 'answer' && screen === 'game') answer(m.n, m.result, m.secret);
-    if (m.type === 'lobby' && ['win', 'roles', 'tttSetup', 'ttt', 'shipsLevel', 'shipsPlace', 'shipsPlay', 'bricksLevel', 'bricks', 'snakeLevel', 'snake', 'gravity', 'crash', 'dam', 'pongLevel', 'pong', 'chessSetup', 'chess', 'poolLevel', 'pool', 'rummiSetup', 'rummi', 'moleLevel', 'mole', 'wirusSetup', 'wirus', 'batLevel', 'bat', 'lingoLevel', 'lingo', 'memorySetup', 'memory', 'gwintMenu', 'gwintDeck', 'gwint', 'dreidelSetup', 'dreidel', 'dominik', 'kkSetup', 'kk', 'tysiacSetup', 'tysiac', 'sbSetup', 'spookbom', 'tfSetup', 'tfive', 'funSetup', 'fun', 'pjSetup', 'pakjes', 'dakrace'].includes(screen)) toLobby();
+    if (m.type === 'lobby' && ['win', 'roles', 'tttSetup', 'ttt', 'shipsLevel', 'shipsPlace', 'shipsPlay', 'bricksLevel', 'bricks', 'snakeLevel', 'snake', 'gravity', 'crash', 'dam', 'pongLevel', 'pong', 'chessSetup', 'chess', 'poolLevel', 'pool', 'rummiSetup', 'rummi', 'moleLevel', 'mole', 'wirusSetup', 'wirus', 'batLevel', 'bat', 'lingoLevel', 'lingo', 'memorySetup', 'memory', 'gwintMenu', 'gwintDeck', 'gwint', 'dreidelSetup', 'dreidel', 'dominik', 'kkSetup', 'kk', 'tysiacSetup', 'tysiac', 'sbSetup', 'spookbom', 'tfSetup', 'tfive', 'funSetup', 'fun', 'pjSetup', 'pakjes', 'dakrace', 'cijfer'].includes(screen)) toLobby();
     if (m.type === 'pick' && m.game === 'ships' && screen === 'shipsLevel') shipsLevelPicked(m.size);
-    if (m.type === 'pick' && screen === 'lobby') m.game === 'guess' ? toRoles() : m.game === 'ships' ? shipsLevelPicked(m.size) : m.game === 'bricks' ? bricksBegin(m.speed) : m.game === 'snake' ? snakeBegin(m.walls) : m.game === 'gravity' ? gravityBegin() : m.game === 'mole' ? moleBegin(m.speed) : m.game === 'bat' ? batBegin(m.speed) : m.game === 'lingo' ? lingoBegin(m) : m.game === 'memory' ? memoryBegin(m) : m.game === 'crash' ? crashBegin() : m.game === 'pong' ? pongBegin(m.to) : m.game === 'chess' ? chessBegin(!iAmHost ? 'b' : 'w') : m.game === 'pool' ? poolBegin(iAmHost) : m.game === 'lily' ? lilyBegin() : m.game === 'dakrace' ? srStart() : tttSetup(m.game);
+    if (m.type === 'pick' && screen === 'lobby') m.game === 'guess' ? toRoles() : m.game === 'ships' ? shipsLevelPicked(m.size) : m.game === 'bricks' ? bricksBegin(m.speed) : m.game === 'snake' ? snakeBegin(m.walls) : m.game === 'gravity' ? gravityBegin() : m.game === 'mole' ? moleBegin(m.speed) : m.game === 'bat' ? batBegin(m.speed) : m.game === 'lingo' ? lingoBegin(m) : m.game === 'memory' ? memoryBegin(m) : m.game === 'crash' ? crashBegin() : m.game === 'pong' ? pongBegin(m.to) : m.game === 'chess' ? chessBegin(!iAmHost ? 'b' : 'w') : m.game === 'pool' ? poolBegin(iAmHost) : m.game === 'lily' ? lilyBegin() : m.game === 'dakrace' ? srStart() : m.game === 'cijfer' ? cfDuoBegin() : tttSetup(m.game);
     if (m.type === 'pic') tttOtherPic(m.pic);
     if (m.type === 'move') tttMove(m.i, false);
     if (m.type === 'tttAgain' && (screen === 'ttt' || screen === 'dam') && ttt.over) tttNewRound();
@@ -13654,6 +13697,7 @@ window.HELP_UI = {"nl": {"rules": "📖 Zo speel je", "tips": "💡 Tips", "clos
       const P = gw.st.p[m.pi]; P.hand = m.hand; P.deck = m.deck; P.ready = true; gw.st.v++; gwSend(); gwShow(gw.st);
     }
     if (['dkdone', 'dknext', 'dkagain'].includes(m.type)) dkReceive(m);
+    if (['cfbuddy', 'cfask', 'cfprog', 'cfdone'].includes(m.type) && screen === 'cijfer') cfDuoMessage(m);
     if (m.type === 'pjstate' && ['lobby', 'pjSetup', 'pakjes'].includes(screen)) pakjesReceive(m.st);
     if (m.type === 'funstate' && ['lobby', 'funSetup', 'fun'].includes(screen)) funReceive(m.st);
     if (m.type === 'funsnap' && screen === 'fun') funSnapRequest(m);
@@ -24143,7 +24187,7 @@ window.HELP_UI = {"nl": {"rules": "📖 Zo speel je", "tips": "💡 Tips", "clos
   // right to left; "onthouden" as a small digit above the next column; "lenen" by tapping the next column, which is
   // crossed out and made one less). Before that, "Getallen bouwen" with blocks (MAB) shows why a 10 goes one column
   // to the left. Three tracks of levels, 10 sums each; stars by mistakes; each level opens the next.
-  const CF_PLACE = ['E', 'T', 'H', 'D'];                 // enen, tienen, honderden, duizenden (from the right)
+  const CF_PLACE = ['E', 'T', 'H', 'D', 'TD'];                 // enen, tienen, honderden, duizenden (from the right)
   const CF_LEVELS = {
     build: [['🧱 Tot 100', 2], ['🧱 Tot 1000', 3], ['🧱 Tot 10 000', 4]],
     add: [['➕ Tot 100, zonder onthouden', 'a1'], ['➕ Tot 100, met onthouden', 'a2'], ['➕ Honderdtallen', 'a3'], ['➕ Over de 1000', 'a4'], ['➕ Duizendtallen', 'a5']],
@@ -24204,6 +24248,7 @@ window.HELP_UI = {"nl": {"rules": "📖 Zo speel je", "tips": "💡 Tips", "clos
     show('cijferMenu');
   }
   function cfStart(track, n) {
+    cf.duo = null; cf.watch = false; $('cfAsk').hidden = true; $('cfDuoBar').hidden = true; $('cfSecret').hidden = false; $('cfHint').hidden = false;
     Object.assign(cf, { track, n, q: 0, miss: 0, scene: 's' + (1 + Math.floor(Math.random() * 16)), tiles: Array(10).fill(false) });
     $('cfWin').hidden = true;
     cfSecretDraw(); cfMood('happy');
@@ -24214,10 +24259,13 @@ window.HELP_UI = {"nl": {"rules": "📖 Zo speel je", "tips": "💡 Tips", "clos
     $('cfMsg').textContent = '';
     $('cfTitle').innerHTML = `<span>${CF_LEVELS[cf.track][cf.n][0]}</span> · ${cf.q + 1}/10`;
     if (cf.track === 'build') return cfBuildStart();
-    const s = cfMake(CF_LEVELS[cf.track][cf.n][1]), len = Math.max(String(s.a).length, String(s.b).length, String(s.op === '+' ? s.a + s.b : s.a - s.b).length);
+    cfLoad(cfMake(CF_LEVELS[cf.track][cf.n][1]));
+  }
+  function cfLoad(s) {
+    const len = Math.max(String(s.a).length, String(s.b).length, String(s.op === '+' ? s.a + s.b : s.a - s.b).length);
     cf.sum = { ...s, len, top: cfDigits(s.a, len), bot: cfDigits(s.b, len), carry: Array(len + 1).fill(0), crossed: Array(len).fill(false), plus10: Array(len).fill(false),
                ans: Array(len).fill(null), col: 0, res: s.op === '+' ? s.a + s.b : s.a - s.b };
-    cf.build = null;
+    cf.build = null; cf.done = false;
     cfDraw();
   }
 
@@ -24238,7 +24286,7 @@ window.HELP_UI = {"nl": {"rules": "📖 Zo speel je", "tips": "💡 Tips", "clos
     h += '<div></div>' + cols.map(c => cell(c, S.ans[c] ?? (c === S.col && !cf.done ? '?' : ''), 'ans' + (S.ans[c] !== null ? ' set' : ''))).join('');
     h += '</div>';
     $('cfBoard').innerHTML = h;
-    $('cfPad').hidden = !!cf.done; $('cfBuild').hidden = true;
+    $('cfPad').hidden = !!cf.done || !!cf.watch; $('cfBuild').hidden = true;
   }
   // what belongs in the active column now
   function cfWant() {
@@ -24248,13 +24296,14 @@ window.HELP_UI = {"nl": {"rules": "📖 Zo speel je", "tips": "💡 Tips", "clos
     return { digit: t - b, borrow: t < b, t, b };
   }
   function cfDigit(d) {
-    const S = cf.sum; if (!S || cf.done) return;
+    const S = cf.sum; if (!S || cf.done || cf.watch) return;
     const w = cfWant(), c = S.col;
     if (S.op === '−' && w.borrow) { cf.miss++; cfShake(); return cfSay(`Je kunt geen ${w.b} van ${w.t} afhalen. Tik op het cijfer links ervan om te lenen.`); }
     if (d !== w.digit) { cf.miss++; cfShake(); return cfSay(S.op === '+' ? 'Nog niet goed. Tel de cijfers in deze kolom nog eens bij elkaar.' : 'Nog niet goed. Reken: boven min onder.'); }
     S.ans[c] = d; blip(700); cfMood('happy');
     if (S.op === '+' && w.carry) { S.carry[c + 1] = 1; cfSay(`${w.sum} = 1 ${c === 0 ? 'tiental' : c === 1 ? 'honderdtal' : 'duizendtal'} en ${w.digit}: schrijf ${w.digit}, onthoud 1!`); } else cfSay('');
     S.col++;
+    cfDuoProgress();
     // the answer is complete when every column of the result is filled (no leading zeros)
     const resLen = String(S.res).length;
     if (S.col >= resLen && !(S.op === '+' && S.carry[S.col])) return cfSolved();
@@ -24262,7 +24311,7 @@ window.HELP_UI = {"nl": {"rules": "📖 Zo speel je", "tips": "💡 Tips", "clos
   }
   // lenen: tap a digit to the left of the active column
   function cfBorrow(col) {
-    const S = cf.sum; if (!S || S.op !== '−' || cf.done || col <= S.col) return;
+    const S = cf.sum; if (!S || S.op !== '−' || cf.done || cf.watch || col <= S.col) return;
     const w = cfWant();
     if (!w.borrow) return cfSay('Hier hoef je niet te lenen.');
     if (col !== S.col + 1 && S.top[S.col + 1] !== 0) return cfSay('Leen van het cijfer direct links ervan.');
@@ -24273,11 +24322,12 @@ window.HELP_UI = {"nl": {"rules": "📖 Zo speel je", "tips": "💡 Tips", "clos
     for (let k = col - 1; k > S.col; k--) { S.top[k] = 9; S.crossed[k] = true; }   // over a 0: it becomes 10, then 9
     S.plus10[S.col] = true; blip(500);
     cfSay(`Geleend! Nu staat er ${S.top[S.col] + 10} boven.`);
-    cfDraw();
+    cfDraw(); cfDuoProgress();
   }
   function cfSolved() {
     cf.done = true; cfDraw(); blip(900); setTimeout(() => blip(1200), 120); cfUncover();
     $('cfMsg').textContent = `🎉 ${cf.sum.a} ${cf.sum.op} ${cf.sum.b} = ${cf.sum.res}`;
+    if (cf.duo) return cfDuoSolved();
     setTimeout(cfAfter, 1300);
   }
   function cfAfter() {
@@ -24355,10 +24405,126 @@ window.HELP_UI = {"nl": {"rules": "📖 Zo speel je", "tips": "💡 Tips", "clos
   $('cijferMenu').addEventListener('click', e => { const b = e.target.closest('.cf-lv'); if (b && !b.disabled) cfStart(b.dataset.track, Number(b.dataset.n)); });
   $('cfNextLv').addEventListener('click', () => cfStart(cf.track, cf.n + 1));
   $('cfToMenu').addEventListener('click', cfMenu);
-  $('cfBack').addEventListener('click', cfMenu);
+  $('cfBack').addEventListener('click', () => { if (cf.duo) { cf.duo = null; send('lobby', {}); return toLobby(); } cfMenu(); });
   $('soloCijfer').addEventListener('click', () => { mode = 'solo'; cfMenu(); });
   $('cfMenuBack').addEventListener('click', () => show('soloGames'));
 
+
+
+  // ----- 🔢 Cijferen samen (two devices): each picks a reken-maatje; in turn one thinks up a sum for the other, who
+  // works it out in columns while the first watches live. 6 rounds (3 each), stars per sum (no mistakes = 3).
+  const CF_ROUNDS = 6;
+  function cfDuoStart() { send('pick', { game: 'cijfer' }); cfDuoBegin(); }
+  function cfDuoBegin() {
+    cf.duo = { round: 0, me: null, them: null, stars: { me: 0, them: 0 }, asker: iAmHost ? 'me' : 'them', phase: 'pick' };
+    cf.watch = false; cf.sum = null; cf.build = null; cf.done = false;
+    show('cijfer');
+    $('cfWin').hidden = true; $('cfBoard').innerHTML = ''; $('cfBuild').hidden = true; $('cfPad').hidden = true; $('cfHint').hidden = true;
+    $('cfSecret').hidden = true; $('cfAsk').hidden = false; $('cfTitle').textContent = '🔢 Cijferen samen';
+    $('cfAsk').innerHTML = '<p class="who">Kies je reken-maatje</p><div class="cf-buddies" id="cfDuoPick">' +
+      Object.entries(CF_BUDDIES).map(([k, name]) => `<button data-buddy="${k}"><img src="maatjes/${k}-happy.jpg" alt=""><span>${name}</span></button>`).join('') + '</div>';
+    cfSay('');
+  }
+  function cfDuoBar() {
+    const D = cf.duo, them = other ? other.name : '';
+    $('cfDuoBar').hidden = false;
+    $('cfDuoBar').innerHTML = `<span><img src="maatjes/${D.me || cfBuddy}-happy.jpg" alt=""><b>Jij</b> ⭐ ${D.stars.me}</span>` +
+      `<span><span>Ronde</span> ${Math.min(D.round + 1, CF_ROUNDS)}/${CF_ROUNDS}</span>` +
+      `<span><b>${them}</b> ⭐ ${D.stars.them}${D.them ? `<img src="maatjes/${D.them}-happy.jpg" alt="">` : ''}</span>`;
+  }
+  // both have a maatje: the asker thinks up a sum
+  function cfDuoRound() {
+    const D = cf.duo; cfDuoBar();
+    cf.sum = null; cf.watch = false; cf.miss = 0; $('cfBoard').innerHTML = ''; $('cfPad').hidden = true; $('cfHint').hidden = true;
+    if (D.round >= CF_ROUNDS) return cfDuoEnd();
+    $('cfBuddy').src = `maatjes/${D.me}-happy.jpg`;
+    if (D.asker === 'me') {
+      D.phase = 'ask';
+      $('cfAsk').hidden = false;
+      $('cfAsk').innerHTML = `<p class="who"><span>Bedenk een som voor</span> ${other.name}</p>
+        <div class="cf-askrow"><input id="cfA" inputmode="numeric" maxlength="4" autocomplete="off"><div class="cf-ops"><button class="ts-btn on" data-op="+">➕</button><button class="ts-btn" data-op="−">➖</button></div><input id="cfB" inputmode="numeric" maxlength="4" autocomplete="off"></div>
+        <button class="again" id="cfSend">Stuur ➡️</button>`;
+      cfSay('');
+    } else {
+      D.phase = 'wait'; $('cfAsk').hidden = true;
+      cfSay(`⏳ ${other.name} bedenkt een som voor jou…`);
+    }
+  }
+  function cfDuoSend() {
+    const a = Number($('cfA').value), b = Number($('cfB').value), op = document.querySelector('#cfAsk .cf-ops .on').dataset.op;
+    if (!Number.isInteger(a) || !Number.isInteger(b) || a < 1 || b < 1 || a > 9999 || b > 9999) return cfSay('Typ twee getallen van 1 tot 9999.');
+    if (op === '+' && a + b > 9999) return cfSay('Samen mag het niet meer dan 9999 zijn.');
+    if (op === '−' && a < b) return cfSay('Bij min moet het bovenste getal het grootste zijn.');
+    send('cfask', { a, b, op });
+    cf.duo.phase = 'watch'; $('cfAsk').hidden = true;
+    cf.watch = true; cfLoad({ a, b, op }); cfSay(`⏳ ${other.name} rekent…`);
+  }
+  function cfDuoAsked(m) {                         // the other one sent me a sum
+    const D = cf.duo; if (!D || D.asker !== 'them') return;
+    D.phase = 'solve'; cf.watch = false; cf.miss = 0; $('cfAsk').hidden = true; $('cfHint').hidden = false;
+    cfLoad({ a: m.a, b: m.b, op: m.op });
+    cfSay(`${other.name} geeft jou een som. Begin rechts!`);
+  }
+  function cfDuoProgress() {
+    if (!cf.duo || cf.duo.phase !== 'solve') return;
+    send('cfprog', { sum: cf.sum, miss: cf.miss });
+  }
+  function cfDuoSeen(m) {                          // live: what the solver has filled in so far
+    if (!cf.duo || cf.duo.phase !== 'watch' || !m.sum) return;
+    cf.sum = m.sum; cf.watch = true; cfDraw();
+    cfSay(`⏳ ${other.name} rekent… (${m.miss} ${m.miss === 1 ? 'foutje' : 'foutjes'})`);
+  }
+  const cfStarsFor = miss => miss === 0 ? 3 : miss <= 2 ? 2 : 1;
+  function cfDuoSolved() {                         // I solved it
+    const D = cf.duo, st = cfStarsFor(cf.miss);
+    D.stars.me += st; send('cfdone', { miss: cf.miss, sum: cf.sum });
+    cfMood('party', 2500);
+    setTimeout(() => cfDuoNextRound(), 2200);
+  }
+  function cfDuoDone(m) {                          // the other one solved my sum
+    const D = cf.duo; if (!D || D.phase !== 'watch') return;
+    D.stars.them += cfStarsFor(m.miss);
+    if (m.sum) { cf.sum = m.sum; cf.done = true; cfDraw(); }
+    cfSay(`🎉 ${other.name}: ${cf.sum.a} ${cf.sum.op} ${cf.sum.b} = ${cf.sum.res} ${'⭐'.repeat(cfStarsFor(m.miss))}`);
+    cfMood('happy', 2000);
+    setTimeout(() => cfDuoNextRound(), 2200);
+  }
+  function cfDuoNextRound() {
+    const D = cf.duo; if (!D) return;
+    D.round++; D.asker = D.asker === 'me' ? 'them' : 'me'; cf.done = false;
+    cfDuoRound();
+  }
+  function cfDuoEnd() {
+    const D = cf.duo; D.phase = 'end'; cfDuoBar();
+    $('cfAsk').hidden = false;
+    $('cfAsk').innerHTML = `<div class="cf-duoend"><img src="maatjes/${D.me}-party.jpg" alt=""><img src="maatjes/${D.them}-party.jpg" alt=""></div>
+      <p class="who"><span>Samen</span> ⭐ ${D.stars.me + D.stars.them}!</p><button class="again" id="cfDuoAgain">Nog een keer!</button>`;
+    cfSay(D.stars.me > D.stars.them ? '🏆 Jij hebt de meeste sterren!' : D.stars.me < D.stars.them ? `🏆 ${other.name} heeft de meeste sterren!` : '🤝 Evenveel sterren!');
+    confetti(); winSound();
+  }
+  $('cfAsk').addEventListener('click', e => {
+    const D = cf.duo; if (!D) return;
+    const pick = e.target.closest('#cfDuoPick [data-buddy]');
+    if (pick && D.phase === 'pick') {
+      D.me = pick.dataset.buddy; cfBuddy = D.me;
+      document.querySelectorAll('#cfDuoPick button').forEach(b => b.classList.toggle('on', b === pick));
+      send('cfbuddy', { b: D.me }); cfDuoBar();
+      if (D.them) return cfDuoRound();
+      return cfSay(`⏳ Wachten op ${other.name}…`);
+    }
+    const op = e.target.closest('[data-op]');
+    if (op) { document.querySelectorAll('#cfAsk .cf-ops button').forEach(b => b.classList.toggle('on', b === op)); return; }
+    if (e.target.closest('#cfSend') && D.phase === 'ask') return cfDuoSend();
+    if (e.target.closest('#cfDuoAgain')) { send('pick', { game: 'cijfer' }); cfDuoBegin(); }
+  });
+  function cfDuoMessage(m) {
+    const D = cf.duo; if (!D) return;
+    if (m.type === 'cfbuddy') { D.them = m.b; cfDuoBar(); if (D.me && D.phase === 'pick') cfDuoRound(); }
+    if (m.type === 'cfask') cfDuoAsked(m);
+    if (m.type === 'cfprog') cfDuoSeen(m);
+    if (m.type === 'cfdone') cfDuoDone(m);
+  }
+  $('lobbyCijfer').addEventListener('click', cfDuoStart);
 
   // ----- ❓ Help: for every game "how to play" and "tips", in the four languages (the texts are in help.js: window.HELP).
   // The ❓ button shows on every game screen; the first time a game opens, its help opens by itself. Tysiąc and
