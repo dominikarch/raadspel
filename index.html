@@ -912,7 +912,7 @@
   .cf-grid { display: grid; justify-content: center; gap: 0; font-size: 2.2rem; font-weight: 700; margin: 8px auto; font-variant-numeric: tabular-nums; }
   .cf-c { height: 1.35em; display: flex; align-items: center; justify-content: center; position: relative; border-radius: 8px; }
   .cf-c.on { background: #fff3bf; } .cf-c.head { height: auto; } .cf-place { font-size: .9rem; color: var(--soft); }
-  .cf-c.carry { height: .8em; } .cf-carry { font-size: .95rem; color: #e8344e; font-style: normal; position: absolute; top: -.05em; right: .05em; }
+  .cf-c.carry { height: .8em; } .cf-c.carry.ask { outline: 3px dashed #e8344e; background: #ffe3e3; height: 1em; } .cf-c.ans.wait.on { outline: none; color: var(--soft); } .cf-carry { font-size: .95rem; color: #e8344e; font-style: normal; position: absolute; top: -.05em; right: .05em; }
   .cf-c.carry .cf-carry { position: static; }
   .cf-c s { color: var(--soft); text-decoration-thickness: 3px; }
   .cf-ten { font-size: 1rem; color: #e8344e; font-style: normal; margin-right: 1px; align-self: flex-start; }
@@ -13378,7 +13378,7 @@
     const cell = (c, inner, cls = '') => `<div class="cf-c ${cls}${c === S.col && !cf.done ? ' on' : ''}" data-col="${c}">${inner}</div>`;
     let h = `<div class="cf-grid" style="grid-template-columns: 1.4em repeat(${L}, 2.2em)">`;
     h += '<div></div>' + cols.map(c => cell(c, `<b class="cf-place">${CF_PLACE[c] || ''}</b>`, 'head')).join('');
-    h += '<div></div>' + cols.map(c => cell(c, S.op === '+' && S.carry[c] ? `<i class="cf-carry">${S.carry[c]}</i>` : '', 'carry')).join('');
+    h += '<div></div>' + cols.map(c => cell(c, S.op === '+' && S.carry[c] ? `<i class="cf-carry">${S.carry[c]}</i>` : S.need === 'carry' && c === S.col ? '<i class="cf-carry">?</i>' : '', 'carry' + (S.need === 'carry' && c === S.col ? ' ask' : ''))).join('');
     h += '<div></div>' + cols.map(c => {
       const d = S.top[c]; if (d === null) return cell(c, '');
       const now = S.op === '−' && S.crossed[c] ? `<s>${S.origTop ? S.origTop[c] : d}</s><i class="cf-carry">${d}</i>` : d;
@@ -13386,7 +13386,7 @@
     }).join('');
     h += `<div class="cf-op">${S.op}</div>` + cols.map(c => cell(c, S.bot[c] ?? '', 'num')).join('');
     h += `<div class="cf-line" style="grid-column: 1 / span ${L + 1}"></div>`;
-    h += '<div></div>' + cols.map(c => cell(c, S.ans[c] ?? (c === S.col && !cf.done ? '?' : ''), 'ans' + (S.ans[c] !== null ? ' set' : ''))).join('');
+    h += '<div></div>' + cols.map(c => cell(c, S.ans[c] ?? (c === S.col && !cf.done && S.need !== 'carry' ? '?' : ''), 'ans' + (S.ans[c] !== null ? ' set' : '') + (S.need === 'carry' ? ' wait' : ''))).join('');
     h += '</div>';
     $('cfBoard').innerHTML = h;
     $('cfPad').hidden = !!cf.done || !!cf.watch; $('cfBuild').hidden = true;
@@ -13400,12 +13400,21 @@
   }
   function cfDigit(d) {
     const S = cf.sum; if (!S || cf.done || cf.watch) return;
+    if (S.need === 'carry') {                         // she writes the 1 above the next column herself
+      if (d !== 1) { cf.miss++; cfShake(); return cfSay('Boven de volgende kolom schrijf je een 1: dat is het tiental dat je onthoudt.'); }
+      S.carry[S.col] = 1; S.need = null; blip(800); cfMood('happy');
+      cfSay(''); cfDraw(); cfDuoProgress(); return;
+    }
     const w = cfWant(), c = S.col;
     if (S.op === '−' && w.borrow) { cf.miss++; cfShake(); return cfSay(`Je kunt geen ${w.b} van ${w.t} afhalen. Tik op het cijfer links ervan om te lenen.`); }
     if (d !== w.digit) { cf.miss++; cfShake(); return cfSay(S.op === '+' ? 'Nog niet goed. Tel de cijfers in deze kolom nog eens bij elkaar.' : 'Nog niet goed. Reken: boven min onder.'); }
     S.ans[c] = d; blip(700); cfMood('happy');
-    if (S.op === '+' && w.carry) { S.carry[c + 1] = 1; cfSay(`${w.sum} = 1 ${c === 0 ? 'tiental' : c === 1 ? 'honderdtal' : 'duizendtal'} en ${w.digit}: schrijf ${w.digit}, onthoud 1!`); } else cfSay('');
     S.col++;
+    if (S.op === '+' && w.carry) {                    // now the 1 to remember: she writes it herself
+      S.need = 'carry'; cfDraw(); cfDuoProgress();
+      return cfSay(`${w.sum} = 1 ${c === 0 ? 'tiental' : c === 1 ? 'honderdtal' : 'duizendtal'} en ${w.digit}. Schrijf nu de 1 boven de ${['tienen', 'honderden', 'duizenden', 'tienduizenden'][c]}!`);
+    }
+    cfSay('');
     cfDuoProgress();
     // the answer is complete when every column of the result is filled (no leading zeros)
     const resLen = String(S.res).length;
@@ -13444,11 +13453,12 @@
     cf.tiles.fill(true); cfSecretDraw(); cfMood('party'); $('cfWinPic').src = `maatjes/${cf.scene}.jpg`;
   }
   const cfSay = t => { $('cfMsg').textContent = t; };
-  const cfShake = () => { const g = document.querySelector('.cf-c.ans.on'); if (g) { g.classList.remove('shake'); void g.offsetWidth; g.classList.add('shake'); } blip(180); cfMood('think', 2200); };
+  const cfShake = () => { const g = document.querySelector('.cf-c.carry.ask') || document.querySelector('.cf-c.ans.on'); if (g) { g.classList.remove('shake'); void g.offsetWidth; g.classList.add('shake'); } blip(180); cfMood('think', 2200); };
   function cfHint() {
     const S = cf.sum; if (!S || cf.done) return cfBuildHint();
-    const w = cfWant(), name = ['enen', 'tienen', 'honderden', 'duizenden'][S.col];
     cf.miss++;
+    if (S.need === 'carry') return cfSay('💡 Je had meer dan 9. Schrijf een 1 boven de volgende kolom.');
+    const w = cfWant(), name = ['enen', 'tienen', 'honderden', 'duizenden'][S.col];
     const sumTxt = S.op === '+' ? `${[S.top[S.col] || 0, S.bot[S.col] || 0, S.carry[S.col]].filter((x, i) => x || i < 2).join(' + ')} = ${w.sum}` : `${w.t} − ${w.b} = ${w.digit}`;
     if (S.op === '−' && w.borrow) return cfSay(`💡 ${w.t} min ${w.b} kan niet. Tik op het cijfer links ervan: dan leen je 10.`);
     $('cfMsg').innerHTML = `💡 <span>${'Kolom ' + name}</span>: ${sumTxt}${S.op === '+' && w.carry ? ` · <span>Schrijf ${w.digit}, onthoud 1.</span>` : ''}`;

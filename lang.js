@@ -506,6 +506,11 @@ window.LANG_TEXTS = [
   ["speelt iemand een kaart tegen jou? Tik op Tegen! en die kaart telt niet.", "ktoś zagrywa kartę przeciw tobie? Stuknij Kontra! i ta karta się nie liczy.", "someone plays a card against you? Tap Block! and that card doesn't count."],
 
   // --- Cijferen ---
+  ["{0} = 1 tiental en {1}. Schrijf nu de 1 boven de tienen!", "{0} = 1 dziesiątka i {1}. Teraz napisz 1 nad dziesiątkami!", "{0} = 1 ten and {1}. Now write the 1 above the tens!"],
+  ["{0} = 1 honderdtal en {1}. Schrijf nu de 1 boven de honderden!", "{0} = 1 setka i {1}. Teraz napisz 1 nad setkami!", "{0} = 1 hundred and {1}. Now write the 1 above the hundreds!"],
+  ["{0} = 1 duizendtal en {1}. Schrijf nu de 1 boven de duizenden!", "{0} = 1 tysiąc i {1}. Teraz napisz 1 nad tysiącami!", "{0} = 1 thousand and {1}. Now write the 1 above the thousands!"],
+  ["Boven de volgende kolom schrijf je een 1: dat is het tiental dat je onthoudt.", "Nad następną kolumną piszesz 1: to dziesiątka, którą przenosisz.", "Above the next column you write a 1: that's the ten you carry."],
+  ["💡 Je had meer dan 9. Schrijf een 1 boven de volgende kolom.", "💡 Wyszło więcej niż 9. Napisz 1 nad następną kolumną.", "💡 You had more than 9. Write a 1 above the next column."],
   ["🔢 Cijferen samen", "🔢 Liczymy razem", "🔢 Column sums together"],
   ["Geef elkaar sommen onder elkaar", "Dawajcie sobie nawzajem działania pisemne", "Give each other column sums"],
   ["Bedenk een som voor", "Wymyśl działanie dla:", "Think up a sum for"],
@@ -1544,6 +1549,11 @@ window.LANG_TEXTS = [
 
 // Slovak (for Lily's Slovak grandmother), as a list from each Dutch text to its Slovak one; a text missing here shows in English.
 window.LANG_SK = {
+"{0} = 1 tiental en {1}. Schrijf nu de 1 boven de tienen!": "{0} = 1 desiatka a {1}. Teraz napíš 1 nad desiatky!",
+"{0} = 1 honderdtal en {1}. Schrijf nu de 1 boven de honderden!": "{0} = 1 stovka a {1}. Teraz napíš 1 nad stovky!",
+"{0} = 1 duizendtal en {1}. Schrijf nu de 1 boven de duizenden!": "{0} = 1 tisícka a {1}. Teraz napíš 1 nad tisícky!",
+"Boven de volgende kolom schrijf je een 1: dat is het tiental dat je onthoudt.": "Nad ďalší stĺpec píšeš 1: to je desiatka, ktorú prenášaš.",
+"💡 Je had meer dan 9. Schrijf een 1 boven de volgende kolom.": "💡 Vyšlo viac ako 9. Napíš 1 nad ďalší stĺpec.",
 "🔢 Cijferen samen": "🔢 Počítame spolu",
 "Geef elkaar sommen onder elkaar": "Dávajte si navzájom písomné príklady",
 "Bedenk een som voor": "Vymysli príklad pre:",
