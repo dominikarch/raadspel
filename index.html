@@ -2800,7 +2800,8 @@
       const P = gw.st.p[m.pi]; P.hand = m.hand; P.deck = m.deck; P.ready = true; gw.st.v++; gwSend(); gwShow(gw.st);
     }
     if (['dkdone', 'dknext', 'dkagain'].includes(m.type)) dkReceive(m);
-    if (['cfbuddy', 'cfask', 'cfprog', 'cfdone'].includes(m.type) && screen === 'cijfer') cfDuoMessage(m);
+    if (['cfbuddy', 'cfask', 'cfprog', 'cfdone', 'cfagain'].includes(m.type) && screen === 'cijfer') cfDuoMessage(m);
+    if (m.type === 'pick' && m.game === 'cijfer' && screen === 'cijfer' && !(cf.duo && cf.duo.phase === 'pick')) cfDuoBegin();
     if (m.type === 'pjstate' && ['lobby', 'pjSetup', 'pakjes'].includes(screen)) pakjesReceive(m.st);
     if (m.type === 'funstate' && ['lobby', 'funSetup', 'fun'].includes(screen)) funReceive(m.st);
     if (m.type === 'funsnap' && screen === 'fun') funSnapRequest(m);
@@ -13621,18 +13622,33 @@
     if (pick && D.phase === 'pick') {
       D.me = pick.dataset.buddy; cfBuddy = D.me;
       document.querySelectorAll('#cfDuoPick button').forEach(b => b.classList.toggle('on', b === pick));
-      send('cfbuddy', { b: D.me }); cfDuoBar();
+      send('cfbuddy', { b: D.me, wait: !D.them }); cfDuoBar();
       if (D.them) return cfDuoRound();
+      cfDuoKeepTelling();
       return cfSay(`⏳ Wachten op ${other.name}…`);
     }
     const op = e.target.closest('[data-op]');
     if (op) { document.querySelectorAll('#cfAsk .cf-ops button').forEach(b => b.classList.toggle('on', b === op)); return; }
     if (e.target.closest('#cfSend') && D.phase === 'ask') return cfDuoSend();
-    if (e.target.closest('#cfDuoAgain')) { send('pick', { game: 'cijfer' }); cfDuoBegin(); }
+    if (e.target.closest('#cfDuoAgain')) { send('cfagain', {}); cfDuoBegin(); }
   });
+  // a choice can get lost (the other device was not in the game yet): while waiting it is said again every 1.5 s
+  let cfTell = 0;
+  function cfDuoKeepTelling() {
+    clearInterval(cfTell);
+    cfTell = setInterval(() => {
+      const D = cf.duo;
+      if (!D || screen !== 'cijfer' || D.phase !== 'pick' || D.them) return clearInterval(cfTell);
+      send('cfbuddy', { b: D.me, wait: true });
+    }, 1500);
+  }
   function cfDuoMessage(m) {
+    if (m.type === 'cfagain') return cfDuoBegin();
     const D = cf.duo; if (!D) return;
-    if (m.type === 'cfbuddy') { D.them = m.b; cfDuoBar(); if (D.me && D.phase === 'pick') cfDuoRound(); }
+    if (m.type === 'cfbuddy') {
+      if (m.wait && D.me && D.phase !== 'pick') send('cfbuddy', { b: D.me });   // they still wait for my choice
+      if (D.phase === 'pick' || !D.them) { D.them = m.b; cfDuoBar(); if (D.me && D.phase === 'pick') { clearInterval(cfTell); cfDuoRound(); } }
+    }
     if (m.type === 'cfask') cfDuoAsked(m);
     if (m.type === 'cfprog') cfDuoSeen(m);
     if (m.type === 'cfdone') cfDuoDone(m);
