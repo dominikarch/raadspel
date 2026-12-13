@@ -37,6 +37,17 @@ window.LANG_TEXTS = [
   ['← Ander spel', '← Inna gra', '← Other game'],
   ['← Ander level', '← Inny poziom', '← Other level'],
   ['Welk spel?', 'Która gra?', 'Which game?'],
+  ["Zoek een spel…", "Szukaj gry…", "Search for a game…"],
+  ["Laatst gespeeld", "Ostatnio grane", "Played recently"],
+  ["Geen spel gevonden", "Nie znaleziono gry", "No game found"],
+  ["Wissen", "Wyczyść", "Clear"],
+  ["Kaartspellen", "Gry karciane", "Card games"],
+  ["Bordspellen", "Gry planszowe", "Board games"],
+  ["Snel & actie", "Szybkie i akcja", "Fast & action"],
+  ["Puzzels & rekenen", "Łamigłówki i liczenie", "Puzzles & maths"],
+  ["Maken & versieren", "Twórz i ozdabiaj", "Make & decorate"],
+  ["Wedstrijden", "Zawody", "Contests"],
+  ["Feest", "Święta", "Holidays"],
   ['✨ Nieuw spel', '✨ Nowa gra', '✨ New game'],
   ['Je krijgt een code voor je vriend', 'Dostaniesz kod dla kolegi', 'You get a code for your friend'],
   ['🔑 Meedoen', '🔑 Dołącz', '🔑 Join'],
@@ -1621,6 +1632,17 @@ window.LANG_TEXTS = [
 
 // Slovak (for Lily's Slovak grandmother), as a list from each Dutch text to its Slovak one; a text missing here shows in English.
 window.LANG_SK = {
+"Zoek een spel…": "Hľadaj hru…",
+"Laatst gespeeld": "Naposledy hrané",
+"Geen spel gevonden": "Žiadna hra sa nenašla",
+"Wissen": "Vymazať",
+"Kaartspellen": "Kartové hry",
+"Bordspellen": "Stolové hry",
+"Snel & actie": "Rýchle a akčné",
+"Puzzels & rekenen": "Hlavolamy a počítanie",
+"Maken & versieren": "Tvor a zdob",
+"Wedstrijden": "Súťaže",
+"Feest": "Sviatky",
 "📖 Uitleg": "📖 Vysvetlenie",
 "Uitleg": "Vysvetlenie",
 "Goed! {0} − {1} = {2}. Je leende 10 van links: kijk naar het doorgestreepte cijfer.": "Dobre! {0} − {1} = {2}. Požičal/a si 10 zľava: pozri sa na prečiarknutú číslicu.",
@@ -11259,10 +11281,35 @@ window.HELP_UI = {"nl": {"rules": "📖 Zo speel je", "tips": "💡 Tips", "clos
   .piece.must { outline: 3px solid #ffd23f; outline-offset: 1px; }
   .piece .crown { position: absolute; top: -28%; font-size: 70%; }
   /* The game lists: tiles in two columns, so every game fits on the screen */
-  #soloGames .levels, #lobby .stack { grid-template-columns: 1fr 1fr; gap: 10px; }
-  #soloGames .level, #lobby .level { font-size: 1.15rem; padding: 12px 8px; border-radius: 18px; }
-  #soloGames .level small, #lobby .level small { font-size: .82rem; line-height: 1.2; margin-top: 2px; }
-  @media (min-width: 700px) { main:has(#soloGames:not(.hidden)), main:has(#lobby:not(.hidden)) { max-width: 640px; } }
+  #lobby .stack { grid-template-columns: 1fr 1fr; gap: 10px; }
+  #lobby .level { font-size: 1.15rem; padding: 12px 8px; border-radius: 18px; }
+  #lobby .level small { font-size: .82rem; line-height: 1.2; margin-top: 2px; }
+  @media (min-width: 700px) { main:has(#lobby:not(.hidden)) { max-width: 640px; } main:has(#soloGames:not(.hidden)) { max-width: 760px; } }
+  /* The solo game list: search, recently played, then the games in groups as white rows with one icon each */
+  #soloList:empty { display: none; }
+  .gsearch { display: flex; align-items: center; gap: 10px; background: var(--card); border-radius: 18px; padding: 6px 10px 6px 18px;
+             border: 2px solid var(--key-edge); box-shadow: 0 4px 14px var(--shadow); margin: 4px 0 8px; font-size: 1.3rem; }
+  .gsearch input { flex: 1; min-width: 0; border: none; outline: none; background: none; font: inherit; color: var(--ink); padding: 8px 0; -webkit-appearance: none; appearance: none; }
+  .gsearch input::placeholder { color: var(--soft); opacity: .8; }
+  .gsearch input::-webkit-search-cancel-button { display: none; }
+  .gsearch button { border: none; background: var(--key); color: var(--ink); font: inherit; font-size: 1rem; width: 40px; height: 40px; border-radius: 50%; cursor: pointer; }
+  .ghead { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.15rem; margin: 20px 0 10px; text-align: left; }
+  .ghead i { width: 14px; height: 14px; border-radius: 5px; flex: none; }
+  .ghead span { color: var(--soft); font-weight: 500; font-size: .95rem; }
+  .grecent { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+  .grecent button { border: none; background: var(--card); color: var(--ink); font: inherit; border-radius: 20px; padding: 12px 4px 8px; cursor: pointer;
+                    box-shadow: 0 4px 0 var(--shadow); min-width: 0; }
+  .grecent button b { display: block; font-size: 2.4rem; line-height: 1.15; }
+  .grecent button small { display: block; font-weight: 700; font-size: .95rem; line-height: 1.15; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .grecent button:active, #gameGroups .level:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--shadow); }
+  #gameGroups .gg { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  #gameGroups .level { display: flex; align-items: center; gap: 12px; text-align: left; background: var(--card); color: var(--ink);
+                       border-radius: 16px; padding: 8px 12px; font-size: 1.12rem; box-shadow: 0 3px 0 var(--shadow); min-width: 0; }
+  #gameGroups .level .gi { width: 50px; height: 50px; border-radius: 13px; display: flex; align-items: center; justify-content: center; font-size: 1.75rem; flex: none; }
+  #gameGroups .level .gx { min-width: 0; }
+  #gameGroups .level .gn { display: block; font-weight: 700; line-height: 1.15; }
+  #gameGroups .level small { display: block; color: var(--soft); opacity: 1; font-size: .86rem; line-height: 1.2; margin-top: 1px; }
+  @media (max-width: 560px) { #gameGroups .gg { grid-template-columns: 1fr; } .grecent { gap: 8px; } .grecent button b { font-size: 2rem; } .grecent button small { font-size: .8rem; } }
   #pongCanvas { display: block; width: 100%; max-width: 420px; margin: 0 auto; border-radius: 18px; touch-action: none; }
   main:has(#pong:not(.hidden)) { max-width: 520px; }
   /* Schaken */
@@ -12050,7 +12097,7 @@ window.HELP_UI = {"nl": {"rules": "📖 Zo speel je", "tips": "💡 Tips", "clos
       <button class="level w2" id="goTogether">👫 Samen spelen<small>Met een vriend op een ander apparaat</small></button>
     </div>
     <button class="back" id="changeName" hidden>Ik ben iemand anders</button>
-    <p class="version" id="version">versie 13-12 10.52</p>
+    <p class="version" id="version">versie 13-12 14.07</p>
   </section>
 
   <!-- Naam -->
@@ -12066,8 +12113,11 @@ window.HELP_UI = {"nl": {"rules": "📖 Zo speel je", "tips": "💡 Tips", "clos
 
   <!-- Alleen: kies een spel -->
   <section id="soloGames" class="hidden">
-    <p class="sub">Welk spel?</p>
-    <div class="levels">
+    <div class="gsearch"><span aria-hidden="true">🔍</span><input id="gameSearch" type="search" placeholder="Zoek een spel…" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><button id="gameSearchClear" aria-label="Wissen" hidden>✕</button></div>
+    <div id="gameRecentBox" hidden><p class="ghead">Laatst gespeeld</p><div class="grecent" id="gameRecent"></div></div>
+    <div id="gameGroups"></div>
+    <p class="sub" id="gameNone" hidden>Geen spel gevonden</p>
+    <div class="levels" id="soloList">
       <button class="level w3" id="soloGuess">🔢 Raad het getal<small>Het hondje verstopt een getal</small></button>
       <button class="level w2" id="soloTtt">❌⭕ Boter-kaas-en-eieren<small>Drie op een rij tegen het hondje</small></button>
       <button class="level l3" id="soloC4">🔴🟡 Vier op een rij<small>Vier op een rij tegen het hondje</small></button>
@@ -25206,6 +25256,123 @@ window.HELP_UI = {"nl": {"rules": "📖 Zo speel je", "tips": "💡 Tips", "clos
   }
   greet();
   show('welcome');
+
+  // ----- The solo game list: groups, one icon per game, search and recently played -----
+  // Each game keeps its button (and its click); here it gets an icon, a group and a few extra search words.
+  (function gameList() {
+    const GROUPS = [
+      ['Kaartspellen', '#8b5cf6', 'kaart kaarten', [
+        ['soloMemory', '🧠'], ['soloPiotrus', '🧦'], ['soloKwartet', '🗂️'], ['soloVissen', '🎣'], ['soloOorlog', '⚔️'], ['soloSnap', '👏'],
+        ['soloSpookbom', '💣', 'halloween'], ['soloTfive', '🎯'], ['soloTysiac', '🃏', 'tysiac'], ['soloKleur', '👻', 'halloween'],
+        ['soloWirus', '🦠', 'wirus'], ['soloGwint', '🗡️', 'wiedzmin witcher'], ['soloRummi', '🀄', 'rummikub']]],
+      ['Bordspellen', '#2f8de0', 'bord', [
+        ['soloTtt', '❌', 'tic tac toe'], ['soloC4', '🔴'], ['soloDam', '⚫'], ['soloChess', '♞', 'chess'], ['soloShips', '🚢'],
+        ['soloMahjong', '🎴'], ['soloWho', '🕵️', 'halloween'], ['soloDreidel', '✡️', 'feest chanoeka']]],
+      ['Snel & actie', '#e8603c', 'snel actie', [
+        ['soloBricks', '🧱'], ['soloSnake', '🐍'], ['soloGravity', '🪐'], ['soloCrash', '💫', 'auto'], ['soloPong', '🏓'], ['soloPool', '🎱', 'biljart'],
+        ['soloBat', '🦇', 'halloween'], ['soloMole', '🔨'], ['soloRace', '🏎️', 'auto halloween'], ['soloDakrace', '🐴', 'sint sinterklaas feest']]],
+      ['Puzzels & rekenen', '#2fb06c', 'puzzel rekenen', [
+        ['soloGuess', '🔢'], ['soloCijfer', '➕', 'sommen'], ['soloTangram', '🧩'], ['soloPark', '🚗', 'auto'], ['soloSudoku', '#️⃣'], ['soloLingo', '🔤', 'woord']]],
+      ['Maken & versieren', '#ec4899', 'maken versieren', [
+        ['soloNails', '💅', 'nagels'], ['soloPumpkin', '🎃', 'halloween'], ['soloCard', '💌'], ['soloKitchen', '🍳', 'koken']]],
+      ['Wedstrijden', '#f59e0b', 'wedstrijd', [['soloLily', '👑'], ['soloDominik', '🏆']]],
+      ['Feest', '#d97706', 'feest', [['soloPakjes', '🎁', 'sint sinterklaas']]],
+    ];
+    const tr = s => window.t ? window.t(s) : s;
+    const fold = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ł/g, 'l');
+    const games = [];
+    const box = $('gameGroups');
+    for (const grp of GROUPS) {
+      const [title, color, gwords, list] = grp;
+      const head = document.createElement('p'); head.className = 'ghead';
+      head.innerHTML = `<i style="background:${color}"></i><b></b> <span></span>`;
+      head.querySelector('b').textContent = title;
+      const grid = document.createElement('div'); grid.className = 'gg';
+      box.append(head, grid);
+      const group = { head, grid, games: [] };
+      for (const [id, icon, words = ''] of list) {
+        const b = $(id); if (!b) continue;
+        const first = b.firstChild, nl = first.nodeValue.trim();
+        // The name in the chosen language, without the old emoji in front
+        const name = tr(nl).replace(/^[^\sA-Za-zÀ-ž0-9]+\s+/u, '');
+        const small = b.querySelector('small');
+        first.remove();
+        const gi = document.createElement('span'); gi.className = 'gi'; gi.dataset.notr = 1; gi.textContent = icon; gi.style.background = color + '26';
+        const gx = document.createElement('span'); gx.className = 'gx';
+        const gn = document.createElement('span'); gn.className = 'gn'; gn.dataset.notr = 1; gn.textContent = name;
+        gx.append(gn, small); b.append(gi, gx); b.className = 'level';
+        grid.append(b);
+        const g = { id, b, icon, name, group, extra: fold(nl + ' ' + words + ' ' + gwords) };
+        games.push(g); group.games.push(g);
+      }
+      grp.el = group;
+    }
+    // Any game not in a group yet still shows, at the end
+    const rest = [...$('soloList').querySelectorAll('.level')];
+    if (rest.length) console.warn('Games without a group:', rest.map(b => b.id));
+
+    // Search: letters only, accents ignored; matches the name, the description, the group and the extra words.
+    // With no match at all, one wrong letter per word is forgiven (a word of 4 letters or more).
+    const input = $('gameSearch'), clear = $('gameSearchClear');
+    const near = (a, b) => {   // b is a word piece of the same length as a, or one longer/shorter: at most one change
+      if (Math.abs(a.length - b.length) > 1) return false;
+      let i = 0, j = 0, d = 0;
+      while (i < a.length && j < b.length) {
+        if (a[i] === b[j]) { i++; j++; continue; }
+        if (++d > 1) return false;
+        if (a.length > b.length) i++; else if (b.length > a.length) j++; else { i++; j++; }
+      }
+      return d + (a.length - i) + (b.length - j) <= 1;
+    };
+    function hay(g) { return fold(g.name + ' ' + g.b.querySelector('small').textContent + ' ' + g.extra + ' ' + g.group.head.querySelector('b').textContent); }
+    function filter() {
+      const q = fold(input.value.trim());
+      clear.hidden = !q;
+      $('gameRecentBox').hidden = !!q || !recent().length;
+      let hits = new Set();
+      if (q) {
+        const words = q.split(/\s+/);
+        const all = games.map(g => [g, hay(g)]);
+        for (const [g, h] of all) if (words.every(w => h.includes(w))) hits.add(g);
+        if (!hits.size) for (const [g, h] of all) {
+          const hw = h.split(/[^a-z0-9]+/);
+          if (words.every(w => h.includes(w) || (w.length >= 4 && hw.some(x => near(w, x.slice(0, w.length)) || near(w, x.slice(0, w.length + 1)) || near(w, x.slice(0, w.length - 1)))))) hits.add(g);
+        }
+      }
+      for (const grp of GROUPS) {
+        let n = 0;
+        for (const g of grp.el.games) { const on = !q || hits.has(g); g.b.hidden = !on; if (on) n++; }
+        grp.el.head.hidden = grp.el.grid.hidden = !n;
+        grp.el.head.querySelector('span').textContent = n;
+      }
+      $('gameNone').hidden = !q || hits.size > 0;
+    }
+    input.addEventListener('input', filter);
+    input.addEventListener('keydown', e => { if (e.key === 'Enter') input.blur(); });
+    clear.addEventListener('click', () => { input.value = ''; filter(); input.focus(); });
+
+    // Recently played: the last 5 games, newest first, kept on this device
+    function recent() { try { return JSON.parse(localStorage.getItem('raadspel-recent') || '[]').filter(id => games.some(g => g.id === id)); } catch (e) { return []; } }
+    function drawRecent() {
+      const row = $('gameRecent'); row.textContent = '';
+      for (const id of recent()) {
+        const g = games.find(x => x.id === id);
+        const r = document.createElement('button'); r.dataset.notr = 1;
+        r.innerHTML = '<b></b><small></small>';
+        r.querySelector('b').textContent = g.icon; r.querySelector('small').textContent = g.name;
+        r.addEventListener('click', () => g.b.click());
+        row.append(r);
+      }
+      $('gameRecentBox').hidden = !row.children.length || !!input.value.trim();
+    }
+    for (const g of games) g.b.addEventListener('click', () => {
+      let list = recent().filter(id => id !== g.id); list.unshift(g.id); list = list.slice(0, 5);
+      try { localStorage.setItem('raadspel-recent', JSON.stringify(list)); } catch (e) {}
+      input.value = ''; input.blur();
+      setTimeout(() => { drawRecent(); filter(); }, 0);
+    });
+    drawRecent(); filter();
+  })();
 </script>
 
 <script>
