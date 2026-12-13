@@ -11296,6 +11296,9 @@ window.HELP_UI = {"nl": {"rules": "📖 Zo speel je", "tips": "💡 Tips", "clos
   /* The solo game list: search, recently played, then the games in groups as white rows with one icon each */
   #soloList:empty, #lobbyList:empty { display: none; }
   #lobby > .card { background: none; box-shadow: none; padding: 0; }
+  /* The back / stop button of every screen sits at the top left */
+  .topback { display: flex; justify-content: flex-start; margin: 0 0 10px; }
+  .topback .back { margin: 0; }
   .gbar { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 10px; background: var(--bg); padding: 8px 0; margin: 0 0 4px; }
   .gbar .gsearch { flex: 1; margin: 0; min-width: 0; }
   .gback { margin: 0; flex: none; min-width: 56px; height: 56px; border-radius: 18px; font-size: 1.6rem; line-height: 1; padding: 0 14px; white-space: nowrap;
@@ -12111,7 +12114,7 @@ window.HELP_UI = {"nl": {"rules": "📖 Zo speel je", "tips": "💡 Tips", "clos
       <button class="level w2" id="goTogether">👫 Samen spelen<small>Met een vriend op een ander apparaat</small></button>
     </div>
     <button class="back" id="changeName" hidden>Ik ben iemand anders</button>
-    <p class="version" id="version">versie 13-12 14.17</p>
+    <p class="version" id="version">versie 13-12 14.18</p>
   </section>
 
   <!-- Naam -->
@@ -25391,6 +25394,14 @@ window.HELP_UI = {"nl": {"rules": "📖 Zo speel je", "tips": "💡 Tips", "clos
   }
   gameList('solo', 'game', 'raadspel-recent', 'soloList');
   const lobbyListDraw = gameList('lobby', 'lobbyG', 'raadspel-recent-samen', 'lobbyList');
+
+  // Every screen's back / stop button moves from the bottom to the top left (same button, same click and hold)
+  document.querySelectorAll('main > section').forEach(sec => {
+    const backs = [...sec.children].filter(c => c.classList.contains('back'));
+    if (!backs.length) return;
+    const bar = document.createElement('div'); bar.className = 'topback';
+    bar.append(...backs); sec.prepend(bar);
+  });
 
   // Every other choice button (welcome, levels, setups) gets the same look: its emoji in a square, the name and the line under it.
   // Sudoku and Mahjong keep their own plain list. A button without an emoji in front only gets the white row.
