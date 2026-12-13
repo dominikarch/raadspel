@@ -11122,6 +11122,17 @@ window.HELP_UI = {"nl": {"rules": "📖 Zo speel je", "tips": "💡 Tips", "clos
     color: var(--on); cursor: pointer; box-shadow: 0 6px 0 var(--shadow);
   }
   .level small { display: block; font-size: 1rem; opacity: .9; }
+  /* Choice buttons on the menu screens: white rows with the icon in a soft square (the colour says easy → hard) */
+  .level.lv { display: flex; align-items: center; gap: 14px; text-align: left; background: var(--card); color: var(--ink); font-size: 1.3rem;
+              padding: 10px 14px; border-radius: 18px; box-shadow: 0 4px 0 var(--shadow); }
+  .level.lv .gi { width: 56px; height: 56px; border-radius: 15px; display: flex; align-items: center; justify-content: center; font-size: 1.9rem; flex: none; background: var(--key); }
+  .level.lv .gx { min-width: 0; }
+  .level.lv .gn { display: block; font-weight: 700; line-height: 1.15; }
+  .level.lv small { color: var(--soft); opacity: 1; font-size: .95rem; line-height: 1.2; margin-top: 2px; }
+  .level.lv.l1 .gi, .level.lv.w1 .gi { background: #3cc47c33; } .level.lv.l2 .gi, .level.lv.w2 .gi { background: #4aa3ff33; }
+  .level.lv.l3 .gi, .level.lv.w3 .gi { background: #ff9f4333; } .level.lv.l4 .gi, .level.lv.w4 .gi { background: #b05cff33; }
+  .level.lv.sel { outline: 4px solid var(--ink); outline-offset: 2px; }
+  .level.lv:disabled { opacity: .4; }
   .level:active { transform: translateY(4px); box-shadow: 0 2px 0 var(--shadow); }
   .l1 { background: #3cc47c; } .l2 { background: #4aa3ff; }
   .l3 { background: #ff9f43; } .l4 { background: #b05cff; }
@@ -11285,6 +11296,11 @@ window.HELP_UI = {"nl": {"rules": "📖 Zo speel je", "tips": "💡 Tips", "clos
   /* The solo game list: search, recently played, then the games in groups as white rows with one icon each */
   #soloList:empty, #lobbyList:empty { display: none; }
   #lobby > .card { background: none; box-shadow: none; padding: 0; }
+  .gbar { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 10px; background: var(--bg); padding: 8px 0; margin: 0 0 4px; }
+  .gbar .gsearch { flex: 1; margin: 0; min-width: 0; }
+  .gback { margin: 0; flex: none; min-width: 56px; height: 56px; border-radius: 18px; font-size: 1.6rem; line-height: 1; padding: 0 14px; white-space: nowrap;
+           background: var(--card); border: 2px solid var(--key-edge); color: var(--ink); box-shadow: 0 4px 14px var(--shadow); }
+  .gback.temp { font-size: 1rem; }
   .gsearch { display: flex; align-items: center; gap: 10px; background: var(--card); border-radius: 18px; padding: 6px 10px 6px 18px;
              border: 2px solid var(--key-edge); box-shadow: 0 4px 14px var(--shadow); margin: 4px 0 8px; font-size: 1.3rem; }
   .gsearch input { flex: 1; min-width: 0; border: none; outline: none; background: none; font: inherit; color: var(--ink); padding: 8px 0; -webkit-appearance: none; appearance: none; }
@@ -12095,7 +12111,7 @@ window.HELP_UI = {"nl": {"rules": "📖 Zo speel je", "tips": "💡 Tips", "clos
       <button class="level w2" id="goTogether">👫 Samen spelen<small>Met een vriend op een ander apparaat</small></button>
     </div>
     <button class="back" id="changeName" hidden>Ik ben iemand anders</button>
-    <p class="version" id="version">versie 13-12 14.09</p>
+    <p class="version" id="version">versie 13-12 14.17</p>
   </section>
 
   <!-- Naam -->
@@ -12111,7 +12127,7 @@ window.HELP_UI = {"nl": {"rules": "📖 Zo speel je", "tips": "💡 Tips", "clos
 
   <!-- Alleen: kies een spel -->
   <section id="soloGames" class="hidden">
-    <div class="gsearch"><span aria-hidden="true">🔍</span><input id="gameSearch" type="search" placeholder="Zoek een spel…" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><button id="gameSearchClear" aria-label="Wissen" hidden>✕</button></div>
+    <div class="gbar"><button class="back gback" data-to="welcome" aria-label="Terug">←</button><div class="gsearch"><span aria-hidden="true">🔍</span><input id="gameSearch" type="search" placeholder="Zoek een spel…" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><button id="gameSearchClear" aria-label="Wissen" hidden>✕</button></div></div>
     <div id="gameRecentBox" hidden><p class="ghead">Laatst gespeeld</p><div class="grecent" id="gameRecent"></div></div>
     <div class="ggroups" id="gameGroups"></div>
     <p class="sub" id="gameNone" hidden>Geen spel gevonden</p>
@@ -12161,7 +12177,6 @@ window.HELP_UI = {"nl": {"rules": "📖 Zo speel je", "tips": "💡 Tips", "clos
       <button class="level w2" id="soloRace">🏎️ Monsterrace<small>Race drie rondes door het spookbos</small></button>
       <button class="level l4" id="soloSudoku">🧩 Sudoku<small>Cijferpuzzel in 4 levels</small></button>
     </div>
-    <button class="back" data-to="welcome">← Terug</button>
   </section>
 
   <!-- Alleen: kies een level -->
@@ -12211,7 +12226,7 @@ window.HELP_UI = {"nl": {"rules": "📖 Zo speel je", "tips": "💡 Tips", "clos
   <section id="lobby" class="hidden">
     <div class="card">
       <p class="who" id="lobbyWho"></p>
-      <div class="gsearch"><span aria-hidden="true">🔍</span><input id="lobbyGSearch" type="search" placeholder="Zoek een spel…" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><button id="lobbyGSearchClear" aria-label="Wissen" hidden>✕</button></div>
+      <div class="gbar"><button class="back gback" data-leave data-hold="together" aria-label="Stoppen">←</button><div class="gsearch"><span aria-hidden="true">🔍</span><input id="lobbyGSearch" type="search" placeholder="Zoek een spel…" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><button id="lobbyGSearchClear" aria-label="Wissen" hidden>✕</button></div></div>
       <div id="lobbyGRecentBox" hidden><p class="ghead">Laatst gespeeld</p><div class="grecent" id="lobbyGRecent"></div></div>
       <div class="ggroups" id="lobbyGGroups"></div>
       <p class="sub" id="lobbyGNone" hidden>Geen spel gevonden</p>
@@ -12251,7 +12266,6 @@ window.HELP_UI = {"nl": {"rules": "📖 Zo speel je", "tips": "💡 Tips", "clos
         <button class="level w4" id="lobbyShips">🚢 Zeeslag<small>Laat elkaars schepen zinken</small></button>
       </div>
     </div>
-    <button class="back" data-leave data-hold="together">← Stoppen</button>
   </section>
 
   <!-- Samen, raad het getal: wie verstopt? -->
@@ -17178,14 +17192,14 @@ window.HELP_UI = {"nl": {"rules": "📖 Zo speel je", "tips": "💡 Tips", "clos
   }
 
 
-  // ----- Stopping a game takes a 2-second hold, so a stray tap never ends it. Together, a question follows,
+  // ----- Stopping a game takes a 1-second hold, so a stray tap never ends it. Together, a question follows,
   // because stopping ends the game for everybody. Buttons opt in with data-hold="always" or "together".
 
-  const HOLD_MS = 2000;
+  const HOLD_MS = 1000;
   let holdOk = null, swallowUntil = 0;
   function needsHold(b) { return b.dataset.hold === 'always' || (b.dataset.hold === 'together' && mode === 'together'); }
-  function tempText(b, text) { if (!b._temp) { b._label = b.textContent; b._temp = true; } b.textContent = text; }
-  function realText(b) { if (b._temp) { b.textContent = b._label; b._temp = false; } }
+  function tempText(b, text) { if (!b._temp) { b._label = b.textContent; b._temp = true; } b.textContent = text; b.classList.add('temp'); }
+  function realText(b) { if (b._temp) { b.textContent = b._label; b._temp = false; } b.classList.remove('temp'); }
 
   document.addEventListener('click', e => {
     if (holdOk) { const b = holdOk; holdOk = null; if (e.target.closest('[data-hold]') === b) return; }
@@ -25377,6 +25391,26 @@ window.HELP_UI = {"nl": {"rules": "📖 Zo speel je", "tips": "💡 Tips", "clos
   }
   gameList('solo', 'game', 'raadspel-recent', 'soloList');
   const lobbyListDraw = gameList('lobby', 'lobbyG', 'raadspel-recent-samen', 'lobbyList');
+
+  // Every other choice button (welcome, levels, setups) gets the same look: its emoji in a square, the name and the line under it.
+  // Sudoku and Mahjong keep their own plain list. A button without an emoji in front only gets the white row.
+  document.querySelectorAll('button.level').forEach(b => {
+    if (b.closest('.ggroups, #sudokuLevel, #mahjongLevel')) return;
+    b.classList.add('lv');
+    const first = b.firstChild;
+    if (!first || first.nodeType !== 3) return;
+    const nl = first.nodeValue.trim();
+    const m = nl.match(/^([^\sA-Za-zÀ-ž0-9]+)\s+(.+)$/u);
+    if (!m) return;
+    const t = window.t ? window.t(nl) : nl, mt = t.match(/^([^\sA-Za-zÀ-ž0-9]+)\s+(.+)$/u);
+    const gi = document.createElement('span'); gi.className = 'gi'; gi.dataset.notr = 1; gi.textContent = m[1];
+    const gx = document.createElement('span'); gx.className = 'gx';
+    const gn = document.createElement('span'); gn.className = 'gn'; gn.dataset.notr = 1; gn.textContent = mt ? mt[2] : m[2];
+    first.remove();
+    const small = b.querySelector('small');
+    gx.append(gn); if (small) gx.append(small);
+    b.prepend(gi, gx);
+  });
 </script>
 
 <script>
