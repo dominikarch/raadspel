@@ -12090,6 +12090,13 @@ window.HELP_UI = {"nl": {"rules": "📖 Zo speel je", "tips": "💡 Tips", "clos
   /* Menu tiles: white like the rest, the colour stays in the pictures and icons (done = light green, chosen = outline) */
   .pic, .gw-fac, .up-lv, .cf-lv, #gwDeckBtn, #gwRulesBtn { background: var(--card); box-shadow: 0 0 0 1.5px var(--key-edge), 0 3px 0 var(--shadow); }
   .up-lv:disabled, .cf-lv:disabled { box-shadow: none; }
+  /* The number keypad: plain white keys like the menus (was pastel hearts); ✔ stays green */
+  .pad { gap: 12px; }
+  .pad button, .pad button:nth-child(n) { -webkit-mask: none; mask: none; aspect-ratio: auto; height: 72px; padding: 0; border-radius: 18px;
+    background: var(--card); color: var(--ink); box-shadow: 0 0 0 1.5px var(--key-edge), 0 4px 0 var(--shadow); }
+  .pad button.del { color: var(--soft); }
+  .pad button.go { background: var(--ok); color: var(--on); box-shadow: 0 4px 0 var(--ok-edge); }
+  .pad button:active { transform: translateY(3px); box-shadow: 0 0 0 1.5px var(--key-edge), 0 1px 0 var(--shadow); }
 </style>
 </head>
 <body>
@@ -12117,7 +12124,7 @@ window.HELP_UI = {"nl": {"rules": "📖 Zo speel je", "tips": "💡 Tips", "clos
       <button class="level w2" id="goTogether">👫 Samen spelen<small>Met een vriend op een ander apparaat</small></button>
     </div>
     <button class="back" id="changeName" hidden>Ik ben iemand anders</button>
-    <p class="version" id="version">versie 13-12 14.22</p>
+    <p class="version" id="version">versie 13-12 14.24</p>
   </section>
 
   <!-- Naam -->
