@@ -19,6 +19,18 @@
      "Aftrekken: is het bovenste cijfer te klein? Tik op het cijfer links ervan om 10 te lenen. Dat cijfer wordt 1 minder."
     ],
     [
+     "✖️",
+     "Vermenigvuldigen: reken van rechts naar links, cijfer voor cijfer. Bij twee cijfers onderaan maak je twee rijen (de tweede begint met een 0) en die tel je op."
+    ],
+    [
+     "➗",
+     "Delen met happen: haal steeds een hap (10 ×, 5 ×…) eraf tot er niets meer past. Tel de happen op: dat is het antwoord."
+    ],
+    [
+     "📏",
+     "Staartdeling: hoe vaak past het in het eerste stuk? Schrijf dat op, vermenigvuldig, trek af en haal het volgende cijfer naar beneden."
+    ],
+    [
      "⭐",
      "10 sommen per level. Zonder fouten krijg je 3 sterren."
     ]
@@ -55,6 +67,18 @@
     [
      "🔄",
      "Odejmowanie: górna cyfra za mała? Stuknij cyfrę po lewej, żeby pożyczyć 10. Ta cyfra zmniejsza się o 1."
+    ],
+    [
+     "✖️",
+     "Mnożenie: licz od prawej do lewej, cyfra po cyfrze. Przy dwóch cyfrach na dole robisz dwa wiersze (drugi zaczyna się od 0) i je dodajesz."
+    ],
+    [
+     "➗",
+     "Dzielenie kawałkami: odejmuj kawałki (10 ×, 5 ×…), aż nic się nie zmieści. Dodaj kawałki: to jest wynik."
+    ],
+    [
+     "📏",
+     "Dzielenie pisemne: ile razy mieści się w pierwszej części? Zapisz, pomnóż, odejmij i sprowadź następną cyfrę."
     ],
     [
      "⭐",
@@ -95,6 +119,18 @@
      "Subtracting: is the top digit too small? Tap the digit to its left to borrow 10. That digit becomes 1 less."
     ],
     [
+     "✖️",
+     "Multiplying: work from right to left, digit by digit. With two digits at the bottom you make two rows (the second starts with a 0) and add them up."
+    ],
+    [
+     "➗",
+     "Chunking: keep taking a chunk off (10 ×, 5 ×…) until nothing fits. Add up the chunks: that's the answer."
+    ],
+    [
+     "📏",
+     "Long division: how often does it fit into the first part? Write it down, multiply, subtract and bring the next digit down."
+    ],
+    [
      "⭐",
      "10 sums per level. No mistakes gives 3 stars."
     ]
@@ -131,6 +167,18 @@
     [
      "🔄",
      "Odčítanie: je horná číslica malá? Ťukni na číslicu vľavo a požičaj si 10. Tá číslica sa zmenší o 1."
+    ],
+    [
+     "✖️",
+     "Násobenie: počítaj sprava doľava, číslicu po číslici. Pri dvoch číslach dole urobíš dva riadky (druhý začína 0) a sčítaš ich."
+    ],
+    [
+     "➗",
+     "Delenie po kúskoch: odoberaj kúsky (10 ×, 5 ×…), kým sa nič nezmestí. Sčítaj kúsky: to je výsledok."
+    ],
+    [
+     "📏",
+     "Písomné delenie: koľkokrát sa zmestí do prvej časti? Napíš, vynásob, odčítaj a zvez ďalšiu číslicu."
     ],
     [
      "⭐",

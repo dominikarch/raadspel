@@ -905,6 +905,17 @@
   .cf-askrow input { width: 5.2em; font: inherit; font-size: 1.8rem; font-weight: 700; text-align: center; padding: 6px; border: 3px solid var(--key); border-radius: 12px; }
   .cf-ops { display: flex; flex-direction: column; gap: 4px; } .cf-ops .ts-btn { margin: 0; min-width: 48px; } .cf-ops .ts-btn.on { background: #ffd23f; }
   .cf-duoend { display: flex; justify-content: center; gap: 10px; } .cf-duoend img { width: 120px; height: 120px; border-radius: 16px; object-fit: cover; }
+  .cf-type { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 6px 0; }
+  .cf-type b { min-width: 4em; font-size: 2rem; border: 3px solid #e8a000; border-radius: 12px; padding: 2px 10px; background: #fff3bf; text-align: right; }
+  .cf-type button { font: inherit; font-size: 1.5rem; border: none; border-radius: 12px; background: var(--key); padding: 8px 14px; cursor: pointer; }
+  .cf-type button[data-k="ok"] { background: var(--ok); color: var(--on); }
+  .cf-divhead { font-size: 1.8rem; font-weight: 700; margin: 6px 0; } .cf-ask2 { font-size: 1.2rem; margin: 6px 0; }
+  .cf-happen { display: inline-block; text-align: right; font-size: 1.6rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .hp-row { display: grid; grid-template-columns: 5ch 7em; gap: 10px; align-items: center; } .hp-row span { text-align: left; font-size: 1rem; color: var(--soft); }
+  .hp-row b.minus { border-bottom: 3px solid var(--ink); } .hp-row b.minus::before { content: '− '; font-size: 1rem; }
+  .cf-divsum { font-size: 1.2rem; } .cf-bites { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; }
+  .cf-staart { font-family: ui-monospace, Menlo, monospace; font-size: 1.7rem; font-weight: 700; text-align: left; display: inline-block; margin: 6px auto; }
+  .st-line { white-space: pre; line-height: 1.35; } .st-line.under { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 5px; }
   .cf-winpic { width: 100%; border-radius: 14px; margin: 6px 0; }
   .cf-levels { display: grid; grid-template-columns: 1fr; gap: 6px; margin: 6px 0 14px; }
   .cf-lv { border: none; border-radius: 12px; background: var(--key); font: inherit; font-size: 1.05rem; font-weight: 700; color: var(--ink); padding: 10px 12px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
@@ -1988,6 +1999,8 @@
       <p class="who">🧱 Getallen bouwen</p><div class="cf-levels" id="cf-build"></div>
       <p class="who">➕ Optellen onder elkaar</p><div class="cf-levels" id="cf-add"></div>
       <p class="who">➖ Aftrekken onder elkaar</p><div class="cf-levels" id="cf-sub"></div>
+      <p class="who">✖️ Vermenigvuldigen onder elkaar</p><div class="cf-levels" id="cf-mul"></div>
+      <p class="who">➗ Delen</p><div class="cf-levels" id="cf-div"></div>
     </div>
     <button class="back" id="cfMenuBack">← Terug</button>
   </section>
@@ -2002,6 +2015,7 @@
       <div id="cfBoard"></div>
       <div id="cfBuild" hidden></div>
       <p class="ttt-status" id="cfMsg"></p>
+      <div class="cf-type" id="cfType" hidden><b></b><button data-k="del">⌫</button><button data-k="ok">✔</button></div>
       <div class="cf-pad" id="cfPad"><button data-digit="1">1</button><button data-digit="2">2</button><button data-digit="3">3</button><button data-digit="4">4</button><button data-digit="5">5</button><button data-digit="6">6</button><button data-digit="7">7</button><button data-digit="8">8</button><button data-digit="9">9</button><button data-digit="0">0</button></div>
       <div class="up-tools"><button class="ts-btn" id="cfHint">💡 Hulp</button></div>
       <div class="up-win" id="cfWin" hidden><b id="cfWinStars"></b><img class="cf-winpic" id="cfWinPic" alt=""><p>10 sommen klaar!</p><button class="again" id="cfNextLv">Volgende level ➡️</button><button class="ts-btn" id="cfToMenu">📋 Levels</button></div>
@@ -13291,11 +13305,17 @@
   // right to left; "onthouden" as a small digit above the next column; "lenen" by tapping the next column, which is
   // crossed out and made one less). Before that, "Getallen bouwen" with blocks (MAB) shows why a 10 goes one column
   // to the left. Three tracks of levels, 10 sums each; stars by mistakes; each level opens the next.
-  const CF_PLACE = ['E', 'T', 'H', 'D', 'TD'];                 // enen, tienen, honderden, duizenden (from the right)
+  const CF_PLACE = ['E', 'T', 'H', 'D', 'TD', 'HD', 'M'];                 // enen, tienen, honderden, duizenden (from the right)
   const CF_LEVELS = {
     build: [['🧱 Tot 100', 2], ['🧱 Tot 1000', 3], ['🧱 Tot 10 000', 4]],
-    add: [['➕ Tot 100, zonder onthouden', 'a1'], ['➕ Tot 100, met onthouden', 'a2'], ['➕ Honderdtallen', 'a3'], ['➕ Over de 1000', 'a4'], ['➕ Duizendtallen', 'a5']],
-    sub: [['➖ Tot 100, zonder lenen', 's1'], ['➖ Tot 100, met lenen', 's2'], ['➖ Honderdtallen', 's3'], ['➖ Lenen over een 0', 's4'], ['➖ Duizendtallen', 's5']],
+    add: [['➕ Tot 100, zonder onthouden', 'a1'], ['➕ Tot 100, met onthouden', 'a2'], ['➕ Honderdtallen', 'a3'], ['➕ Over de 1000', 'a4'], ['➕ Duizendtallen', 'a5'],
+          ['➕ Drie getallen', 'a6'], ['➕ Drie grote getallen', 'a7'], ['➕ Vier getallen', 'a8'], ['➕ Tot 100 000', 'a9']],
+    sub: [['➖ Tot 100, zonder lenen', 's1'], ['➖ Tot 100, met lenen', 's2'], ['➖ Honderdtallen', 's3'], ['➖ Lenen over een 0', 's4'], ['➖ Duizendtallen', 's5'],
+          ['➖ Lenen over nullen', 's6'], ['➖ Tot 100 000', 's7']],
+    mul: [['✖️ Keer één cijfer', 'm1'], ['✖️ Met onthouden', 'm2'], ['✖️ Honderdtallen keer één cijfer', 'm3'], ['✖️ Keer 10, 100 en 1000', 'm4'],
+          ['✖️ Twee cijfers keer twee cijfers', 'm5'], ['✖️ Drie cijfers keer twee cijfers', 'm6'], ['✖️ Drie cijfers keer drie cijfers', 'm7']],
+    div: [['➗ Happen', 'h1'], ['➗ Happen met grote getallen', 'h2'], ['➗ Happen met rest', 'h3'],
+          ['➗ Staartdeling', 'd1'], ['➗ Staartdeling met rest', 'd2'], ['➗ Staartdeling door twee cijfers', 'd3'], ['➗ Grote staartdeling', 'd4']],
   };
   const cf = { track: 'add', n: 0, q: 0, miss: 0, sum: null, build: null, scene: 's1', tiles: [] };
   // The reken-maatje (Chica, Lucy, the rainbow cheetah or the white tiger) cheers, thinks and celebrates; every sum
@@ -13324,6 +13344,39 @@
 
   // --- making a sum for a level ---
   function cfMake(kind) {
+    const R = cfRand;
+    if (kind === 'a6') return { grid: 'add', nums: [R(11, 49), R(11, 49), R(11, 49)] };
+    if (kind === 'a7') return { grid: 'add', nums: [R(120, 699), R(120, 699), R(120, 699)] };
+    if (kind === 'a8') return { grid: 'add', nums: [R(150, 2999), R(150, 2999), R(150, 999), R(15, 999)] };
+    if (kind === 'a9') { const a = R(12000, 59999), b = R(12000, 39999); return { op: '+', a, b }; }
+    if (kind === 's6') { const a = R(1, 9) * 10000 + R(0, 1) * 10, b = R(1111, a - 999); return { op: '−', a, b }; }
+    if (kind === 's7') { const a = R(30000, 99999), b = R(11000, a - 2000); return { op: '−', a, b }; }
+    if (kind[0] === 'm') {
+      for (let t = 0; t < 200; t++) {
+        let a, b;
+        if (kind === 'm1') { a = R(11, 44); b = R(2, 3); if (cfDig(a, 0) * b > 9 || cfDig(a, 1) * b > 9) continue; }
+        else if (kind === 'm2') { a = R(13, 89); b = R(3, 9); }
+        else if (kind === 'm3') { a = R(112, 899); b = R(3, 9); }
+        else if (kind === 'm4') { a = R(3, 999); b = [10, 100, 1000][R(0, 2)]; }
+        else if (kind === 'm5') { a = R(12, 89); b = R(12, 89); if (b % 10 === 0) continue; }
+        else if (kind === 'm6') { a = R(112, 899); b = R(12, 89); if (b % 10 === 0) continue; }
+        else { a = R(112, 899); b = R(112, 899); if (b % 10 === 0 || cfDig(b, 1) === 0) continue; }
+        return { op: '×', a, b };
+      }
+    }
+    if (kind[0] === 'h' || kind[0] === 'd') {
+      for (let t = 0; t < 500; t++) {
+        let d, q, r = 0;
+        if (kind === 'h1') { d = R(2, 9); q = R(11, 30); }
+        else if (kind === 'h2') { d = R(11, 25); q = R(11, 40); }
+        else if (kind === 'h3') { d = R(3, 15); q = R(11, 40); r = R(1, d - 1); }
+        else if (kind === 'd1') { d = R(2, 9); q = R(12, 99); }
+        else if (kind === 'd2') { d = R(3, 9); q = R(21, 199); r = R(1, d - 1); }
+        else if (kind === 'd3') { d = R(11, 35); q = R(12, 49); r = R(0, 1) ? R(1, d - 1) : 0; }
+        else { d = R(12, 48); q = R(105, 499); r = R(0, d - 1); }
+        return { div: kind[0] === 'h' ? 'happen' : 'staart', a: d * q + r, d };
+      }
+    }
     for (let t = 0; t < 500; t++) {
       let a, b;
       if (kind === 'a1') { a = cfRand(11, 88); b = cfRand(10, 88); if (a % 10 + b % 10 > 9 || a + b > 99) continue; }
@@ -13343,7 +13396,7 @@
   function cfMenu() {
     const D = cfDone();
     $('cfBuddies').innerHTML = Object.entries(CF_BUDDIES).map(([k, name]) => `<button data-buddy="${k}" class="${k === cfBuddy ? 'on' : ''}"><img src="maatjes/${k}-happy.jpg" alt=""><span>${name}</span></button>`).join('');
-    for (const tr of ['build', 'add', 'sub']) {
+    for (const tr of ['build', 'add', 'sub', 'mul', 'div']) {
       $('cf-' + tr).innerHTML = CF_LEVELS[tr].map((L, n) => {
         const s = D[tr + n] || 0, open = n === 0 || D[tr + (n - 1)];
         return `<button class="cf-lv${s ? ' done' : ''}" data-track="${tr}" data-n="${n}" ${open ? '' : 'disabled'}>${open ? `<span>${L[0]}</span>` : '🔒'}<small>${s ? '⭐'.repeat(s) : ''}</small></button>`;
@@ -13353,7 +13406,7 @@
   }
   function cfStart(track, n) {
     cf.duo = null; cf.watch = false; $('cfAsk').hidden = true; $('cfDuoBar').hidden = true; $('cfSecret').hidden = false; $('cfHint').hidden = false;
-    Object.assign(cf, { track, n, q: 0, miss: 0, scene: 's' + (1 + Math.floor(Math.random() * 16)), tiles: Array(10).fill(false) });
+    Object.assign(cf, { g: null, dv: null, sum: null, track, n, q: 0, miss: 0, scene: 's' + (1 + Math.floor(Math.random() * 16)), tiles: Array(10).fill(false) });
     $('cfWin').hidden = true;
     cfSecretDraw(); cfMood('happy');
     show('cijfer');
@@ -13363,13 +13416,22 @@
     $('cfMsg').textContent = '';
     $('cfTitle').innerHTML = `<span>${CF_LEVELS[cf.track][cf.n][0]}</span> · ${cf.q + 1}/10`;
     if (cf.track === 'build') return cfBuildStart();
-    cfLoad(cfMake(CF_LEVELS[cf.track][cf.n][1]));
+    cfPlay(cfMake(CF_LEVELS[cf.track][cf.n][1]));
   }
+  function cfPlay(spec) {                          // any sum: the two-row one, rows (several numbers, multiplying), or dividing
+    cf.g = null; cf.dv = null; cf.sum = null; cf.done = false;
+    if (spec.div) return cfDivStart(spec.a, spec.d, spec.div);
+    if (spec.grid === 'add') { cf.g = cfgAdd(spec.nums); return cfgDraw(); }
+    if (spec.op === '×') { cf.g = cfgMul(spec.a, spec.b); return cfgDraw(); }
+    cfLoad(spec);
+  }
+  function cfRedraw() { if (cf.g) cfgDraw(); else if (cf.dv) cfDivDraw(); else if (cf.sum) cfDraw(); }
+  function cfTitleNow() { if (cf.g) return `${cf.g.title} = ${cf.g.res}`; if (cf.dv) return `${cf.dv.a} : ${cf.dv.d} = ${cf.dv.q}${cf.dv.r ? ' rest ' + cf.dv.r : ''}`; const S = cf.sum; return `${S.a} ${S.op} ${S.b} = ${S.res}`; }
   function cfLoad(s) {
     const len = Math.max(String(s.a).length, String(s.b).length, String(s.op === '+' ? s.a + s.b : s.a - s.b).length);
     cf.sum = { ...s, len, top: cfDigits(s.a, len), bot: cfDigits(s.b, len), carry: Array(len + 1).fill(0), crossed: Array(len).fill(false), plus10: Array(len).fill(false),
                ans: Array(len).fill(null), col: 0, res: s.op === '+' ? s.a + s.b : s.a - s.b };
-    cf.build = null; cf.done = false;
+    cf.build = null; cf.done = false; cf.g = null; cf.dv = null;
     cfDraw();
   }
 
@@ -13390,7 +13452,7 @@
     h += '<div></div>' + cols.map(c => cell(c, S.ans[c] ?? (c === S.col && !cf.done && S.need !== 'carry' ? '?' : ''), 'ans' + (S.ans[c] !== null ? ' set' : '') + (S.need === 'carry' ? ' wait' : ''))).join('');
     h += '</div>';
     $('cfBoard').innerHTML = h;
-    $('cfPad').hidden = !!cf.done || !!cf.watch; $('cfBuild').hidden = true;
+    $('cfPad').hidden = !!cf.done || !!cf.watch; $('cfBuild').hidden = true; $('cfType').hidden = true;
   }
   // what belongs in the active column now
   function cfWant() {
@@ -13413,7 +13475,7 @@
     S.col++;
     if (S.op === '+' && w.carry) {                    // now the 1 to remember: she writes it herself
       S.need = 'carry'; cfDraw(); cfDuoProgress();
-      return cfSay(`${w.sum} = 1 ${c === 0 ? 'tiental' : c === 1 ? 'honderdtal' : 'duizendtal'} en ${w.digit}. Schrijf nu de 1 boven de ${['tienen', 'honderden', 'duizenden', 'tienduizenden'][c]}!`);
+      return cfSay(`${w.sum} = 1 ${['tiental', 'honderdtal', 'duizendtal', 'tienduizendtal', 'honderdduizendtal'][c]} en ${w.digit}. Schrijf nu de 1 boven de ${['tienen', 'honderden', 'duizenden', 'tienduizenden'][c]}!`);
     }
     cfSay('');
     cfDuoProgress();
@@ -13456,7 +13518,10 @@
   const cfSay = t => { $('cfMsg').textContent = t; };
   const cfShake = () => { const g = document.querySelector('.cf-c.carry.ask') || document.querySelector('.cf-c.ans.on'); if (g) { g.classList.remove('shake'); void g.offsetWidth; g.classList.add('shake'); } blip(180); cfMood('think', 2200); };
   function cfHint() {
-    const S = cf.sum; if (!S || cf.done) return cfBuildHint();
+    if (cf.done || cf.watch) return;
+    if (cf.g) { cf.miss++; return cfSay(`💡 ${cf.g.steps[cf.g.si].hint}`); }
+    if (cf.dv) return cfDivHint();
+    const S = cf.sum; if (!S) return cfBuildHint();
     cf.miss++;
     if (S.need === 'carry') return cfSay('💡 Je had meer dan 9. Schrijf een 1 boven de volgende kolom.');
     const w = cfWant(), name = ['enen', 'tienen', 'honderden', 'duizenden'][S.col];
@@ -13507,7 +13572,9 @@
     }
   }
 
-  $('cfPad').addEventListener('click', e => { const b = e.target.closest('[data-digit]'); if (!b) return; const d = Number(b.dataset.digit); if (cf.build) cfType(d); else cfDigit(d); });
+  $('cfPad').addEventListener('click', e => { const b = e.target.closest('[data-digit]'); if (!b) return; const d = Number(b.dataset.digit); if (cf.build) cfType(d); else if (cf.dv) cfDivDigit(d); else if (cf.g) cfgDigit(d); else cfDigit(d); });
+  $('cfType').addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (!b || !cf.dv) return; if (b.dataset.k === 'del') { cf.dv.typed = cf.dv.typed.slice(0, -1); cfDivDraw(); } else cfDivEnter(); });
+  $('cfBoard').addEventListener('click', e => { const b = e.target.closest('[data-bite]'); if (b) return cfDivBite(Number(b.dataset.bite)); if (e.target.closest('#cfDown')) cfDivDown(); });
   $('cfBoard').addEventListener('click', e => { const c = e.target.closest('.cf-c.tap'); if (c) cfBorrow(Number(c.dataset.col)); });
   $('cfBuild').addEventListener('click', e => {
     const b = e.target.closest('[data-p]');
@@ -13524,6 +13591,224 @@
   $('cfMenuBack').addEventListener('click', () => show('soloGames'));
 
 
+
+  // ----- Cijferen with rows: adding several numbers and multiplying (one mechanism). A sum is a list of rows on an HTE
+  // grid and a list of steps; each step asks one digit: in an answer row, or a carried digit above the top row, which
+  // the player writes herself. Multiplying: one row per digit of the multiplier (a 0 first for the tens, 00 for the
+  // hundreds), then those rows are added. cf.g holds the grid while such a sum is played.
+  const CF_COLNAME = ['enen', 'tienen', 'honderden', 'duizenden', 'tienduizenden', 'honderdduizenden', 'miljoenen'];
+  const cfDig = (x, i) => Math.floor(x / 10 ** i) % 10;
+  const cfLen = x => String(x).length;
+  function cfgAdd(nums) {                         // several numbers under each other
+    const total = nums.reduce((a, b) => a + b, 0), W = cfLen(total);
+    const rows = nums.map((n, i) => ({ op: i === nums.length - 1 ? '+' : '', fixed: n })).concat([{ line: true }, { ans: true, digits: {} }]);
+    const R = rows.length - 1, steps = []; let carry = 0;
+    for (let c = 0; c < W; c++) {
+      const parts = nums.filter(n => cfLen(n) > c).map(n => cfDig(n, c)), s = parts.reduce((a, b) => a + b, 0) + carry;
+      const expr = parts.concat(carry ? [carry] : []).join(' + ');
+      steps.push({ row: R, col: c, expect: s % 10, hint: `${expr} = ${s}`, say: s >= 10 && c < W - 1 ? ['{0} = {1}. Schrijf {2} en onthoud {3}!', expr, s, s % 10, Math.floor(s / 10)] : null });
+      carry = Math.floor(s / 10);
+      if (carry && c < W - 1) steps.push({ carry: true, col: c + 1, expect: carry, hint: `${s} = ${carry} × 10 + ${s % 10}` });
+    }
+    return { W, rows, steps, si: 0, carry: {}, title: nums.join(' + '), res: total };
+  }
+  function cfgMul(a, b) {                         // a × b, the multiplier under it
+    const prod = a * b, W = Math.max(cfLen(prod), cfLen(a), cfLen(b) + 1), rows = [{ fixed: a }, { op: '×', fixed: b }, { line: true }];
+    const parts = [], steps = [];
+    for (let j = 0; j < cfLen(b); j++) {
+      const m = cfDig(b, j); if (!m && cfLen(b) > 1) continue;   // a 0 in the multiplier: no row
+      const r = rows.length; rows.push({ ans: true, digits: {} }); parts.push({ r, value: a * m * 10 ** j });
+      for (let z = 0; z < j; z++) steps.push({ row: r, col: z, expect: 0, hint: `Schrijf eerst een 0: je rekent nu met de ${CF_COLNAME[j]}.`, say: z === 0 ? ['Je rekent nu met de {0}: schrijf eerst {1} nul(len).', CF_COLNAME[j], j] : null });
+      let carry = 0;
+      for (let i = 0; i < cfLen(a); i++) {
+        const p = cfDig(a, i) * m + carry, last = i === cfLen(a) - 1, expr = `${m} × ${cfDig(a, i)}${carry ? ' + ' + carry : ''}`;
+        steps.push({ row: r, col: i + j, expect: p % 10, hint: `${expr} = ${p}`,
+                     say: p >= 10 ? (last ? ['{0} = {1}. Schrijf {2}, en zet de {3} ervoor!', expr, p, p % 10, Math.floor(p / 10)] : ['{0} = {1}. Schrijf {2} en onthoud {3}!', expr, p, p % 10, Math.floor(p / 10)]) : null });
+        carry = Math.floor(p / 10);
+        if (carry && !last) steps.push({ carry: true, col: i + 1, expect: carry, hint: `${p} = ${carry} × 10 + ${p % 10}` });
+        if (carry && last) steps.push({ row: r, col: i + j + 1, expect: carry, hint: `Zet de ${carry} ervoor`, say: null });
+      }
+      steps[steps.length - 1].endRow = true;
+      // the carries of this row are wiped before the next row starts
+      const first = steps.findIndex(s => s.row === r); if (first >= 0) steps[first].clearCarries = true;
+    }
+    if (parts.length > 1) {                        // add the rows
+      rows[parts[parts.length - 1].r].op = '+';
+      rows.push({ line: true }); const R = rows.length; rows.push({ ans: true, digits: {} });
+      let carry = 0;
+      for (let c = 0; c < cfLen(prod); c++) {
+        const ds = parts.filter(pt => pt.value >= 10 ** c || c === 0).map(pt => cfDig(pt.value, c)), s = ds.reduce((x, y) => x + y, 0) + carry;
+        const expr = ds.concat(carry ? [carry] : []).join(' + ');
+        steps.push({ row: R, col: c, expect: s % 10, clearCarries: c === 0, hint: `${expr} = ${s}`, say: c === 0 ? ['Nu tel je de rijen op.'] : null });
+        carry = Math.floor(s / 10);
+        if (carry && c < cfLen(prod) - 1) steps.push({ carry: true, col: c + 1, expect: carry, hint: `${s} = ${carry} × 10 + ${s % 10}` });
+      }
+    }
+    return { W, rows, steps: steps.filter(s => s.expect !== null && s.expect !== undefined), si: 0, carry: {}, title: `${a} × ${b}`, res: prod };
+  }
+  // what the active step asks; filling it in
+  function cfgDraw() {
+    const G = cf.g, W = G.W, cols = [...Array(W).keys()].reverse(), st = G.steps[G.si];
+    const on = (r, c) => st && !cf.done && ((st.carry && r === 'carry' && st.col === c) || (!st.carry && st.row === r && st.col === c));
+    const cell = (inner, cls, r, c) => `<div class="cf-c ${cls}${on(r, c) ? (r === 'carry' ? ' ask' : ' on') : ''}">${inner}</div>`;
+    let h = `<div class="cf-grid" style="grid-template-columns: 1.4em repeat(${W}, 2.2em)">`;
+    h += '<div></div>' + cols.map(c => `<div class="cf-c head"><b class="cf-place">${CF_PLACE[c] || ''}</b></div>`).join('');
+    h += '<div></div>' + cols.map(c => cell(G.carry[c] !== undefined ? `<i class="cf-carry">${G.carry[c]}</i>` : on('carry', c) ? '<i class="cf-carry">?</i>' : '', 'carry', 'carry', c)).join('');
+    G.rows.forEach((row, r) => {
+      if (row.line) { h += `<div class="cf-line" style="grid-column: 1 / span ${W + 1}"></div>`; return; }
+      h += `<div class="cf-op">${row.op || ''}</div>`;
+      h += cols.map(c => {
+        if (row.fixed !== undefined) return cell(c < cfLen(row.fixed) ? cfDig(row.fixed, c) : '', 'num', r, c);
+        const v = row.digits[c];
+        return cell(v !== undefined ? v : on(r, c) ? '?' : '', 'ans' + (v !== undefined ? ' set' : ''), r, c);
+      }).join('');
+    });
+    $('cfBoard').innerHTML = h + '</div>';
+    $('cfPad').hidden = !!cf.done || !!cf.watch; $('cfBuild').hidden = true; $('cfType').hidden = true;
+  }
+  function cfgDigit(d) {
+    const G = cf.g; if (!G || cf.done || cf.watch) return;
+    const st = G.steps[G.si];
+    if (d !== st.expect) {
+      cf.miss++; G.wrong = (G.wrong || 0) + 1; cfShake();
+      return cfSay(st.carry ? 'Boven de volgende kolom schrijf je het tiental dat je onthoudt.' : G.wrong >= 2 ? `💡 ${st.hint}` : 'Nog niet goed. Reken deze kolom nog eens.');
+    }
+    G.wrong = 0;
+    if (st.carry) G.carry[st.col] = d; else G.rows[st.row].digits[st.col] = d;
+    blip(st.carry ? 800 : 700); cfMood('happy');
+    G.si++;
+    const next = G.steps[G.si];
+    if (next && next.clearCarries) G.carry = {};
+    if (st.say) cfSayT(st.say); else cfSay('');
+    if (next && next.say && !st.say) cfSayT(next.say);
+    cfDuoProgress();
+    if (G.si >= G.steps.length) return cfgSolved();
+    cfgDraw();
+  }
+  function cfgSolved() {
+    cf.done = true; cfgDraw(); blip(900); setTimeout(() => blip(1200), 120); cfUncover();
+    cfSay(`🎉 ${cf.g.title} = ${cf.g.res}`);
+    if (cf.duo) return cfDuoSolved();
+    setTimeout(cfAfter, 1400);
+  }
+  // a sentence with numbers in it: the Dutch template goes through the translator with its numbers filled in
+  function cfSayT([t, ...a]) { let s = t; a.forEach((x, k) => { s = s.split(`{${k}}`).join(x); }); cfSay(s); }
+
+  // ----- Delen: happen (take bites of the divisor) and staartdeling (long division, digit by digit). The answers are
+  // typed as whole numbers on the keypad (⌫ and ✔). cf.dv holds the division while one is played.
+  const CF_BITES = [1, 2, 3, 4, 5, 10, 20, 30, 40, 50, 100, 200, 500, 1000];
+  function cfDivStart(a, d, way) {
+    cf.g = null; cf.sum = null; cf.build = null; cf.done = false;
+    cf.dv = { a, d, way, rest: a, bites: [], phase: way === 'happen' ? 'pick' : 'qd', typed: '', q: Math.floor(a / d), r: a % d,
+              // staartdeling: where we are in the dividend, the number now being divided, the quotient so far, the lines
+              pos: 0, cur: 0, quo: '', lines: [] };
+    if (way === 'staart') cfStaartTake();
+    cfDivDraw();
+  }
+  // staartdeling: take digits until the number is at least the divisor (or the digits run out)
+  function cfStaartTake() {
+    const D = cf.dv, s = String(D.a);
+    if (D.pos === 0) { while (D.pos < s.length && (D.cur < D.d || D.pos === 0)) { D.cur = D.cur * 10 + Number(s[D.pos]); D.pos++; if (D.cur >= D.d) break; } }
+  }
+  function cfDivDraw() {
+    const D = cf.dv; let h = '', ask = '';
+    if (D.way === 'happen') {
+      h += `<p class="cf-divhead">${D.a} : ${D.d} = ${D.phase === 'done' ? `<b>${D.q}</b>${D.r ? ` <span>rest</span> <b>${D.r}</b>` : ''}` : '?'}</p><div class="cf-happen">`;
+      h += `<div class="hp-row"><b>${D.a}</b><span></span></div>`;
+      for (const b of D.bites) h += `<div class="hp-row"><b class="minus">${b.prod ?? '…'}</b><span>${b.k} × ${D.d}</span></div><div class="hp-row"><b>${b.rest ?? ''}</b><span></span></div>`;
+      h += `</div>`;
+      if (D.phase === 'sum' || D.phase === 'done') h += `<p class="cf-divsum"><span>Happen samen</span>: ${D.bites.map(b => b.k).join(' + ')} = <b>${D.phase === 'done' ? D.q : '?'}</b></p>`;
+      if (D.phase === 'pick') ask = `<p class="cf-ask2"><span>Hoe vaak haal je ${D.d} eraf?</span></p><div class="cf-bites">${CF_BITES.filter(k => k * D.d <= D.rest).map(k => `<button class="ts-btn" data-bite="${k}">${k} ×</button>`).join('')}</div>`;
+      if (D.phase === 'prod') ask = `<p class="cf-ask2"><span>Hoeveel is</span> ${D.k} × ${D.d}?</p>`;
+      if (D.phase === 'rest') ask = `<p class="cf-ask2"><span>Wat blijft er over?</span> ${D.rest} − ${D.bites[D.bites.length - 1].prod}</p>`;
+      if (D.phase === 'sum') ask = `<p class="cf-ask2"><span>Tel de happen op.</span></p>`;
+    } else {
+      h += `<div class="cf-staart">`;
+      const lead = String(D.d).length + 3, s = String(D.a);
+      h += `<div class="st-line" style="padding-left:0">${D.d} / ${s} \\ <b>${D.quo || ''}${D.phase === 'done' ? (D.r ? ` <span>rest</span> ${D.r}` : '') : ''}</b></div>`;
+      for (const L of D.lines) h += `<div class="st-line${L.under ? ' under' : ''}" style="padding-left:${lead + L.end - String(L.text).length + 1}ch">${L.text}</div>`;
+      h += `</div>`;
+      if (D.phase === 'qd') ask = `<p class="cf-ask2"><span>Hoe vaak past ${D.d} in ${D.cur}?</span></p>`;
+      if (D.phase === 'prod') ask = `<p class="cf-ask2">${D.qd} × ${D.d} = ?</p>`;
+      if (D.phase === 'diff') ask = `<p class="cf-ask2">${D.cur} − ${D.prod} = ?</p>`;
+      if (D.phase === 'down') ask = `<p class="cf-ask2"><span>Haal het volgende cijfer naar beneden.</span></p><button class="again" id="cfDown">⬇️ ${String(D.a)[D.pos]}</button>`;
+    }
+    $('cfBoard').innerHTML = h + ask;
+    const typing = ['prod', 'rest', 'sum', 'qd', 'diff'].includes(D.phase) && !cf.done && !cf.watch;
+    $('cfPad').hidden = !typing; $('cfType').hidden = !typing || D.phase === 'qd'; $('cfBuild').hidden = true;
+    $('cfType').querySelector('b').textContent = D.typed || ' ';
+  }
+  function cfDivOk(msg) { cf.dv.typed = ''; blip(700); cfMood('happy'); cfSay(msg || ''); cfDuoProgress(); }
+  function cfDivWrong(tip) { cf.miss++; cf.dv.typed = ''; cfShake(); cfSay(tip); cfDivDraw(); }
+  function cfDivEnter() {
+    const D = cf.dv; if (!D || D.typed === '') return;
+    const n = Number(D.typed);
+    if (D.way === 'happen') {
+      const b = D.bites[D.bites.length - 1];
+      if (D.phase === 'prod') { if (n !== D.k * D.d) return cfDivWrong(`Nog niet goed. ${D.k} × ${D.d}: reken het in stapjes.`); b.prod = n; D.phase = 'rest'; cfDivOk(); }
+      else if (D.phase === 'rest') {
+        if (n !== D.rest - b.prod) return cfDivWrong('Nog niet goed. Haal het van elkaar af.');
+        b.rest = n; D.rest = n; cfDivOk();
+        D.phase = D.rest >= D.d ? 'pick' : 'sum';
+        if (D.phase === 'sum') cfSay(D.rest ? `Er past geen ${D.d} meer in ${D.rest}: dat is de rest.` : 'Alles is op!');
+      } else if (D.phase === 'sum') {
+        if (n !== D.q) return cfDivWrong('Nog niet goed. Tel alle happen bij elkaar.');
+        D.phase = 'done'; cfDivOk(); return cfDivSolved();
+      }
+    } else {
+      if (D.phase === 'prod') { if (n !== D.qd * D.d) return cfDivWrong(`Nog niet goed: ${D.qd} × ${D.d}.`); D.prod = n; D.lines.push({ text: n, end: D.pos - 1, under: true }); D.phase = 'diff'; cfDivOk(); }
+      else if (D.phase === 'diff') {
+        if (n !== D.cur - D.prod) return cfDivWrong('Nog niet goed. Haal het van elkaar af.');
+        D.cur = n; D.lines.push({ text: n, end: D.pos - 1 }); cfDivOk();
+        if (D.pos < String(D.a).length) D.phase = 'down'; else { D.phase = 'done'; return cfDivSolved(); }
+      }
+    }
+    cfDivDraw();
+  }
+  function cfDivDigit(d) {
+    const D = cf.dv; if (!D || cf.done || cf.watch) return;
+    if (D.way === 'staart' && D.phase === 'qd') {        // one digit of the answer: checked straight away
+      const q = Math.floor(D.cur / D.d);
+      if (d !== q) return cfDivWrong(d * D.d > D.cur ? `${d} × ${D.d} = ${d * D.d}: dat is te veel.` : `${d} × ${D.d} = ${d * D.d}: er past nog meer in.`);
+      D.qd = d; D.quo += d; cfDivOk();
+      if (d === 0) { D.prod = 0; if (D.pos < String(D.a).length) D.phase = 'down'; else { D.phase = 'done'; return cfDivSolved(); } }
+      else D.phase = 'prod';
+      return cfDivDraw();
+    }
+    if (D.typed.length < 6) D.typed += d;
+    cfDivDraw();
+  }
+  function cfDivBite(k) {
+    const D = cf.dv; if (!D || D.phase !== 'pick' || k * D.d > D.rest) return;
+    D.k = k; D.bites.push({ k, prod: null, rest: null }); D.phase = 'prod'; blip(500);
+    cfSay(''); cfDivDraw();
+  }
+  function cfDivDown() {
+    const D = cf.dv; if (!D || D.phase !== 'down') return;
+    D.cur = D.cur * 10 + Number(String(D.a)[D.pos]); D.pos++;
+    const L = D.lines[D.lines.length - 1]; if (L && !L.under) { L.text = D.cur; L.end = D.pos - 1; } else D.lines.push({ text: D.cur, end: D.pos - 1 });
+    D.phase = 'qd'; blip(500); cfDuoProgress(); cfDivDraw();
+  }
+  function cfDivSolved() {
+    const D = cf.dv;
+    cf.done = true; cfDivDraw(); blip(900); setTimeout(() => blip(1200), 120); cfUncover();
+    cfSay(`🎉 ${D.a} : ${D.d} = ${D.q}${D.r ? ` rest ${D.r}` : ''}`);
+    if (cf.duo) return cfDuoSolved();
+    setTimeout(cfAfter, 1800);
+  }
+  function cfDivHint() {
+    const D = cf.dv; cf.miss++;
+    if (D.way === 'happen') {
+      if (D.phase === 'pick') { const best = CF_BITES.filter(k => k * D.d <= D.rest).pop(); return cfSay(`💡 Neem een grote hap: ${best} × ${D.d} = ${best * D.d}.`); }
+      if (D.phase === 'prod') return cfSay(`💡 ${D.k} × ${D.d} = ${D.k * D.d}`);
+      if (D.phase === 'rest') return cfSay(`💡 ${D.rest} − ${D.bites[D.bites.length - 1].prod} = ${D.rest - D.bites[D.bites.length - 1].prod}`);
+      if (D.phase === 'sum') return cfSay(`💡 ${D.bites.map(b => b.k).join(' + ')} = ${D.q}`);
+    }
+    if (D.phase === 'qd') return cfSay(`💡 ${Math.floor(D.cur / D.d)} × ${D.d} = ${Math.floor(D.cur / D.d) * D.d}, en dat past in ${D.cur}.`);
+    if (D.phase === 'prod') return cfSay(`💡 ${D.qd} × ${D.d} = ${D.qd * D.d}`);
+    if (D.phase === 'diff') return cfSay(`💡 ${D.cur} − ${D.prod} = ${D.cur - D.prod}`);
+    if (D.phase === 'down') return cfSay('💡 Tik op de knop met het pijltje.');
+  }
 
   // ----- 🔢 Cijferen samen (two devices): each picks a reken-maatje; in turn one thinks up a sum for the other, who
   // works it out in columns while the first watches live. 6 rounds (3 each), stars per sum (no mistakes = 3).
@@ -13556,7 +13841,7 @@
       D.phase = 'ask';
       $('cfAsk').hidden = false;
       $('cfAsk').innerHTML = `<p class="who"><span>Bedenk een som voor</span> ${other.name}</p>
-        <div class="cf-askrow"><input id="cfA" inputmode="numeric" maxlength="4" autocomplete="off"><div class="cf-ops"><button class="ts-btn on" data-op="+">➕</button><button class="ts-btn" data-op="−">➖</button></div><input id="cfB" inputmode="numeric" maxlength="4" autocomplete="off"></div>
+        <div class="cf-askrow"><input id="cfA" inputmode="numeric" maxlength="4" autocomplete="off"><div class="cf-ops"><button class="ts-btn on" data-op="+">➕</button><button class="ts-btn" data-op="−">➖</button><button class="ts-btn" data-op="×">✖️</button></div><input id="cfB" inputmode="numeric" maxlength="4" autocomplete="off"></div>
         <button class="again" id="cfSend">Stuur ➡️</button>`;
       cfSay('');
     } else {
@@ -13569,37 +13854,38 @@
     if (!Number.isInteger(a) || !Number.isInteger(b) || a < 1 || b < 1 || a > 9999 || b > 9999) return cfSay('Typ twee getallen van 1 tot 9999.');
     if (op === '+' && a + b > 9999) return cfSay('Samen mag het niet meer dan 9999 zijn.');
     if (op === '−' && a < b) return cfSay('Bij min moet het bovenste getal het grootste zijn.');
+    if (op === '×' && (b > 999 || a * b > 999999)) return cfSay('Bij keer: het onderste getal tot 999, en samen niet meer dan 999 999.');
     send('cfask', { a, b, op });
     cf.duo.phase = 'watch'; $('cfAsk').hidden = true;
-    cf.watch = true; cfLoad({ a, b, op }); cfSay(`⏳ ${other.name} rekent…`);
+    cf.watch = true; cfPlay({ a, b, op }); cfSay(`⏳ ${other.name} rekent…`);
   }
   function cfDuoAsked(m) {                         // the other one sent me a sum
     const D = cf.duo; if (!D || D.asker !== 'them') return;
     D.phase = 'solve'; cf.watch = false; cf.miss = 0; $('cfAsk').hidden = true; $('cfHint').hidden = false;
-    cfLoad({ a: m.a, b: m.b, op: m.op });
+    cfPlay({ a: m.a, b: m.b, op: m.op });
     cfSay(`${other.name} geeft jou een som. Begin rechts!`);
   }
   function cfDuoProgress() {
     if (!cf.duo || cf.duo.phase !== 'solve') return;
-    send('cfprog', { sum: cf.sum, miss: cf.miss });
+    send('cfprog', { sum: cf.sum, g: cf.g, dv: cf.dv, miss: cf.miss });
   }
   function cfDuoSeen(m) {                          // live: what the solver has filled in so far
-    if (!cf.duo || cf.duo.phase !== 'watch' || !m.sum) return;
-    cf.sum = m.sum; cf.watch = true; cfDraw();
+    if (!cf.duo || cf.duo.phase !== 'watch') return;
+    cf.sum = m.sum || null; cf.g = m.g || null; cf.dv = m.dv || null; cf.watch = true; cfRedraw();
     cfSay(`⏳ ${other.name} rekent… (${m.miss} ${m.miss === 1 ? 'foutje' : 'foutjes'})`);
   }
   const cfStarsFor = miss => miss === 0 ? 3 : miss <= 2 ? 2 : 1;
   function cfDuoSolved() {                         // I solved it
     const D = cf.duo, st = cfStarsFor(cf.miss);
-    D.stars.me += st; send('cfdone', { miss: cf.miss, sum: cf.sum });
+    D.stars.me += st; send('cfdone', { miss: cf.miss, sum: cf.sum, g: cf.g, dv: cf.dv });
     cfMood('party', 2500);
     setTimeout(() => cfDuoNextRound(), 2200);
   }
   function cfDuoDone(m) {                          // the other one solved my sum
     const D = cf.duo; if (!D || D.phase !== 'watch') return;
     D.stars.them += cfStarsFor(m.miss);
-    if (m.sum) { cf.sum = m.sum; cf.done = true; cfDraw(); }
-    cfSay(`🎉 ${other.name}: ${cf.sum.a} ${cf.sum.op} ${cf.sum.b} = ${cf.sum.res} ${'⭐'.repeat(cfStarsFor(m.miss))}`);
+    cf.sum = m.sum || null; cf.g = m.g || null; cf.dv = m.dv || null; cf.done = true; cfRedraw();
+    cfSay(`🎉 ${other.name}: ${cfTitleNow()} ${'⭐'.repeat(cfStarsFor(m.miss))}`);
     cfMood('happy', 2000);
     setTimeout(() => cfDuoNextRound(), 2200);
   }
