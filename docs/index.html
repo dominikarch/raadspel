@@ -12087,6 +12087,9 @@ window.HELP_UI = {"nl": {"rules": "📖 Zo speel je", "tips": "💡 Tips", "clos
   .dk-score { font-size: 1.2rem; margin-bottom: 6px; } .dk-score b { font-size: 1.5rem; margin: 0 8px; }
   #dkStatus > span, #dkStatus > b { display: block; }
   #dkBtn { touch-action: none; user-select: none; -webkit-user-select: none; }
+  /* Menu tiles: white like the rest, the colour stays in the pictures and icons (done = light green, chosen = outline) */
+  .pic, .gw-fac, .up-lv, .cf-lv, #gwDeckBtn, #gwRulesBtn { background: var(--card); box-shadow: 0 0 0 1.5px var(--key-edge), 0 3px 0 var(--shadow); }
+  .up-lv:disabled, .cf-lv:disabled { box-shadow: none; }
 </style>
 </head>
 <body>
@@ -12114,7 +12117,7 @@ window.HELP_UI = {"nl": {"rules": "📖 Zo speel je", "tips": "💡 Tips", "clos
       <button class="level w2" id="goTogether">👫 Samen spelen<small>Met een vriend op een ander apparaat</small></button>
     </div>
     <button class="back" id="changeName" hidden>Ik ben iemand anders</button>
-    <p class="version" id="version">versie 13-12 14.18</p>
+    <p class="version" id="version">versie 13-12 14.22</p>
   </section>
 
   <!-- Naam -->
