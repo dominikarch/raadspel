@@ -1,0 +1,156 @@
+{
+ "cijfer": {
+  "nl": {
+   "rules": [
+    [
+     "🧱",
+     "Getallen bouwen: een getal bestaat uit duizenden, honderden, tienen en enen. Bouw het met blokken."
+    ],
+    [
+     "➡️",
+     "Onder elkaar rekenen begin je altijd rechts, bij de enen. Dan de tienen, de honderden…"
+    ],
+    [
+     "1️⃣",
+     "Optellen: komt een kolom boven de 9? Schrijf het laatste cijfer en onthoud 1: die komt klein boven de volgende kolom."
+    ],
+    [
+     "🔄",
+     "Aftrekken: is het bovenste cijfer te klein? Tik op het cijfer links ervan om 10 te lenen. Dat cijfer wordt 1 minder."
+    ],
+    [
+     "⭐",
+     "10 sommen per level. Zonder fouten krijg je 3 sterren."
+    ]
+   ],
+   "tips": [
+    [
+     "👆",
+     "Kijk welk vakje geel is: daar reken je nu."
+    ],
+    [
+     "🧱",
+     "Weet je het niet? Denk aan de blokken: 10 enen = 1 tien."
+    ],
+    [
+     "💡",
+     "Hulp zegt de som van de kolom, maar telt als een foutje."
+    ]
+   ]
+  },
+  "pl": {
+   "rules": [
+    [
+     "🧱",
+     "Budowanie liczb: liczba składa się z tysięcy, setek, dziesiątek i jedności. Zbuduj ją z klocków."
+    ],
+    [
+     "➡️",
+     "Licząc pisemnie, zawsze zaczynasz od prawej, od jedności. Potem dziesiątki, setki…"
+    ],
+    [
+     "1️⃣",
+     "Dodawanie: w kolumnie wychodzi więcej niż 9? Napisz ostatnią cyfrę, a 1 przenieś: mała 1 nad następną kolumną."
+    ],
+    [
+     "🔄",
+     "Odejmowanie: górna cyfra za mała? Stuknij cyfrę po lewej, żeby pożyczyć 10. Ta cyfra zmniejsza się o 1."
+    ],
+    [
+     "⭐",
+     "10 działań na poziom. Bez błędów dostajesz 3 gwiazdki."
+    ]
+   ],
+   "tips": [
+    [
+     "👆",
+     "Patrz, które pole jest żółte: tam teraz liczysz."
+    ],
+    [
+     "🧱",
+     "Nie wiesz? Pomyśl o klockach: 10 jedności = 1 dziesiątka."
+    ],
+    [
+     "💡",
+     "Pomoc podaje działanie w kolumnie, ale liczy się jako błąd."
+    ]
+   ]
+  },
+  "en": {
+   "rules": [
+    [
+     "🧱",
+     "Building numbers: a number is made of thousands, hundreds, tens and ones. Build it with blocks."
+    ],
+    [
+     "➡️",
+     "In column sums you always start on the right, with the ones. Then the tens, the hundreds…"
+    ],
+    [
+     "1️⃣",
+     "Adding: does a column go over 9? Write the last digit and carry 1: it goes small above the next column."
+    ],
+    [
+     "🔄",
+     "Subtracting: is the top digit too small? Tap the digit to its left to borrow 10. That digit becomes 1 less."
+    ],
+    [
+     "⭐",
+     "10 sums per level. No mistakes gives 3 stars."
+    ]
+   ],
+   "tips": [
+    [
+     "👆",
+     "Look which box is yellow: that's where you work now."
+    ],
+    [
+     "🧱",
+     "Not sure? Think of the blocks: 10 ones = 1 ten."
+    ],
+    [
+     "💡",
+     "Help tells you the column's sum, but counts as a mistake."
+    ]
+   ]
+  },
+  "sk": {
+   "rules": [
+    [
+     "🧱",
+     "Stavanie čísel: číslo sa skladá z tisícok, stoviek, desiatok a jednotiek. Postav ho z kociek."
+    ],
+    [
+     "➡️",
+     "Pri písomnom počítaní začínaš vždy vpravo, pri jednotkách. Potom desiatky, stovky…"
+    ],
+    [
+     "1️⃣",
+     "Sčítanie: je v stĺpci viac ako 9? Napíš poslednú číslicu a 1 prenes: malá 1 nad ďalší stĺpec."
+    ],
+    [
+     "🔄",
+     "Odčítanie: je horná číslica malá? Ťukni na číslicu vľavo a požičaj si 10. Tá číslica sa zmenší o 1."
+    ],
+    [
+     "⭐",
+     "10 príkladov na úroveň. Bez chýb dostaneš 3 hviezdy."
+    ]
+   ],
+   "tips": [
+    [
+     "👆",
+     "Pozri, ktoré políčko je žlté: tam teraz počítaš."
+    ],
+    [
+     "🧱",
+     "Nevieš? Mysli na kocky: 10 jednotiek = 1 desiatka."
+    ],
+    [
+     "💡",
+     "Pomoc povie príklad v stĺpci, ale počíta sa ako chyba."
+    ]
+   ]
+  }
+ }
+}
