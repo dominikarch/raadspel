@@ -11750,7 +11750,7 @@ window.HELP_UI = {"nl": {"rules": "📖 Zo speel je", "tips": "💡 Tips", "clos
   .tg-piece { stroke: #fff; stroke-width: .05; cursor: grab; } .tg-piece.sel { stroke: #2b2140; stroke-width: .09; } .tg-piece.in { stroke: rgba(255,255,255,.8); }
   #tgLines.on { background: #ffd23f; }
   /* Cijferen */
-  .cf-buddies { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 10px; }
+  .cf-buddies { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 10px; }
   .cf-buddies button { border: 4px solid transparent; border-radius: 14px; background: #fff; padding: 3px; font: inherit; font-size: .7rem; font-weight: 700; color: var(--ink); cursor: pointer; }
   .cf-buddies button.on { border-color: var(--ok); } .cf-buddies img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 10px; display: block; }
   .cf-top { display: flex; gap: 10px; align-items: center; justify-content: center; }
@@ -11818,7 +11818,7 @@ window.HELP_UI = {"nl": {"rules": "📖 Zo speel je", "tips": "💡 Tips", "clos
       <button class="level w2" id="goTogether">👫 Samen spelen<small>Met een vriend op een ander apparaat</small></button>
     </div>
     <button class="back" id="changeName" hidden>Ik ben iemand anders</button>
-    <p class="version" id="version">versie 13-12 08.04</p>
+    <p class="version" id="version">versie 13-12 08.35</p>
   </section>
 
   <!-- Naam -->
@@ -24152,7 +24152,7 @@ window.HELP_UI = {"nl": {"rules": "📖 Zo speel je", "tips": "💡 Tips", "clos
   const cf = { track: 'add', n: 0, q: 0, miss: 0, sum: null, build: null, scene: 's1', tiles: [] };
   // The reken-maatje (Chica, Lucy, the rainbow cheetah or the white tiger) cheers, thinks and celebrates; every sum
   // uncovers one of ten tiles of a secret picture of the four of them (maatjes/, Nano Banana).
-  const CF_BUDDIES = { chica: 'Chica', lucy: 'Lucy', cheeta: 'Regenboog-cheeta', tijger: 'Witte tijger' };
+  const CF_BUDDIES = { chica: 'Chica', lucy: 'Lucy', cheeta: 'Regenboog-cheeta', tijger: 'Witte tijger', jumper: 'Jumper', babyjumper: 'Baby Jumper' };
   let cfBuddy = (() => { try { return localStorage.getItem('raadspel-cf-maatje') || 'chica'; } catch (e) { return 'chica'; } })();
   let cfMoodTimer = 0;
   function cfMood(m, back) {
