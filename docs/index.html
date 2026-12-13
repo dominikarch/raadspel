@@ -521,6 +521,7 @@ window.LANG_TEXTS = [
   ["speelt iemand een kaart tegen jou? Tik op Tegen! en die kaart telt niet.", "ktoś zagrywa kartę przeciw tobie? Stuknij Kontra! i ta karta się nie liczy.", "someone plays a card against you? Tap Block! and that card doesn't count."],
 
   // --- Cijferen ---
+  ["Goed! {0} − {1} = {2}. Je leende 10 van links: kijk naar het doorgestreepte cijfer.", "Dobrze! {0} − {1} = {2}. Pożyczyłaś/eś 10 z lewej: zobacz przekreśloną cyfrę.", "Good! {0} − {1} = {2}. You borrowed 10 from the left: look at the crossed-out digit."],
   ["💡 Schrijf eerst een 0: je rekent nu met de {0}.", "💡 Najpierw napisz 0: teraz liczysz z cyfrą {0}.", "💡 First write a 0: now you work with the {0}."],
   ["➕ Drie getallen", "➕ Trzy liczby", "➕ Three numbers"],
   ["➕ Drie grote getallen", "➕ Trzy duże liczby", "➕ Three big numbers"],
@@ -1618,6 +1619,7 @@ window.LANG_TEXTS = [
 
 // Slovak (for Lily's Slovak grandmother), as a list from each Dutch text to its Slovak one; a text missing here shows in English.
 window.LANG_SK = {
+"Goed! {0} − {1} = {2}. Je leende 10 van links: kijk naar het doorgestreepte cijfer.": "Dobre! {0} − {1} = {2}. Požičal/a si 10 zľava: pozri sa na prečiarknutú číslicu.",
 "💡 Schrijf eerst een 0: je rekent nu met de {0}.": "💡 Najprv napíš 0: teraz počítaš s {0}.",
 "➕ Drie getallen": "➕ Tri čísla",
 "➕ Drie grote getallen": "➕ Tri veľké čísla",
@@ -11987,7 +11989,7 @@ window.HELP_UI = {"nl": {"rules": "📖 Zo speel je", "tips": "💡 Tips", "clos
   .cf-c.carry .cf-carry { position: static; }
   .cf-c s { color: var(--soft); text-decoration-thickness: 3px; }
   .cf-ten { font-size: 1rem; color: #e8344e; font-style: normal; margin-right: 1px; align-self: flex-start; }
-  .cf-c.tap { cursor: pointer; } .cf-op { display: flex; align-items: center; justify-content: center; font-size: 2rem; }
+  .cf-c.tap { cursor: pointer; } .cf-c.lend { outline: 3px dashed #e8344e; background: #ffe3e3; animation: kkGlow .6s infinite alternate; } .cf-op { display: flex; align-items: center; justify-content: center; font-size: 2rem; }
   .cf-line { border-top: 4px solid var(--ink); margin: 2px 0; }
   .cf-c.ans { color: var(--soft); } .cf-c.ans.set { color: #2f7fe0; } .cf-c.ans.on { color: #e8a000; outline: 3px dashed #e8a000; }
   .cf-pad { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; max-width: 340px; margin: 10px auto; }
@@ -12035,7 +12037,7 @@ window.HELP_UI = {"nl": {"rules": "📖 Zo speel je", "tips": "💡 Tips", "clos
       <button class="level w2" id="goTogether">👫 Samen spelen<small>Met een vriend op een ander apparaat</small></button>
     </div>
     <button class="back" id="changeName" hidden>Ik ben iemand anders</button>
-    <p class="version" id="version">versie 13-12 10.17</p>
+    <p class="version" id="version">versie 13-12 10.26</p>
   </section>
 
   <!-- Naam -->
@@ -24508,7 +24510,9 @@ window.HELP_UI = {"nl": {"rules": "📖 Zo speel je", "tips": "💡 Tips", "clos
     h += '<div></div>' + cols.map(c => {
       const d = S.top[c]; if (d === null) return cell(c, '');
       const now = S.op === '−' && S.crossed[c] ? `<s>${S.origTop ? S.origTop[c] : d}</s><i class="cf-carry">${d}</i>` : d;
-      return cell(c, `${S.plus10[c] ? '<i class="cf-ten">1</i>' : ''}${now}`, 'num tap');
+      const w0 = S.op === '−' && !cf.done && !cf.watch && S.col < S.len ? cfWant() : null;
+      let lend = -1; if (w0 && w0.borrow) { lend = S.col + 1; while (S.top[lend] === 0) lend++; }
+      return cell(c, `${S.plus10[c] ? '<i class="cf-ten">1</i>' : ''}${now}`, 'num tap' + (c === lend ? ' lend' : ''));
     }).join('');
     h += `<div class="cf-op">${S.op}</div>` + cols.map(c => cell(c, S.bot[c] ?? '', 'num')).join('');
     h += `<div class="cf-line" style="grid-column: 1 / span ${L + 1}"></div>`;
@@ -24532,7 +24536,18 @@ window.HELP_UI = {"nl": {"rules": "📖 Zo speel je", "tips": "💡 Tips", "clos
       cfSay(''); cfDraw(); cfDuoProgress(); return;
     }
     const w = cfWant(), c = S.col;
-    if (S.op === '−' && w.borrow) { cf.miss++; cfShake(); return cfSay(`Je kunt geen ${w.b} van ${w.t} afhalen. Tik op het cijfer links ervan om te lenen.`); }
+    if (S.op === '−' && w.borrow) {
+      if (d === w.t + 10 - w.b) {                    // she already knew: the lenen is done for her and shown crossed out
+        let k = c + 1; while (S.top[k] === 0) k++;
+        cfBorrow(k, true);
+        S.ans[c] = d; blip(700); cfMood('happy'); S.col++;
+        cfSay(`Goed! ${w.t + 10} − ${w.b} = ${d}. Je leende 10 van links: kijk naar het doorgestreepte cijfer.`);
+        cfDuoProgress();
+        if (S.col >= String(S.res).length) return cfSolved();
+        return cfDraw();
+      }
+      cf.miss++; cfShake(); return cfSay(`Je kunt geen ${w.b} van ${w.t} afhalen. Tik op het cijfer links ervan om te lenen.`);
+    }
     if (d !== w.digit) { cf.miss++; cfShake(); return cfSay(S.op === '+' ? 'Nog niet goed. Tel de cijfers in deze kolom nog eens bij elkaar.' : 'Nog niet goed. Reken: boven min onder.'); }
     S.ans[c] = d; blip(700); cfMood('happy');
     S.col++;
@@ -24548,7 +24563,7 @@ window.HELP_UI = {"nl": {"rules": "📖 Zo speel je", "tips": "💡 Tips", "clos
     cfDraw();
   }
   // lenen: tap a digit to the left of the active column
-  function cfBorrow(col) {
+  function cfBorrow(col, quiet) {
     const S = cf.sum; if (!S || S.op !== '−' || cf.done || cf.watch || col <= S.col) return;
     const w = cfWant();
     if (!w.borrow) return cfSay('Hier hoef je niet te lenen.');
@@ -24558,7 +24573,9 @@ window.HELP_UI = {"nl": {"rules": "📖 Zo speel je", "tips": "💡 Tips", "clos
     S.origTop = S.origTop || S.top.slice();
     S.top[col]--; S.crossed[col] = true;
     for (let k = col - 1; k > S.col; k--) { S.top[k] = 9; S.crossed[k] = true; }   // over a 0: it becomes 10, then 9
-    S.plus10[S.col] = true; blip(500);
+    S.plus10[S.col] = true;
+    if (quiet) return;
+    blip(500);
     cfSay(`Geleend! Nu staat er ${S.top[S.col] + 10} boven.`);
     cfDraw(); cfDuoProgress();
   }

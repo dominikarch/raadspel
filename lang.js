@@ -506,6 +506,7 @@ window.LANG_TEXTS = [
   ["speelt iemand een kaart tegen jou? Tik op Tegen! en die kaart telt niet.", "ktoś zagrywa kartę przeciw tobie? Stuknij Kontra! i ta karta się nie liczy.", "someone plays a card against you? Tap Block! and that card doesn't count."],
 
   // --- Cijferen ---
+  ["Goed! {0} − {1} = {2}. Je leende 10 van links: kijk naar het doorgestreepte cijfer.", "Dobrze! {0} − {1} = {2}. Pożyczyłaś/eś 10 z lewej: zobacz przekreśloną cyfrę.", "Good! {0} − {1} = {2}. You borrowed 10 from the left: look at the crossed-out digit."],
   ["💡 Schrijf eerst een 0: je rekent nu met de {0}.", "💡 Najpierw napisz 0: teraz liczysz z cyfrą {0}.", "💡 First write a 0: now you work with the {0}."],
   ["➕ Drie getallen", "➕ Trzy liczby", "➕ Three numbers"],
   ["➕ Drie grote getallen", "➕ Trzy duże liczby", "➕ Three big numbers"],
@@ -1603,6 +1604,7 @@ window.LANG_TEXTS = [
 
 // Slovak (for Lily's Slovak grandmother), as a list from each Dutch text to its Slovak one; a text missing here shows in English.
 window.LANG_SK = {
+"Goed! {0} − {1} = {2}. Je leende 10 van links: kijk naar het doorgestreepte cijfer.": "Dobre! {0} − {1} = {2}. Požičal/a si 10 zľava: pozri sa na prečiarknutú číslicu.",
 "💡 Schrijf eerst een 0: je rekent nu met de {0}.": "💡 Najprv napíš 0: teraz počítaš s {0}.",
 "➕ Drie getallen": "➕ Tri čísla",
 "➕ Drie grote getallen": "➕ Tri veľké čísla",

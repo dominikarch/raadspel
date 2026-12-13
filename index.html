@@ -927,7 +927,7 @@
   .cf-c.carry .cf-carry { position: static; }
   .cf-c s { color: var(--soft); text-decoration-thickness: 3px; }
   .cf-ten { font-size: 1rem; color: #e8344e; font-style: normal; margin-right: 1px; align-self: flex-start; }
-  .cf-c.tap { cursor: pointer; } .cf-op { display: flex; align-items: center; justify-content: center; font-size: 2rem; }
+  .cf-c.tap { cursor: pointer; } .cf-c.lend { outline: 3px dashed #e8344e; background: #ffe3e3; animation: kkGlow .6s infinite alternate; } .cf-op { display: flex; align-items: center; justify-content: center; font-size: 2rem; }
   .cf-line { border-top: 4px solid var(--ink); margin: 2px 0; }
   .cf-c.ans { color: var(--soft); } .cf-c.ans.set { color: #2f7fe0; } .cf-c.ans.on { color: #e8a000; outline: 3px dashed #e8a000; }
   .cf-pad { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; max-width: 340px; margin: 10px auto; }
@@ -13445,7 +13445,9 @@
     h += '<div></div>' + cols.map(c => {
       const d = S.top[c]; if (d === null) return cell(c, '');
       const now = S.op === '−' && S.crossed[c] ? `<s>${S.origTop ? S.origTop[c] : d}</s><i class="cf-carry">${d}</i>` : d;
-      return cell(c, `${S.plus10[c] ? '<i class="cf-ten">1</i>' : ''}${now}`, 'num tap');
+      const w0 = S.op === '−' && !cf.done && !cf.watch && S.col < S.len ? cfWant() : null;
+      let lend = -1; if (w0 && w0.borrow) { lend = S.col + 1; while (S.top[lend] === 0) lend++; }
+      return cell(c, `${S.plus10[c] ? '<i class="cf-ten">1</i>' : ''}${now}`, 'num tap' + (c === lend ? ' lend' : ''));
     }).join('');
     h += `<div class="cf-op">${S.op}</div>` + cols.map(c => cell(c, S.bot[c] ?? '', 'num')).join('');
     h += `<div class="cf-line" style="grid-column: 1 / span ${L + 1}"></div>`;
@@ -13469,7 +13471,18 @@
       cfSay(''); cfDraw(); cfDuoProgress(); return;
     }
     const w = cfWant(), c = S.col;
-    if (S.op === '−' && w.borrow) { cf.miss++; cfShake(); return cfSay(`Je kunt geen ${w.b} van ${w.t} afhalen. Tik op het cijfer links ervan om te lenen.`); }
+    if (S.op === '−' && w.borrow) {
+      if (d === w.t + 10 - w.b) {                    // she already knew: the lenen is done for her and shown crossed out
+        let k = c + 1; while (S.top[k] === 0) k++;
+        cfBorrow(k, true);
+        S.ans[c] = d; blip(700); cfMood('happy'); S.col++;
+        cfSay(`Goed! ${w.t + 10} − ${w.b} = ${d}. Je leende 10 van links: kijk naar het doorgestreepte cijfer.`);
+        cfDuoProgress();
+        if (S.col >= String(S.res).length) return cfSolved();
+        return cfDraw();
+      }
+      cf.miss++; cfShake(); return cfSay(`Je kunt geen ${w.b} van ${w.t} afhalen. Tik op het cijfer links ervan om te lenen.`);
+    }
     if (d !== w.digit) { cf.miss++; cfShake(); return cfSay(S.op === '+' ? 'Nog niet goed. Tel de cijfers in deze kolom nog eens bij elkaar.' : 'Nog niet goed. Reken: boven min onder.'); }
     S.ans[c] = d; blip(700); cfMood('happy');
     S.col++;
@@ -13485,7 +13498,7 @@
     cfDraw();
   }
   // lenen: tap a digit to the left of the active column
-  function cfBorrow(col) {
+  function cfBorrow(col, quiet) {
     const S = cf.sum; if (!S || S.op !== '−' || cf.done || cf.watch || col <= S.col) return;
     const w = cfWant();
     if (!w.borrow) return cfSay('Hier hoef je niet te lenen.');
@@ -13495,7 +13508,9 @@
     S.origTop = S.origTop || S.top.slice();
     S.top[col]--; S.crossed[col] = true;
     for (let k = col - 1; k > S.col; k--) { S.top[k] = 9; S.crossed[k] = true; }   // over a 0: it becomes 10, then 9
-    S.plus10[S.col] = true; blip(500);
+    S.plus10[S.col] = true;
+    if (quiet) return;
+    blip(500);
     cfSay(`Geleend! Nu staat er ${S.top[S.col] + 10} boven.`);
     cfDraw(); cfDuoProgress();
   }
