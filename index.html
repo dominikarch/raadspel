@@ -13341,7 +13341,7 @@
     show('cijferMenu');
   }
   function cfStart(track, n) {
-    Object.assign(cf, { track, n, q: 0, miss: 0, scene: 's' + (1 + Math.floor(Math.random() * 8)), tiles: Array(10).fill(false) });
+    Object.assign(cf, { track, n, q: 0, miss: 0, scene: 's' + (1 + Math.floor(Math.random() * 16)), tiles: Array(10).fill(false) });
     $('cfWin').hidden = true;
     cfSecretDraw(); cfMood('happy');
     show('cijfer');

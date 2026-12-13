@@ -11818,7 +11818,7 @@ window.HELP_UI = {"nl": {"rules": "📖 Zo speel je", "tips": "💡 Tips", "clos
       <button class="level w2" id="goTogether">👫 Samen spelen<small>Met een vriend op een ander apparaat</small></button>
     </div>
     <button class="back" id="changeName" hidden>Ik ben iemand anders</button>
-    <p class="version" id="version">versie 13-12 08.35</p>
+    <p class="version" id="version">versie 13-12 09.55</p>
   </section>
 
   <!-- Naam -->
@@ -24204,7 +24204,7 @@ window.HELP_UI = {"nl": {"rules": "📖 Zo speel je", "tips": "💡 Tips", "clos
     show('cijferMenu');
   }
   function cfStart(track, n) {
-    Object.assign(cf, { track, n, q: 0, miss: 0, scene: 's' + (1 + Math.floor(Math.random() * 8)), tiles: Array(10).fill(false) });
+    Object.assign(cf, { track, n, q: 0, miss: 0, scene: 's' + (1 + Math.floor(Math.random() * 16)), tiles: Array(10).fill(false) });
     $('cfWin').hidden = true;
     cfSecretDraw(); cfMood('happy');
     show('cijfer');
