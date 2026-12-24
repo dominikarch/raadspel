@@ -12132,7 +12132,15 @@ window.HELP_UI = {"nl": {"rules": "📖 Zo speel je", "tips": "💡 Tips", "clos
   .fs-eq.wrong { box-shadow: 0 0 0 3px var(--up); }
   .fs-num { display: inline-flex; align-items: center; gap: 4px; border-radius: 12px; padding: 3px; box-shadow: 0 0 0 1.5px var(--key-edge); }
   .fs-num button { width: 34px; height: 34px; border: none; border-radius: 10px; background: var(--key); color: var(--ink); font: inherit; font-size: 1.2rem; cursor: pointer; }
-  .fs-num b { min-width: 1.6em; text-align: center; }
+  .fs-in { width: 2.6em; font: inherit; font-weight: 700; text-align: center; padding: 6px 4px; border: none; border-radius: 10px; background: var(--card); color: var(--ink);
+           box-shadow: 0 0 0 2px var(--key-edge); }
+  .fs-in:focus { outline: none; box-shadow: 0 0 0 3px var(--ink); }
+  .fs-lab { border-radius: 14px; padding: 6px 4px; }
+  .fs-sl { display: grid; grid-template-columns: 9.5em 1fr 4.2em; align-items: center; gap: 10px; margin: 8px 0; font-weight: 700; }
+  .fs-sl input { width: 100%; accent-color: var(--ok); }
+  .fs-sl b { text-align: right; }
+  .fs-read { text-align: center; margin: 10px 0 0; } .fs-read span { display: block; font-size: 1.5rem; font-weight: 800; } .fs-read small { color: var(--soft); font-size: .98rem; }
+  @media (max-width: 560px) { .fs-sl { grid-template-columns: 1fr 3.6em; } .fs-sl input { grid-column: 1 / -1; grid-row: 2; } }
   .fs-svg { width: 100%; max-width: 440px; display: block; margin: 10px auto; }
   .fs-tap [data-part] { cursor: pointer; }
   .fs-hit { filter: drop-shadow(0 0 6px #ffd23f) brightness(1.1); } .fs-miss { opacity: .45; }
@@ -12166,7 +12174,7 @@ window.HELP_UI = {"nl": {"rules": "📖 Zo speel je", "tips": "💡 Tips", "clos
       <button class="level w2" id="goTogether">👫 Samen spelen<small>Met een vriend op een ander apparaat</small></button>
     </div>
     <button class="back" id="changeName" hidden>Ik ben iemand anders</button>
-    <p class="version" id="version">versie 24-12 10.26</p>
+    <p class="version" id="version">versie 24-12 10.36</p>
   </section>
 
   <!-- Naam -->
@@ -25439,10 +25447,129 @@ window.HELP_UI = {"nl": {"rules": "📖 Zo speel je", "tips": "💡 Tips", "clos
       { t: 'order', q: 'Ułóż po kolei: co dzieje się na początku fazy jasnej?', items: ['Światło wzbudza chlorofil w fotosystemie II', 'Chlorofil oddaje elektron dalej', 'Woda rozkłada się i uzupełnia brakujący elektron', 'Tlen z wody wydziela się do powietrza'],
         why: 'Światło → wzbudzony chlorofil oddaje elektron → woda uzupełnia brak (fotoliza) → O₂ uchodzi z liścia.' },
     ] },
+    { icon: '⛓️', title: 'Łańcuch transportu elektronów', part: 1, steps: [
+      { t: 'learn', icon: '⚡', title: 'Dwa fotosystemy', text: 'W błonie tylakoidu są dwa zespoły barwników, które łapią światło: <b>fotosystem II</b> (centrum: chlorofil P680) i <b>fotosystem I</b> (P700).<br><br>Uwaga: numery nadano w kolejności <b>odkrycia</b>, nie działania. W fazie jasnej <b>najpierw działa fotosystem II</b>, potem I.' },
+      { t: 'learn', icon: '⛓️', title: 'Droga elektronu', text: 'Elektron wybity światłem z PSII wędruje przez kolejne przenośniki:<br><br>💧 woda → <b>PSII</b> → <b>plastochinon</b> → <b>kompleks cytochromów b₆f</b> → <b>plastocyjanina</b> → <b>PSI</b> (drugie wzbudzenie światłem) → <b>ferredoksyna</b> → <b>reduktaza NADP⁺</b> → <b>NADPH</b><br><br>Woda jest pierwszym dawcą elektronów, a NADP⁺ – ostatnim biorcą. To <b>niecykliczny</b> transport elektronów (schemat Z).' },
+      { t: 'order', q: 'Ułóż przenośniki w kolejności, w jakiej płynie elektron.', items: ['Fotosystem II', 'Plastochinon', 'Cytochromy b₆f', 'Plastocyjanina', 'Fotosystem I', 'Ferredoksyna', 'NADP⁺ → NADPH'],
+        why: 'PSII → plastochinon → cytochromy b₆f → plastocyjanina → PSI → ferredoksyna → NADP⁺. Łatwo zapamiętać: najpierw „II”, potem „I”.' },
+      { t: 'choice', q: 'Co jest ostatecznym biorcą (akceptorem) elektronów w niecyklicznym transporcie?', opts: ['NADP⁺', 'Tlen (O₂)', 'Woda', 'ATP'],
+        why: 'Elektrony kończą drogę na NADP⁺, który staje się NADPH. Tlen jest akceptorem elektronów w oddychaniu komórkowym – nie myl tych procesów.' },
+      { t: 'choice', q: 'Skąd pochodzą elektrony, które płyną przez łańcuch?', opts: ['Z wody', 'Z NADPH', 'Z CO₂', 'Z glukozy'],
+        why: 'Pierwotnym dawcą elektronów jest woda, rozkładana przy fotosystemie II.' },
+      { t: 'learn', icon: '🔁', title: 'Transport cykliczny', text: 'Czasem elektron z ferredoksyny <b>nie idzie do NADP⁺</b>, tylko wraca do cytochromów b₆f i znów do PSI. Działa wtedy <b>tylko fotosystem I</b>.<br><br>Efekt: powstaje <b>tylko ATP</b> – bez NADPH i bez tlenu.<br><br>Po co? Cykl Calvina zużywa więcej ATP niż NADPH (3 : 2). Transport cykliczny dorabia brakujące ATP.' },
+      { t: 'sort', q: 'Niecykliczny czy cykliczny transport elektronów?', bins: ['Niecykliczny', 'Cykliczny'],
+        items: [['działa PSII i PSI', 0], ['działa tylko PSI', 1], ['powstaje NADPH', 0], ['wydziela się O₂', 0], ['powstaje tylko ATP', 1], ['elektron wraca do cytochromów b₆f', 1]],
+        why: 'Niecykliczny: oba fotosystemy, woda, O₂, ATP i NADPH. Cykliczny: tylko PSI, tylko ATP.' },
+    ] },
+    { icon: '⚙️', title: 'Syntaza ATP i gradient H⁺', part: 1, steps: [
+      { t: 'learn', icon: '🔋', title: 'Protony we wnętrzu tylakoidu', text: 'Podczas fazy jasnej <b>jony wodorowe (H⁺, protony)</b> gromadzą się <b>we wnętrzu tylakoidu</b>:<br><br>• fotoliza wody uwalnia H⁺ do wnętrza,<br>• kompleks cytochromów b₆f <b>pompuje</b> H⁺ ze stromy do wnętrza.<br><br>Powstaje różnica stężeń – <b>gradient protonowy</b>: we wnętrzu H⁺ jest dużo, w stromie mało. To jak woda zebrana za tamą.' },
+      { t: 'learn', icon: '⚙️', title: 'Turbina: syntaza ATP', text: 'Protony chcą wrócić do stromy, ale mogą przejść tylko przez jedno białko – <b>syntazę ATP</b>. Przepływ H⁺ obraca je jak turbinę, a ono łączy <b>ADP + fosforan → ATP</b>.<br><br>Główka syntazy wystaje do <b>stromy</b>, więc ATP powstaje tam, gdzie potrzebuje go cykl Calvina.<br><br>Ten mechanizm to <b>chemiosmoza</b> (teoria Mitchella), a wytwarzanie ATP dzięki światłu – <b>fotofosforylacja</b>.' },
+      { t: 'choice', q: 'Gdzie podczas fazy jasnej stężenie H⁺ jest najwyższe?', opts: ['We wnętrzu tylakoidu', 'W stromie', 'W cytozolu komórki', 'Wszędzie jest takie samo'],
+        why: 'H⁺ gromadzą się we wnętrzu tylakoidu (z fotolizy wody i z pompowania przez cytochromy b₆f). Tam pH jest najniższe.' },
+      { t: 'choice', q: 'W którą stronę płyną H⁺ przez syntazę ATP?', opts: ['Z wnętrza tylakoidu do stromy', 'Ze stromy do wnętrza tylakoidu', 'Z cytozolu do stromy', 'Ze stromy do cytozolu'],
+        why: 'Zgodnie z gradientem: z miejsca, gdzie jest ich dużo (wnętrze tylakoidu), tam, gdzie mało (stroma).' },
+      { t: 'sort', q: 'Co zwiększa, a co zmniejsza ilość H⁺ we wnętrzu tylakoidu?', bins: ['Zwiększa', 'Zmniejsza'],
+        items: [['fotoliza wody', 0], ['pompowanie przez cytochromy b₆f', 0], ['przepływ przez syntazę ATP', 1]],
+        why: 'Fotoliza i pompa b₆f dokładają H⁺ do wnętrza, a syntaza ATP wypuszcza je do stromy.' },
+      { t: 'choice', q: 'Jak nazywa się wytwarzanie ATP z wykorzystaniem energii światła?', opts: ['Fotofosforylacja', 'Fosforylacja substratowa', 'Fosforylacja oksydacyjna', 'Fotoliza'],
+        why: 'Fotofosforylacja. Fosforylacja oksydacyjna zachodzi w mitochondriach (oddychanie), a fotoliza to rozkład wody.' },
+      { t: 'choice', q: 'Substancja X sprawia, że błona tylakoidu przepuszcza H⁺ w każdym miejscu. Co się stanie?', opts: ['Przestanie powstawać ATP, choć elektrony nadal mogą płynąć', 'Powstanie więcej ATP', 'Przestanie się rozkładać woda', 'Nic się nie zmieni'],
+        why: 'Gradient H⁺ „ucieka” przez dziurawą błonę, więc nie ma siły, która obraca syntazę ATP. Transport elektronów może trwać, ale ATP nie powstaje. Takie zadania (o „rozprzęgaczach”) zdarzają się na maturze.' },
+    ] },
+    { icon: '🔄', title: 'Cykl Calvina krok po kroku', part: 2, steps: [
+      { t: 'learn', icon: '🔄', title: 'Trzy etapy', text: '<b>1. Karboksylacja (wiązanie CO₂).</b> Enzym <b>RuBisCO</b> przyłącza CO₂ do <b>RuBP</b> (rybulozo-1,5-bisfosforanu, 5 atomów C). Powstają <b>2 cząsteczki PGA</b> (kwasu 3-fosfoglicerynowego, 3 C).<br><br><b>2. Redukcja.</b> PGA, dzięki <b>ATP i NADPH</b>, zmienia się w <b>PGAL</b> (aldehyd 3-fosfoglicerynowy) – to cukier trójwęglowy, trioza.<br><br><b>3. Regeneracja.</b> Większość PGAL odbudowuje RuBP (zużywa ATP), żeby cykl mógł kręcić się dalej. Reszta PGAL to zysk – z niego powstaje glukoza, skrobia, sacharoza.' },
+      { t: 'order', q: 'Ułóż etapy cyklu Calvina po kolei.', items: ['CO₂ łączy się z RuBP (enzym RuBisCO)', 'Powstają cząsteczki PGA', 'PGA redukuje się do PGAL (ATP + NADPH)', 'Część PGAL odbudowuje RuBP (ATP)'],
+        why: 'Karboksylacja → PGA → redukcja do PGAL → regeneracja RuBP.' },
+      { t: 'learn', icon: '🧮', title: 'Rachunek cyklu', text: 'Żeby zyskać <b>1 PGAL</b>, cykl musi obrócić się <b>3 razy</b>:<br><br>3 CO₂ + 3 RuBP → 6 PGA<br>6 PGA + <b>6 ATP</b> + <b>6 NADPH</b> → 6 PGAL<br>5 PGAL + <b>3 ATP</b> → 3 RuBP (odbudowa)<br>Zostaje <b>1 PGAL</b> na zysk.<br><br>Razem na 1 PGAL: <b>3 CO₂, 9 ATP, 6 NADPH</b>.<br>Glukoza to 2 PGAL – więc wszystko razy 2.' },
+      { t: 'num', q: 'Ile trzeba na 1 cząsteczkę PGAL (triozy)?', parts: ['', ' CO₂ · ', ' ATP · ', ' NADPH'], ans: [3, 9, 6],
+        why: '3 CO₂, 9 ATP (6 na redukcję + 3 na regenerację) i 6 NADPH.' },
+      { t: 'num', q: 'A ile na 1 cząsteczkę glukozy (2 PGAL)?', parts: ['', ' CO₂ · ', ' ATP · ', ' NADPH'], ans: [6, 18, 12],
+        why: '6 CO₂, 18 ATP i 12 NADPH – dwa razy więcej niż na jedną triozę.' },
+      { t: 'choice', q: 'Pierwszy trwały produkt wiązania CO₂ u roślin C3 to:', opts: ['PGA – związek trójwęglowy', 'Glukoza', 'RuBP', 'Szczawiooctan – związek czterowęglowy'],
+        why: 'PGA ma 3 atomy węgla – stąd nazwa „rośliny C3”. Szczawiooctan to pierwszy produkt u roślin C4.' },
+      { t: 'choice', q: 'Przy stałym świetle nagle odcięto dopływ CO₂. Co się stanie w stromie?', opts: ['RuBP będzie przybywać, a PGA ubywać', 'PGA będzie przybywać, a RuBP ubywać', 'Przybędzie i RuBP, i PGA', 'Nic się nie zmieni'],
+        why: 'Bez CO₂ RuBP nie jest zużywane, a nadal się odbudowuje – więc go przybywa. PGA nie powstaje, a dalej jest przerabiane na PGAL – więc go ubywa.' },
+      { t: 'choice', q: 'A teraz odwrotnie: CO₂ jest, ale wyłączono światło. Co się stanie?', opts: ['PGA będzie przybywać, a RuBP ubywać', 'RuBP będzie przybywać, a PGA ubywać', 'Ubędzie i RuBP, i PGA', 'Nic się nie zmieni'],
+        why: 'Bez światła brakuje ATP i NADPH. RuBP nadal wiąże CO₂ i daje PGA, ale PGA nie da się zredukować, a RuBP nie da się odbudować. PGA rośnie, RuBP spada.' },
+    ] },
+    { icon: '📈', title: 'Czynniki ograniczające', part: 2, steps: [
+      { t: 'learn', icon: '📈', title: 'Co przyspiesza fotosyntezę?', text: 'Tempo (intensywność) fotosyntezy zależy głównie od:<br>💡 <b>natężenia światła</b><br>💨 <b>stężenia CO₂</b><br>🌡️ <b>temperatury</b> – działają enzymy, a one mają swoje optimum; za gorąco = denaturacja<br>💧 dostępności wody<br><br><b>Prawo minimum:</b> tempo ogranicza ten czynnik, którego jest najmniej w stosunku do potrzeb. Dodawanie pozostałych nic nie da.' },
+      { t: 'learn', icon: '⚖️', title: 'Punkt kompensacyjny', text: 'Roślina cały czas oddycha (zużywa O₂ i wydziela CO₂).<br><br>Przy słabym świetle fotosynteza jest wolniejsza niż oddychanie – roślina netto <b>pobiera</b> tlen.<br><br><b>Punkt kompensacyjny</b> to takie natężenie światła, przy którym <b>fotosynteza = oddychanie</b>. Wymiana gazowa netto wynosi zero – roślina nie wydziela ani nie pobiera tlenu.<br><br><b>Punkt wysycenia</b> – powyżej niego więcej światła już nie przyspiesza fotosyntezy.' },
+      { t: 'lab', goal: 'max', q: 'Laboratorium: moczarka w akwarium. Ustaw warunki tak, żeby wydzielała co najmniej 45 pęcherzyków tlenu na minutę.',
+        why: 'Potrzeba naraz: dużo światła, dużo CO₂ i temperatury blisko optimum (około 25–30 °C). Gdy brakuje jednego z nich, pozostałe nie pomogą – to prawo minimum.' },
+      { t: 'lab', goal: 'comp', q: 'Teraz znajdź punkt kompensacyjny: przy włączonym świetle (co najmniej 5%) roślina ma nie wydzielać tlenu wcale.',
+        why: 'W punkcie kompensacyjnym fotosynteza jest tak samo szybka jak oddychanie, więc z rośliny nie uchodzą pęcherzyki tlenu. Zauważ: w wyższej temperaturze roślina oddycha szybciej i punkt przesuwa się w stronę mocniejszego światła.' },
+      { t: 'choice', q: 'Na wykresie przy coraz mocniejszym świetle krzywa się wypłaszcza. Co teraz ogranicza tempo fotosyntezy?', opts: ['Inny czynnik, np. stężenie CO₂ lub temperatura', 'Nadal światło', 'Nic – roślina pracuje bez ograniczeń', 'Zbyt duża ilość tlenu'],
+        why: 'Na płaskiej części krzywej więcej światła już nic nie daje, więc ogranicza coś innego – najczęściej CO₂ albo temperatura.' },
+      { t: 'choice', q: 'Dlaczego powyżej ok. 35–40 °C fotosynteza gwałtownie zwalnia?', opts: ['Enzymy (np. RuBisCO) tracą aktywność, ulegają denaturacji', 'Chlorofil zaczyna odbijać więcej światła', 'Zaczyna brakować światła', 'Roślina przestaje oddychać'],
+        why: 'Fotosyntezę prowadzą enzymy, a białka w wysokiej temperaturze tracą swój kształt (denaturacja). Do tego w upale zamykają się aparaty szparkowe.' },
+      { t: 'choice', q: 'Co oznacza punkt kompensacyjny?', opts: ['Fotosynteza = oddychanie, wymiana gazowa netto wynosi zero', 'Roślina przestaje oddychać', 'Fotosynteza jest najszybsza', 'Roślina wydziela najwięcej tlenu'],
+        why: 'W punkcie kompensacyjnym tyle samo O₂ powstaje w fotosyntezie, ile zużywa oddychanie.' },
+    ] },
+    { icon: '🌵', title: 'Fotooddychanie, rośliny C4 i CAM', part: 2, steps: [
+      { t: 'learn', icon: '😵', title: 'Pomyłka RuBisCO', text: 'RuBisCO może przyłączyć do RuBP nie tylko CO₂, ale też <b>O₂</b>. Wtedy zachodzi <b>fotooddychanie</b>: roślina traci wcześniej związany węgiel (uwalnia CO₂) i energię, a cukru z tego nie ma.<br><br>Fotooddychanie jest najsilniejsze w <b>gorący, suchy dzień</b>: roślina zamyka aparaty szparkowe, żeby nie tracić wody, więc w liściu jest mało CO₂ i dużo O₂.' },
+      { t: 'learn', icon: '🌽', title: 'Rośliny C4 – rozdział w przestrzeni', text: 'Kukurydza, trzcina cukrowa, proso.<br><br>1. W komórkach <b>miękiszu</b> CO₂ wiąże enzym <b>karboksylaza PEP</b> – on nie myli CO₂ z tlenem. Powstaje związek czterowęglowy (<b>szczawiooctan</b>, potem jabłczan) – stąd „C4”.<br>2. Ten związek trafia do komórek <b>pochwy okołowiązkowej</b> i tam uwalnia CO₂ – dużo CO₂ tuż przy RuBisCO.<br>3. Tam działa cykl Calvina.<br><br>Efekt: prawie brak fotooddychania, dobra wydajność w cieple i mocnym świetle.' },
+      { t: 'learn', icon: '🌵', title: 'Rośliny CAM – rozdział w czasie', text: 'Kaktusy, ananas, gruboszowate (np. rozchodnik).<br><br>🌙 <b>W nocy</b> aparaty szparkowe są otwarte. Karboksylaza PEP wiąże CO₂ w jabłczan, który czeka w <b>wakuoli</b>.<br>☀️ <b>W dzień</b> szparki są zamknięte – roślina nie traci wody. Jabłczan oddaje CO₂ do cyklu Calvina.<br><br>To przystosowanie do suchego klimatu.' },
+      { t: 'sort', q: 'Rośliny C4 czy CAM?', bins: ['C4', 'CAM'],
+        items: [['kukurydza', 0], ['kaktus', 1], ['rozdział w przestrzeni (dwa typy komórek)', 0], ['rozdział w czasie (noc i dzień)', 1], ['aparaty szparkowe otwarte w nocy', 1], ['komórki pochwy okołowiązkowej', 0], ['ananas', 1], ['trzcina cukrowa', 0]],
+        why: 'C4: kukurydza, trzcina; dwa typy komórek. CAM: kaktus, ananas; wiązanie CO₂ nocą, cykl Calvina w dzień.' },
+      { t: 'choice', q: 'Kiedy fotooddychanie u roślin C3 jest najsilniejsze?', opts: ['W gorący, suchy dzień, przy zamkniętych aparatach szparkowych', 'W chłodną, wilgotną noc', 'W pochmurny dzień przy dużej ilości CO₂', 'Zimą, pod śniegiem'],
+        why: 'Upał i zamknięte szparki: mało CO₂, dużo O₂ w liściu, a RuBisCO częściej wiąże tlen.' },
+      { t: 'choice', q: 'Dlaczego rośliny C4 prawie nie fotooddychają?', opts: ['Karboksylaza PEP nie wiąże O₂, a CO₂ jest zagęszczany przy RuBisCO', 'Nie mają enzymu RuBisCO', 'Nie mają aparatów szparkowych', 'Prowadzą fotosyntezę tylko w nocy'],
+        why: 'Mają RuBisCO, ale otaczają go dużą ilością CO₂, który dostarcza karboksylaza PEP. Wtedy RuBisCO rzadko „myli się” z tlenem.' },
+      { t: 'choice', q: 'Pierwszy produkt wiązania CO₂ u roślin C4 to:', opts: ['Szczawiooctan – związek czterowęglowy', 'PGA – związek trójwęglowy', 'Glukoza', 'RuBP'],
+        why: 'Szczawiooctan ma 4 atomy węgla – stąd nazwa C4.' },
+    ] },
+    { icon: '📝', title: 'Zadania maturalne', part: 2, steps: [
+      { t: 'learn', icon: '🧪', title: 'Jak zaplanować doświadczenie', text: '<b>Problem badawczy</b> – pytanie, np. „Czy natężenie światła wpływa na tempo fotosyntezy?”<br><b>Hipoteza</b> – przypuszczalna odpowiedź.<br><b>Zmienna niezależna</b> – to, co zmieniasz (np. odległość lampy).<br><b>Zmienna zależna</b> – to, co mierzysz (np. liczba pęcherzyków).<br><b>Próba kontrolna</b> – taka sama jak badawcza, tylko bez badanego czynnika.<br>Wszystkie pozostałe warunki są <b>stałe</b>, a pomiary się <b>powtarza</b>.' },
+      { t: 'learn', icon: '💡', title: 'Przykład: moczarka i lampa', text: 'Gałązka moczarki kanadyjskiej w wodzie z dodatkiem NaHCO₃ (źródło CO₂). Lampę ustawiamy w różnej odległości i liczymy pęcherzyki tlenu w ciągu minuty.<br><br>Uwaga: zwykła lampa także <b>grzeje</b>. Gdy przysuwamy lampę, rośnie i światło, i temperatura – wtedy nie wiadomo, co działa. Dlatego używamy lampy LED albo stawiamy między lampą a rośliną naczynie z wodą.' },
+      { t: 'choice', q: 'Zmienna niezależna w doświadczeniu z moczarką i lampą to:', opts: ['Natężenie światła (odległość lampy)', 'Liczba pęcherzyków tlenu', 'Temperatura wody', 'Gatunek rośliny'],
+        why: 'Zmieniamy odległość lampy – czyli natężenie światła. Liczba pęcherzyków to zmienna zależna.' },
+      { t: 'choice', q: 'Po co stawia się naczynie z wodą między lampą a rośliną?', opts: ['Żeby temperatura była stała i nie zakłócała wyniku', 'Żeby było jaśniej', 'Żeby roślina miała więcej CO₂', 'Żeby woda w akwarium się nie zepsuła'],
+        why: 'Woda pochłania ciepło z lampy. Badamy tylko jeden czynnik – światło – a temperatura ma zostać taka sama.' },
+      { t: 'choice', q: 'Jak sprawdzić, że gaz w pęcherzykach to tlen?', opts: ['Tląca się łuczywka zapala się w zebranym gazie', 'Woda wapienna mętnieje', 'Gaz pachnie', 'Gaz ma zielony kolor'],
+        why: 'Tlen podtrzymuje palenie, więc żarząca się łuczywka rozbłyska. Mętnienie wody wapiennej to test na CO₂.' },
+      { t: 'choice', q: 'Badamy, czy do fotosyntezy potrzebne jest światło. Co jest dobrą próbą kontrolną?', opts: ['Taka sama roślina w tych samych warunkach, ale w ciemności', 'Inna roślina w świetle', 'Ta sama roślina w świetle, z większą ilością CO₂', 'Roślina bez wody'],
+        why: 'Próba kontrolna różni się od badawczej tylko jednym – badanym czynnikiem (tu: światłem). Wszystko inne jest takie samo.' },
+      { t: 'order', q: 'Próba na skrobię w liściu: ułóż kroki po kolei.', items: ['Roślinę trzymamy 2 doby w ciemności (znika stara skrobia)', 'Część liścia zasłaniamy i oświetlamy roślinę', 'Liść gotujemy w wodzie, potem w alkoholu (usuwamy chlorofil)', 'Nakrapiamy płynem Lugola – granatowy kolor = skrobia'],
+        why: 'Najpierw usuwamy starą skrobię, potem oświetlamy z zasłoniętym fragmentem, odbarwiamy liść i barwimy jodem.' },
+      { t: 'choice', q: 'Po płynie Lugola liść zrobił się granatowy wszędzie, oprócz miejsca zasłoniętego. Wniosek?', opts: ['Do wytworzenia skrobi (fotosyntezy) potrzebne jest światło', 'Płyn Lugola niszczy chlorofil', 'Skrobia powstaje w ciemności', 'Zasłona zatrzymała wodę'],
+        why: 'Skrobia (produkt fotosyntezy) powstała tylko w oświetlonej części liścia. To klasyczne doświadczenie – na maturze trzeba umieć je opisać i wyciągnąć wniosek.' },
+    ] },
   ];
-  // the next levels, shown locked until they are built
-  const FS_SOON = [['⛓️', 'Łańcuch transportu elektronów', 1], ['⚙️', 'Syntaza ATP i gradient H⁺', 1], ['🔄', 'Cykl Calvina krok po kroku', 2],
-                   ['📈', 'Czynniki ograniczające', 2], ['🌵', 'Fotooddychanie, rośliny C4 i CAM', 2], ['📝', 'Zadania maturalne', 2]];
+  const FS_SOON = [];
+  // The lab of level 10: a simple model of a waterweed in a tank. Light and CO₂ as 0–100 %, temperature in °C.
+  // Photosynthesis follows light and CO₂ with saturation and the temperature with an optimum near 28 °C;
+  // breathing doubles with every 10 °C. The plant gives off bubbles of O₂ only when photosynthesis wins.
+  const fsGross = (L, C, T) => 120 * C / (C + 25) * L / (L + 40) * Math.exp(-(((T - 28) / 9) ** 2));
+  const fsResp = T => 10 * 2 ** ((T - 20) / 10);
+  const fsNet = (L, C, T) => fsGross(L, C, T) - fsResp(T);
+  const fs_lab = { L: 30, C: 30, T: 18 };
+  function fsLabHtml() {
+    const s = (k, label, min, max, unit) => `<label class="fs-sl"><span>${label}</span><input type="range" data-lab="${k}" min="${min}" max="${max}" value="${fs_lab[k]}"><b data-lv="${k}"></b></label>`;
+    return `<div class="fs-lab">${s('L', '💡 Światło', 0, 100)}${s('C', '💨 CO₂', 0, 100)}${s('T', '🌡️ Temperatura', 5, 45)}
+      <div class="fs-read"><span id="fsBubbles"></span><small id="fsLimit"></small></div>
+      <svg viewBox="0 0 320 150" class="fs-svg" id="fsCurve"></svg></div><button class="again" data-check>Sprawdź</button>`;
+  }
+  function fsLabDraw() {
+    const { L, C, T } = fs_lab, net = fsNet(L, C, T);
+    $('fsBody').querySelector('[data-lv="L"]').textContent = L + '%';
+    $('fsBody').querySelector('[data-lv="C"]').textContent = C + '%';
+    $('fsBody').querySelector('[data-lv="T"]').textContent = T + ' °C';
+    $('fsBubbles').textContent = net >= 2 ? `🫧 ${Math.round(net)} pęcherzyków / min` : net > -2 ? '🫧 prawie 0 – fotosynteza ≈ oddychanie' : '🫧 0 – roślina pobiera tlen';
+    // which factor holds it back: the one that helps most when set to its best
+    const gain = { L: fsNet(100, C, T) - net, C: fsNet(L, 100, T) - net, T: fsNet(L, C, 28) - net };
+    const top = Object.entries(gain).sort((a, b) => b[1] - a[1])[0];
+    $('fsLimit').textContent = net < 2 ? (L > 0 ? Math.abs(net) < 2 ? 'Punkt kompensacyjny: fotosynteza i oddychanie są prawie równe.' : 'Oddychanie jest szybsze niż fotosynteza.' : 'Bez światła nie ma fotosyntezy – roślina tylko oddycha.')
+      : top[1] < 2 ? 'Warunki prawie najlepsze.' : `Teraz najbardziej ogranicza: ${{ L: '💡 światło', C: '💨 CO₂', T: '🌡️ temperatura' }[top[0]]}`;
+    // the curve: bubbles against light, for the CO₂ and temperature that are set now
+    const X = l => 30 + l * 2.8, Y = v => 125 - Math.max(-15, v) * 1.4;
+    let path = ''; for (let l = 0; l <= 100; l += 2) path += (l ? 'L' : 'M') + X(l).toFixed(1) + ' ' + Y(fsNet(l, C, T)).toFixed(1);
+    $('fsCurve').innerHTML = `<line x1="30" y1="${Y(0)}" x2="310" y2="${Y(0)}" stroke="#bbb" stroke-dasharray="4 3"/><line x1="30" y1="10" x2="30" y2="140" stroke="#999"/>
+      <text x="34" y="18" font-size="10" fill="#7a6e8f">pęcherzyki O₂ / min</text><text x="310" y="146" font-size="10" fill="#7a6e8f" text-anchor="end">światło →</text>
+      <text x="310" y="${Y(0) - 4}" font-size="10" fill="#7a6e8f" text-anchor="end">0</text>
+      <path d="${path}" fill="none" stroke="#2fb06c" stroke-width="3"/><circle cx="${X(L)}" cy="${Y(net)}" r="6" fill="#e8603c"/>`;
+  }
   const FS_PARTS = [['Podstawy', 'l1'], ['Średni poziom', 'l2'], ['Do matury', 'l4']];
 
   const fs = { n: 0, i: 0, mis: 0, solved: false, ord: 0, order: [] };
@@ -25486,10 +25613,12 @@ window.HELP_UI = {"nl": {"rules": "📖 Zo speel je", "tips": "💡 Tips", "clos
       S.bins.map((b, j) => `<button class="fs-chip" data-bin="${j}">${b}</button>`).join('') + '</div>').join('')}</div><button class="again" data-check>Sprawdź</button>`;
     if (S.t === 'order') { fs.order = fsShuffle(S.items.map((_, k) => k));
       h += `<ol class="fs-placed"></ol><div class="fs-opts">${fs.order.map(k => `<button class="fs-opt" data-o="${k}">${S.items[k]}</button>`).join('')}</div>`; }
-    if (S.t === 'num') h += `<div class="fs-eq">${S.parts.map((p, k) => p + (k < S.ans.length ? `<span class="fs-num" data-s="${k}"><button data-d="-1">−</button><b>1</b><button data-d="1">+</button></span>` : '')).join('')}</div><button class="again" data-check>Sprawdź</button>`;
+    if (S.t === 'num') h += `<div class="fs-eq">${S.parts.map((p, k) => p + (k < S.ans.length ? `<input class="fs-in" data-s="${k}" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off" aria-label="liczba">` : '')).join('')}</div><button class="again" data-check>Sprawdź</button>`;
     if (S.t === 'tap') h += `<div class="fs-tap">${S.pic}</div>`;
+    if (S.t === 'lab') h += fsLabHtml();
     if (S.t === 'learn') h += `<button class="again" data-next>Dalej →</button>`;
     $('fsBody').innerHTML = h;
+    if (S.t === 'lab') fsLabDraw();
     window.scrollTo(0, 0);
   }
   function fsRight(extra) {
@@ -25511,7 +25640,7 @@ window.HELP_UI = {"nl": {"rules": "📖 Zo speel je", "tips": "💡 Tips", "clos
     const next = fs.n + 1 < FS_LEVELS.length;
     $('fsBody').innerHTML = `<div class="fs-icon">${'⭐'.repeat(stars)}${'☆'.repeat(3 - stars)}</div><h3>Poziom ukończony!</h3>` +
       `<p class="fs-text" style="text-align:center">${fs.mis === 0 ? 'Bez ani jednego błędu. Brawo!' : `Błędy: ${fs.mis}. ${stars < 3 ? 'Spróbuj jeszcze raz po 3 gwiazdki.' : ''}`}</p>` +
-      (next ? `<button class="again" data-go="${fs.n + 1}">Następny poziom →</button>` : `<p class="fs-text" style="text-align:center">Kolejne poziomy już wkrótce.</p>`) +
+      (next ? `<button class="again" data-go="${fs.n + 1}">Następny poziom →</button>` : `<p class="fs-text" style="text-align:center">To był ostatni poziom. Fotosyntezę masz przerobioną od zera do matury! 🎓</p>`) +
       `<div class="fs-endrow"><button class="fs-opt" data-go="${fs.n}">🔁 Jeszcze raz</button><button class="fs-opt" data-menu>📋 Poziomy</button></div>`;
   }
 
@@ -25547,19 +25676,30 @@ window.HELP_UI = {"nl": {"rules": "📖 Zo speel je", "tips": "💡 Tips", "clos
         if (fs.ord === S.items.length) fsRight();
       } else fsWrong(t);
     }
-    if (S.t === 'num' && t.dataset.d !== undefined) {
-      const b = t.parentElement.querySelector('b'); b.textContent = Math.max(1, Math.min(20, Number(b.textContent) + Number(t.dataset.d)));
-      t.closest('.fs-eq').classList.remove('wrong');
-    }
     if (S.t === 'num' && t.dataset.check !== undefined) {
-      const vals = [...body.querySelectorAll('.fs-num b')].map(b => Number(b.textContent));
+      const vals = [...body.querySelectorAll('.fs-in')].map(b => Number(b.value.trim() || -1));
       if (vals.every((v, k) => v === S.ans[k])) fsRight(); else { const eq = body.querySelector('.fs-eq'); eq.classList.add('wrong'); fsWrong(eq); }
+    }
+    if (S.t === 'lab' && t.dataset.check !== undefined) {
+      const { L, C, T } = fs_lab, net = fsNet(L, C, T), lim = body.querySelector('.fs-lab');
+      const ok = S.goal === 'max' ? net >= 45 : L >= 5 && Math.abs(net) < 2;
+      if (ok) return fsRight();
+      fsWrong(lim);
+      const hint = S.goal === 'max' ? 'Jeszcze za mało. Zobacz, co teraz najbardziej ogranicza tempo.'
+        : L < 5 ? 'Włącz światło – co najmniej 5%.' : net >= 2 ? 'Roślina nadal wydziela tlen – fotosynteza jest szybsza niż oddychanie.'
+        : 'Teraz roślina pobiera tlen – oddychanie jest dużo szybsze. Szukaj miejsca, gdzie są prawie równe (kropka na linii 0).';
+      body.querySelector('#fsLimit').textContent = '❌ ' + hint;
     }
     if (S.t === 'tap' && t.dataset.part !== undefined) {
       if (t.dataset.part === S.ok) { t.classList.add('fs-hit'); fsRight(); }
       else { t.classList.add('fs-miss'); setTimeout(() => t.classList.remove('fs-miss'), 500); fsWrong(); }
     }
   });
+  $('fsBody').addEventListener('input', e => {
+    const r = e.target.closest('[data-lab]'); if (r) { fs_lab[r.dataset.lab] = Number(r.value); fsLabDraw(); }
+    if (e.target.classList.contains('fs-in')) { e.target.value = e.target.value.replace(/\D/g, ''); e.target.closest('.fs-eq').classList.remove('wrong'); }
+  });
+  $('fsBody').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.classList.contains('fs-in')) { const c = $('fsBody').querySelector('[data-check]'); if (c) c.click(); } });
   function fsShakeOnly(el) { el.classList.remove('fs-shake'); void el.offsetWidth; el.classList.add('fs-shake'); }
   $('soloFoto').addEventListener('click', () => { mode = 'solo'; fsMenu(); });
 
