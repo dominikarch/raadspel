@@ -1043,11 +1043,13 @@
            box-shadow: 0 0 0 2px var(--key-edge); }
   .fs-in:focus { outline: none; box-shadow: 0 0 0 3px var(--ink); }
   .fs-lab { border-radius: 14px; padding: 6px 4px; }
-  .fs-sl { display: grid; grid-template-columns: 9.5em 1fr 4.2em; align-items: center; gap: 10px; margin: 8px 0; font-weight: 700; }
+  .fs-sl { display: grid; grid-template-columns: 9.5em 1fr auto; align-items: center; gap: 10px; margin: 8px 0; font-weight: 700; }
   .fs-sl input { width: 100%; accent-color: var(--ok); }
-  .fs-sl b { text-align: right; }
+  .fs-step { display: inline-flex; align-items: center; gap: 6px; }
+  .fs-step b { min-width: 3.4em; text-align: center; }
+  .fs-step button { width: 40px; height: 40px; border: none; border-radius: 12px; background: var(--key); color: var(--ink); font: inherit; font-size: 1.3rem; cursor: pointer; }
   .fs-read { text-align: center; margin: 10px 0 0; } .fs-read span { display: block; font-size: 1.5rem; font-weight: 800; } .fs-read small { color: var(--soft); font-size: .98rem; }
-  @media (max-width: 560px) { .fs-sl { grid-template-columns: 1fr 3.6em; } .fs-sl input { grid-column: 1 / -1; grid-row: 2; } }
+  @media (max-width: 560px) { .fs-sl { grid-template-columns: 1fr auto; } .fs-sl input { grid-column: 1 / -1; grid-row: 2; } }
   .fs-svg { width: 100%; max-width: 440px; display: block; margin: 10px auto; }
   .fs-tap [data-part] { cursor: pointer; }
   .fs-hit { filter: drop-shadow(0 0 6px #ffd23f) brightness(1.1); } .fs-miss { opacity: .45; }
@@ -14450,7 +14452,7 @@
   const fsNet = (L, C, T) => fsGross(L, C, T) - fsResp(T);
   const fs_lab = { L: 30, C: 30, T: 18 };
   function fsLabHtml() {
-    const s = (k, label, min, max, unit) => `<label class="fs-sl"><span>${label}</span><input type="range" data-lab="${k}" min="${min}" max="${max}" value="${fs_lab[k]}"><b data-lv="${k}"></b></label>`;
+    const s = (k, label, min, max, unit) => `<div class="fs-sl"><span>${label}</span><input type="range" data-lab="${k}" min="${min}" max="${max}" value="${fs_lab[k]}"><span class="fs-step"><button data-step="${k}" data-by="-1" aria-label="mniej">−</button><b data-lv="${k}"></b><button data-step="${k}" data-by="1" aria-label="więcej">+</button></span></div>`;
     return `<div class="fs-lab">${s('L', '💡 Światło', 0, 100)}${s('C', '💨 CO₂', 0, 100)}${s('T', '🌡️ Temperatura', 5, 45)}
       <div class="fs-read"><span id="fsBubbles"></span><small id="fsLimit"></small></div>
       <svg viewBox="0 0 320 150" class="fs-svg" id="fsCurve"></svg></div><button class="again" data-check>Sprawdź</button>`;
@@ -14460,11 +14462,11 @@
     $('fsBody').querySelector('[data-lv="L"]').textContent = L + '%';
     $('fsBody').querySelector('[data-lv="C"]').textContent = C + '%';
     $('fsBody').querySelector('[data-lv="T"]').textContent = T + ' °C';
-    $('fsBubbles').textContent = net >= 2 ? `🫧 ${Math.round(net)} pęcherzyków / min` : net > -2 ? '🫧 prawie 0 – fotosynteza ≈ oddychanie' : '🫧 0 – roślina pobiera tlen';
+    $('fsBubbles').textContent = net >= 3 ? `🫧 ${Math.round(net)} pęcherzyków / min` : net > -3 ? '🫧 prawie 0 – fotosynteza ≈ oddychanie' : '🫧 0 – roślina pobiera tlen';
     // which factor holds it back: the one that helps most when set to its best
     const gain = { L: fsNet(100, C, T) - net, C: fsNet(L, 100, T) - net, T: fsNet(L, C, 28) - net };
     const top = Object.entries(gain).sort((a, b) => b[1] - a[1])[0];
-    $('fsLimit').textContent = net < 2 ? (L > 0 ? Math.abs(net) < 2 ? 'Punkt kompensacyjny: fotosynteza i oddychanie są prawie równe.' : 'Oddychanie jest szybsze niż fotosynteza.' : 'Bez światła nie ma fotosyntezy – roślina tylko oddycha.')
+    $('fsLimit').textContent = net < 3 ? (L > 0 ? Math.abs(net) < 3 ? 'Punkt kompensacyjny: fotosynteza i oddychanie są prawie równe.' : 'Oddychanie jest szybsze niż fotosynteza.' : 'Bez światła nie ma fotosyntezy – roślina tylko oddycha.')
       : top[1] < 2 ? 'Warunki prawie najlepsze.' : `Teraz najbardziej ogranicza: ${{ L: '💡 światło', C: '💨 CO₂', T: '🌡️ temperatura' }[top[0]]}`;
     // the curve: bubbles against light, for the CO₂ and temperature that are set now
     const X = l => 30 + l * 2.8, Y = v => 125 - Math.max(-15, v) * 1.4;
@@ -14557,7 +14559,7 @@
     if (t.dataset.next !== undefined) { fs.i++; return fsStep(); }
     if (t.dataset.go !== undefined) return fsStart(Number(t.dataset.go));
     if (t.dataset.menu !== undefined) return fsMenu();
-    if (fs.solved) return;
+    if (fs.solved && !(S.t === 'lab' && t.dataset.step !== undefined)) return;
     if (S.t === 'choice' && t.dataset.ok !== undefined) {
       if (t.dataset.ok === '1') { t.classList.add('right'); body.querySelectorAll('.fs-opt').forEach(b => b.disabled = true); fsRight(); }
       else { t.classList.add('wrong'); t.disabled = true; fsWrong(t); }
@@ -14584,13 +14586,18 @@
       const vals = [...body.querySelectorAll('.fs-in')].map(b => Number(b.value.trim() || -1));
       if (vals.every((v, k) => v === S.ans[k])) fsRight(); else { const eq = body.querySelector('.fs-eq'); eq.classList.add('wrong'); fsWrong(eq); }
     }
+    if (S.t === 'lab' && t.dataset.step !== undefined) {
+      const r = body.querySelector(`[data-lab="${t.dataset.step}"]`);
+      r.value = Math.max(Number(r.min), Math.min(Number(r.max), Number(r.value) + Number(t.dataset.by)));
+      fs_lab[t.dataset.step] = Number(r.value); return fsLabDraw();
+    }
     if (S.t === 'lab' && t.dataset.check !== undefined) {
       const { L, C, T } = fs_lab, net = fsNet(L, C, T), lim = body.querySelector('.fs-lab');
-      const ok = S.goal === 'max' ? net >= 45 : L >= 5 && Math.abs(net) < 2;
+      const ok = S.goal === 'max' ? net >= 45 : L >= 5 && Math.abs(net) < 3;
       if (ok) return fsRight();
       fsWrong(lim);
       const hint = S.goal === 'max' ? 'Jeszcze za mało. Zobacz, co teraz najbardziej ogranicza tempo.'
-        : L < 5 ? 'Włącz światło – co najmniej 5%.' : net >= 2 ? 'Roślina nadal wydziela tlen – fotosynteza jest szybsza niż oddychanie.'
+        : L < 5 ? 'Włącz światło – co najmniej 5%.' : net >= 3 ? 'Roślina nadal wydziela tlen – fotosynteza jest szybsza niż oddychanie.'
         : 'Teraz roślina pobiera tlen – oddychanie jest dużo szybsze. Szukaj miejsca, gdzie są prawie równe (kropka na linii 0).';
       body.querySelector('#fsLimit').textContent = '❌ ' + hint;
     }
