@@ -37,6 +37,8 @@ window.LANG_TEXTS = [
   ['← Ander spel', '← Inna gra', '← Other game'],
   ['← Ander level', '← Inny poziom', '← Other level'],
   ['Welk spel?', 'Która gra?', 'Which game?'],
+  ["🌿 Fotosynthese", "🌿 Fotosynteza", "🌿 Photosynthesis"],
+  ["Leren hoe planten eten maken: van nul tot eindexamen (Pools)", "Jak rośliny robią pokarm: od zera do matury", "How plants make food: from zero to final exams (in Polish)"],
   ["Zoek een spel…", "Szukaj gry…", "Search for a game…"],
   ["Laatst gespeeld", "Ostatnio grane", "Played recently"],
   ["Geen spel gevonden", "Nie znaleziono gry", "No game found"],
@@ -1632,6 +1634,8 @@ window.LANG_TEXTS = [
 
 // Slovak (for Lily's Slovak grandmother), as a list from each Dutch text to its Slovak one; a text missing here shows in English.
 window.LANG_SK = {
+"🌿 Fotosynthese": "🌿 Fotosyntéza",
+"Leren hoe planten eten maken: van nul tot eindexamen (Pools)": "Ako rastliny vyrábajú potravu: od nuly po maturitu (po poľsky)",
 "Zoek een spel…": "Hľadaj hru…",
 "Laatst gespeeld": "Naposledy hrané",
 "Geen spel gevonden": "Žiadna hra sa nenašla",
@@ -12098,6 +12102,43 @@ window.HELP_UI = {"nl": {"rules": "📖 Zo speel je", "tips": "💡 Tips", "clos
   .pad button.del { color: var(--soft); }
   .pad button.go { background: var(--ok); color: var(--on); box-shadow: 0 4px 0 var(--ok-edge); }
   .pad button:active { transform: translateY(3px); box-shadow: 0 0 0 1.5px var(--key-edge), 0 1px 0 var(--shadow); }
+  /* Fotosynteza */
+  @media (min-width: 700px) { main:has(#foto:not(.hidden)), main:has(#fotoMenu:not(.hidden)) { max-width: 640px; } }
+  #foto .card, #fotoMenu .card { text-align: left; }
+  #fotoMenu .who { text-align: center; }
+  #fotoMenu .ghead { margin-top: 18px; }
+  .fs-top { display: flex; justify-content: space-between; gap: 10px; color: var(--soft); }
+  .fs-top b { color: var(--ink); }
+  .fs-barw { height: 8px; background: var(--key); border-radius: 4px; overflow: hidden; margin: 8px 0 16px; }
+  .fs-bar { height: 100%; width: 0; background: var(--ok); transition: width .3s; }
+  #fsBody h3 { text-align: center; font-size: 1.4rem; margin: 0 0 8px; }
+  .fs-icon { font-size: 3rem; text-align: center; line-height: 1.2; }
+  .fs-text { font-size: 1.08rem; line-height: 1.5; margin: 8px 0 4px; }
+  .fs-q { font-size: 1.2rem; font-weight: 700; line-height: 1.3; margin: 0 0 14px; }
+  .fs-opts { display: grid; gap: 10px; }
+  .fs-opt { font: inherit; font-size: 1.05rem; text-align: left; padding: 12px 14px; border: none; border-radius: 14px; background: var(--card); color: var(--ink);
+            cursor: pointer; box-shadow: 0 0 0 1.5px var(--key-edge), 0 3px 0 var(--shadow); line-height: 1.3; }
+  .fs-opt:disabled { color: var(--ink); cursor: default; }
+  .fs-opt.right { box-shadow: 0 0 0 3px var(--ok); font-weight: 700; }
+  .fs-opt.wrong { box-shadow: 0 0 0 3px var(--up); opacity: .55; }
+  .fs-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 8px 10px; border-radius: 14px; margin-bottom: 8px; box-shadow: 0 0 0 1.5px var(--key-edge); }
+  .fs-row span { flex: 1 1 150px; font-weight: 700; }
+  .fs-row.wrong { box-shadow: 0 0 0 3px var(--up); } .fs-row.right { box-shadow: 0 0 0 3px var(--ok); }
+  .fs-chip { font: inherit; font-size: .92rem; border: none; border-radius: 999px; padding: 6px 12px; background: var(--key); color: var(--ink); cursor: pointer; }
+  .fs-chip.on { background: var(--ink); color: var(--bg); font-weight: 700; }
+  .fs-why { background: #e6f7ec; color: #1d4d30; border-radius: 14px; padding: 12px 14px; margin-top: 14px; line-height: 1.45; }
+  .fs-placed { margin: 0 0 12px; padding-left: 1.6em; } .fs-placed li { background: #e6f7ec; color: #1d4d30; border-radius: 10px; padding: 8px 10px; margin-bottom: 6px; font-weight: 700; }
+  .fs-eq { font-size: 1.2rem; font-weight: 700; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; margin: 10px 0; padding: 8px; border-radius: 14px; }
+  .fs-eq.wrong { box-shadow: 0 0 0 3px var(--up); }
+  .fs-num { display: inline-flex; align-items: center; gap: 4px; border-radius: 12px; padding: 3px; box-shadow: 0 0 0 1.5px var(--key-edge); }
+  .fs-num button { width: 34px; height: 34px; border: none; border-radius: 10px; background: var(--key); color: var(--ink); font: inherit; font-size: 1.2rem; cursor: pointer; }
+  .fs-num b { min-width: 1.6em; text-align: center; }
+  .fs-svg { width: 100%; max-width: 440px; display: block; margin: 10px auto; }
+  .fs-tap [data-part] { cursor: pointer; }
+  .fs-hit { filter: drop-shadow(0 0 6px #ffd23f) brightness(1.1); } .fs-miss { opacity: .45; }
+  .fs-shake { animation: fsShake .35s; }
+  @keyframes fsShake { 25% { transform: translateX(-6px); } 50% { transform: translateX(6px); } 75% { transform: translateX(-3px); } }
+  .fs-endrow { display: flex; gap: 10px; margin-top: 12px; } .fs-endrow .fs-opt { flex: 1; text-align: center; }
 </style>
 </head>
 <body>
@@ -12125,7 +12166,7 @@ window.HELP_UI = {"nl": {"rules": "📖 Zo speel je", "tips": "💡 Tips", "clos
       <button class="level w2" id="goTogether">👫 Samen spelen<small>Met een vriend op een ander apparaat</small></button>
     </div>
     <button class="back" id="changeName" hidden>Ik ben iemand anders</button>
-    <p class="version" id="version">versie 13-12 14.27</p>
+    <p class="version" id="version">versie 24-12 10.26</p>
   </section>
 
   <!-- Naam -->
@@ -12190,6 +12231,7 @@ window.HELP_UI = {"nl": {"rules": "📖 Zo speel je", "tips": "💡 Tips", "clos
       <button class="level l3" id="soloWho">👾 Wie is het monster?<small>Raad het geheime monster van het hondje</small></button>
       <button class="level w2" id="soloRace">🏎️ Monsterrace<small>Race drie rondes door het spookbos</small></button>
       <button class="level l4" id="soloSudoku">🧩 Sudoku<small>Cijferpuzzel in 4 levels</small></button>
+      <button class="level l1" id="soloFoto">🌿 Fotosynthese<small>Leren hoe planten eten maken: van nul tot eindexamen (Pools)</small></button>
     </div>
   </section>
 
@@ -13128,6 +13170,24 @@ window.HELP_UI = {"nl": {"rules": "📖 Zo speel je", "tips": "💡 Tips", "clos
   </section>
 
   <!-- Tangram: kies een figuur -->
+  <!-- Fotosynteza: levels, then lessons and tasks (Polish texts) -->
+  <section id="fotoMenu" class="hidden" data-notr="1">
+    <div class="card">
+      <p class="who">🌿 Fotosynteza</p>
+      <p class="sub" style="margin:0">Od zera do matury. Każdy poziom: krótka lekcja, potem zadania.</p>
+      <div id="fsLevels"></div>
+    </div>
+    <button class="back" id="fsMenuBack">← Wróć</button>
+  </section>
+  <section id="foto" class="hidden" data-notr="1">
+    <div class="card">
+      <div class="fs-top"><b id="fsTitle"></b><span id="fsCount"></span></div>
+      <div class="fs-barw"><div class="fs-bar" id="fsBar"></div></div>
+      <div id="fsBody"></div>
+    </div>
+    <button class="back" id="fsBack">← Poziomy</button>
+  </section>
+
   <section id="tangramMenu" class="hidden">
     <div class="card">
       <p class="who">🧩 Tangram: kies een figuur</p>
@@ -13458,7 +13518,7 @@ window.HELP_UI = {"nl": {"rules": "📖 Zo speel je", "tips": "💡 Tips", "clos
 
   const $ = id => document.getElementById(id);
   const SCREENS = ['welcome', 'name', 'soloGames', 'start', 'together', 'hosting', 'join', 'lobby', 'roles',
-                   'tttSetup', 'ttt', 'shipsLevel', 'shipsPlace', 'shipsPlay', 'bricksLevel', 'bricks', 'snakeLevel', 'snake', 'gravity', 'nailsMenu', 'nails', 'crash', 'dam', 'pongLevel', 'pong', 'chessSetup', 'chess', 'poolLevel', 'pool', 'rummiSetup', 'rummi', 'sudokuLevel', 'sudoku', 'moleLevel', 'mole', 'wirusSetup', 'wirus', 'pumpkin', 'mahjongLevel', 'mahjong', 'gwintMenu', 'gwintDeck', 'gwint', 'batLevel', 'bat', 'lingoLevel', 'lingo', 'memorySetup', 'memory', 'kitchenMenu', 'monsterMake', 'kitchen', 'kitchenBook', 'cardMake', 'whoMonster', 'monsterRace', 'dreidelSetup', 'dreidel', 'dominik', 'kkSetup', 'kk', 'tysiacSetup', 'tysiac', 'sbSetup', 'spookbom', 'tfSetup', 'tfive', 'funSetup', 'fun', 'pjSetup', 'pakjes', 'dakrace', 'parkMenu', 'park', 'tangramMenu', 'tangram', 'cijferMenu', 'cijfer',
+                   'tttSetup', 'ttt', 'shipsLevel', 'shipsPlace', 'shipsPlay', 'bricksLevel', 'bricks', 'snakeLevel', 'snake', 'gravity', 'nailsMenu', 'nails', 'crash', 'dam', 'pongLevel', 'pong', 'chessSetup', 'chess', 'poolLevel', 'pool', 'rummiSetup', 'rummi', 'sudokuLevel', 'sudoku', 'moleLevel', 'mole', 'wirusSetup', 'wirus', 'pumpkin', 'mahjongLevel', 'mahjong', 'gwintMenu', 'gwintDeck', 'gwint', 'batLevel', 'bat', 'lingoLevel', 'lingo', 'memorySetup', 'memory', 'kitchenMenu', 'monsterMake', 'kitchen', 'kitchenBook', 'cardMake', 'whoMonster', 'monsterRace', 'dreidelSetup', 'dreidel', 'dominik', 'kkSetup', 'kk', 'tysiacSetup', 'tysiac', 'sbSetup', 'spookbom', 'tfSetup', 'tfive', 'funSetup', 'fun', 'pjSetup', 'pakjes', 'dakrace', 'parkMenu', 'park', 'tangramMenu', 'tangram', 'cijferMenu', 'cijfer', 'fotoMenu', 'foto',
                    'hideLevel', 'hideNumber', 'watch', 'waitHide', 'game', 'win'];
   let screen = 'welcome';
 
@@ -25288,6 +25348,222 @@ window.HELP_UI = {"nl": {"rules": "📖 Zo speel je", "tips": "💡 Tips", "clos
   greet();
   show('welcome');
 
+
+  // ----- Fotosynteza: a learning game, from zero to the Polish matura. The texts are Polish (it is made for a Polish
+  // maturzysta), so the translator leaves them alone (data-notr). Each level: short lessons, then tasks; stars by mistakes.
+  // Step kinds: learn (a lesson card), choice (one right answer), sort (put each item in one of two boxes),
+  // order (tap the items in the right order), num (fill in numbers), tap (tap the right part of a picture).
+  const FS_CHLORO = labels => `<svg viewBox="0 0 320 182" class="fs-svg" aria-label="Chloroplast">
+    <ellipse data-part="blona" cx="160" cy="102" rx="150" ry="75" fill="#2f9e5a"/>
+    <ellipse data-part="stroma" cx="160" cy="102" rx="140" ry="65" fill="#d9f2c9"/>
+    <path d="M70 102 H250 M110 87 H210 M110 117 H210" stroke="#7cc47f" stroke-width="3" fill="none" pointer-events="none"/>
+    ${[70, 160, 250].map(x => `<g data-part="granum">${[0, 1, 2, 3, 4].map(k => `<rect x="${x - 22}" y="${74 + k * 12}" width="44" height="9" rx="4.5" fill="#3aa35f" stroke="#1f7a43" stroke-width="1.5"/>`).join('')}</g>`).join('')}
+    ${labels ? `<g font-size="12" font-weight="700" fill="#2b2140" pointer-events="none">
+      <text x="160" y="16" text-anchor="middle">błony chloroplastu (zewnętrzna i wewnętrzna)</text>
+      <text x="70" y="66" text-anchor="middle">granum</text><text x="250" y="66" text-anchor="middle">tylakoidy</text>
+      <text x="160" y="155" text-anchor="middle">stroma (płyn)</text></g>` : ''}
+  </svg>`;
+  const FS_SPECTRUM = `<svg viewBox="0 0 320 120" class="fs-svg" aria-label="Widmo pochłaniania chlorofilu">
+    <defs><linearGradient id="fsRainbow" x1="0" x2="1"><stop offset="0" stop-color="#7b3fe4"/><stop offset=".18" stop-color="#2f6fe0"/>
+      <stop offset=".38" stop-color="#2fb06c"/><stop offset=".55" stop-color="#f2d43a"/><stop offset=".72" stop-color="#f39a2f"/><stop offset="1" stop-color="#e23b3b"/></linearGradient></defs>
+    <rect x="10" y="92" width="300" height="16" rx="4" fill="url(#fsRainbow)"/>
+    <path d="M10 88 C30 30 45 12 70 22 C95 35 105 80 130 84 C160 88 190 88 215 80 C240 70 250 20 262 18 C278 18 290 70 310 86" fill="none" stroke="#2b2140" stroke-width="3"/>
+    <text x="62" y="12" font-size="11" font-weight="700" fill="#2b2140">dużo pochłania</text>
+    <text x="230" y="12" font-size="11" font-weight="700" fill="#2b2140">dużo pochłania</text>
+    <text x="160" y="76" font-size="11" font-weight="700" fill="#2b2140" text-anchor="middle">mało – odbija (zielone)</text>
+  </svg>`;
+
+  const FS_LEVELS = [
+    { icon: '🌱', title: 'Co to jest fotosynteza?', part: 0, steps: [
+      { t: 'learn', icon: '🌱', title: 'Roślina robi sobie jedzenie', text: 'Zwierzęta i ludzie muszą jeść. Rośliny nie – one same wytwarzają pokarm: <b>cukier</b>. Robią to z bardzo prostych rzeczy, a energię biorą ze <b>światła</b>.<br><br>Ten proces to <b>fotosynteza</b>: „foto” = światło, „synteza” = tworzenie. Czyli: <i>tworzenie przy pomocy światła</i>.' },
+      { t: 'learn', icon: '🧺', title: 'Co wchodzi, a co wychodzi', text: '<b>Potrzebne:</b><br>☀️ światło – energia<br>💧 woda – z gleby, przez korzenie<br>💨 dwutlenek węgla (CO₂) – z powietrza, przez <b>aparaty szparkowe</b> (małe otworki w liściu)<br><br><b>Powstaje:</b><br>🍬 glukoza – cukier, pokarm rośliny<br>🫧 tlen (O₂) – roślina oddaje go do powietrza' },
+      { t: 'sort', q: 'Co do fotosyntezy wchodzi (substrat), a co z niej wychodzi (produkt)?', bins: ['⬇️ Substrat', '⬆️ Produkt'],
+        items: [['💧 woda', 0], ['🍬 glukoza', 1], ['💨 dwutlenek węgla', 0], ['🫧 tlen', 1]],
+        why: 'Substraty to woda i CO₂, produkty to glukoza i tlen. Światło nie jest substancją – to źródło energii.' },
+      { t: 'choice', q: 'Którędy CO₂ dostaje się do liścia?', opts: ['Przez aparaty szparkowe w liściu', 'Przez korzenie, z gleby', 'Razem z wodą, z naczyń', 'Roślina sama go wytwarza'],
+        why: 'CO₂ jest w powietrzu i wchodzi do liścia przez aparaty szparkowe. Korzeniami roślina pobiera wodę i sole mineralne.' },
+      { t: 'choice', q: 'Co jest źródłem energii dla fotosyntezy?', opts: ['Światło', 'Glukoza', 'Tlen', 'Ciepło z gleby'],
+        why: 'Energia światła zostaje zamieniona na energię chemiczną, zapisaną w cukrze. To dlatego bez światła fotosynteza nie działa.' },
+    ] },
+    { icon: '🍃', title: 'Gdzie to się dzieje?', part: 0, steps: [
+      { t: 'learn', icon: '🔬', title: 'Od liścia do chloroplastu', text: 'Powiększmy liść 🍃.<br>Liść zbudowany jest z <b>komórek</b>. Najwięcej pracy wykonują komórki <b>miękiszu palisadowego</b> – leżą tuż pod górną skórką, bliżej światła.<br><br>W tych komórkach są <b>chloroplasty</b> – małe zielone „fabryki cukru”. Zielone, bo zawierają barwnik <b>chlorofil</b>.' },
+      { t: 'learn', icon: '🟢', title: 'Wnętrze chloroplastu', pic: FS_CHLORO(true), text: 'Chloroplast ma dwie błony. W środku jest płyn – <b>stroma</b>. W stromie pływają spłaszczone woreczki – <b>tylakoidy</b>. Ułożone w stosy (jak monety) tworzą <b>grana</b>.<br><br>Zapamiętaj: w <b>błonach tylakoidów</b> działa część zależna od światła, a w <b>stromie</b> – część, która buduje cukier. Wrócimy do tego!' },
+      { t: 'tap', q: 'Dotknij stosu tylakoidów (granum).', pic: FS_CHLORO(false), ok: 'granum', why: 'Tak! Granum to stos tylakoidów. W ich błonach jest chlorofil.' },
+      { t: 'tap', q: 'A teraz dotknij stromy.', pic: FS_CHLORO(false), ok: 'stroma', why: 'Dobrze. Stroma to płyn wypełniający chloroplast, wokół tylakoidów.' },
+      { t: 'choice', q: 'W których komórkach liścia jest najwięcej chloroplastów?', opts: ['Miękiszu palisadowego', 'Skórki (epidermy)', 'Naczyń, które prowadzą wodę', 'We wszystkich tyle samo'],
+        why: 'Miękisz palisadowy leży pod górną skórką i ma najwięcej chloroplastów. Komórki skórki są przezroczyste i prawie ich nie mają (wyjątek: komórki szparkowe).' },
+      { t: 'choice', q: 'Czy komórki korzenia marchwi prowadzą fotosyntezę?', opts: ['Nie – nie mają chloroplastów i nie dociera do nich światło', 'Tak, tylko wolniej', 'Tak, w nocy', 'Tak, bo są pomarańczowe'],
+        why: 'Korzeń jest pod ziemią, bez światła i bez chloroplastów. Marchew jest pomarańczowa przez karoten, nie przez fotosyntezę.' },
+    ] },
+    { icon: '🌈', title: 'Chlorofil i kolory światła', part: 0, steps: [
+      { t: 'learn', icon: '🌈', title: 'Białe światło to mieszanka kolorów', pic: FS_SPECTRUM, text: 'Światło słoneczne składa się z wielu kolorów (jak tęcza). <b>Chlorofil pochłania głównie światło niebieskie i czerwone</b>, a zielone prawie w całości <b>odbija</b>.<br><br>To odbite zielone światło trafia do naszych oczu – dlatego liście są zielone.' },
+      { t: 'choice', q: 'Dlaczego liście są zielone?', opts: ['Chlorofil odbija światło zielone', 'Chlorofil pochłania najwięcej zielonego', 'Zielone światło ma najwięcej energii', 'Liście mają zieloną skórkę'],
+        why: 'Widzimy kolor, który jest odbijany. Chlorofil odbija zielone, a pochłania niebieskie i czerwone.' },
+      { t: 'sort', q: 'Które światło chlorofil pochłania, a które odbija?', bins: ['Pochłania', 'Odbija'],
+        items: [['🔵 niebieskie', 0], ['🟢 zielone', 1], ['🔴 czerwone', 0]],
+        why: 'Pochłania niebieskie i czerwone – to światło napędza fotosyntezę. Zielone odbija.' },
+      { t: 'learn', icon: '🍂', title: 'Inne barwniki', text: 'Oprócz <b>chlorofilu a</b> (najważniejszy) są barwniki pomocnicze: <b>chlorofil b</b> i <b>karotenoidy</b> (żółte i pomarańczowe). Pochłaniają trochę inne kolory i przekazują energię dalej – roślina wykorzystuje więcej światła.<br><br>Jesienią chlorofil się rozkłada i wtedy widać żółte karotenoidy 🍂.' },
+      { t: 'choice', q: 'Przy świetle jakiego koloru fotosynteza będzie najsłabsza?', opts: ['Zielonego', 'Czerwonego', 'Niebieskiego', 'Białego'],
+        why: 'Zielone światło jest głównie odbijane, więc chlorofil ma z niego najmniej energii.' },
+    ] },
+    { icon: '⚖️', title: 'Równanie fotosyntezy', part: 0, steps: [
+      { t: 'learn', icon: '✏️', title: 'Słowa zamieniamy na wzory', text: 'dwutlenek węgla + woda → glukoza + tlen<br><br>We wzorach chemicznych:<br>💨 dwutlenek węgla = <b>CO₂</b><br>💧 woda = <b>H₂O</b><br>🍬 glukoza = <b>C₆H₁₂O₆</b> (6 węgli, 12 wodorów, 6 tlenów)<br>🫧 tlen = <b>O₂</b><br><br>Nad strzałką piszemy warunki: <b>światło</b> i <b>chlorofil</b>.' },
+      { t: 'num', q: 'Uzgodnij równanie: po obu stronach musi być tyle samo atomów.', parts: ['', ' CO₂ + ', ' H₂O → C₆H₁₂O₆ + ', ' O₂'], ans: [6, 6, 6],
+        why: '6 CO₂ + 6 H₂O → C₆H₁₂O₆ + 6 O₂. Policz: węgla 6 = 6, wodoru 12 = 12, tlenu 12 + 6 = 18 po lewej i 6 + 12 = 18 po prawej.' },
+      { t: 'choice', q: 'Ile cząsteczek CO₂ potrzeba do zbudowania 1 cząsteczki glukozy?', opts: ['6', '1', '3', '12'],
+        why: 'Glukoza ma 6 atomów węgla, a każda cząsteczka CO₂ daje jeden. Więc 6 CO₂.' },
+      { t: 'learn', icon: '🔁', title: 'Proces budujący', text: 'Fotosynteza z małych cząsteczek (CO₂, H₂O) <b>buduje</b> większą (glukozę). Taki proces nazywamy <b>anabolicznym</b>.<br><br>Do tego potrzebuje energii (światła) – jest <b>endoergiczny</b> (energia jest pochłaniana).<br><br>Oddychanie komórkowe działa odwrotnie: rozkłada glukozę i <b>uwalnia</b> energię.' },
+      { t: 'choice', q: 'Fotosynteza jest procesem…', opts: ['anabolicznym i endoergicznym', 'katabolicznym i egzoergicznym', 'anabolicznym i egzoergicznym', 'katabolicznym i endoergicznym'],
+        why: 'Buduje związki (anabolizm) i pochłania energię (endoergiczny). To częste pytanie na maturze.' },
+      { t: 'choice', q: 'Kiedy roślina oddycha (oddychanie komórkowe)?', opts: ['Cały czas – w dzień i w nocy', 'Tylko w nocy', 'Tylko w dzień', 'Nigdy, bo robi fotosyntezę'],
+        why: 'Każda żywa komórka potrzebuje energii, więc roślina oddycha bez przerwy. W dzień fotosynteza jest zwykle szybsza niż oddychanie, dlatego roślina netto wydziela tlen.' },
+    ] },
+    { icon: '🔋', title: 'Dwie fazy fotosyntezy', part: 1, steps: [
+      { t: 'learn', icon: '🔋', title: 'Najpierw ładowanie, potem budowa', text: 'Fotosynteza ma dwie części:<br><br><b>1. Faza zależna od światła</b> (w błonach tylakoidów). Światło daje energię, woda się rozkłada i <b>wydziela się tlen</b>. Powstają dwa „naładowane” związki: <b>ATP</b> (nośnik energii) i <b>NADPH</b> (nośnik elektronów i wodoru).<br><br><b>2. Faza niezależna od światła – cykl Calvina</b> (w stromie). Z ATP, NADPH i <b>CO₂</b> powstaje cukier.' },
+      { t: 'learn', icon: '🏭', title: 'Prosto: baterie i fabryka', text: 'Faza jasna to <b>ładowarka</b>: ładuje „baterie” ATP i NADPH.<br>Cykl Calvina to <b>fabryka</b>: zużywa te baterie i z CO₂ składa cukier.<br><br>Rozładowane baterie (<b>ADP</b> i <b>NADP⁺</b>) wracają do ładowarki – i tak w kółko.' },
+      { t: 'sort', q: 'Przypisz do właściwej fazy.', bins: ['Faza zależna od światła', 'Cykl Calvina'],
+        items: [['rozkład wody (fotoliza)', 0], ['wiązanie CO₂', 1], ['wydziela się O₂', 0], ['zużywa ATP i NADPH', 1], ['powstaje ATP i NADPH', 0], ['powstaje cukier', 1], ['błony tylakoidów', 0], ['stroma', 1]],
+        why: 'Faza jasna: tylakoidy, woda, O₂, wytwarzanie ATP i NADPH. Cykl Calvina: stroma, CO₂, zużywanie ATP i NADPH, cukier.' },
+      { t: 'choice', q: 'Co faza zależna od światła przekazuje do cyklu Calvina?', opts: ['ATP i NADPH', 'O₂ i glukozę', 'CO₂ i wodę', 'ADP i NADP⁺'],
+        why: 'ATP i NADPH. ADP i NADP⁺ idą w drugą stronę – wracają do fazy jasnej, żeby je znów „naładować”.' },
+      { t: 'choice', q: 'Roślinę przeniesiono do ciemności. Co z cyklem Calvina?', opts: ['Po chwili się zatrzyma – kończy się ATP i NADPH', 'Działa dalej, bo nie potrzebuje światła', 'Przyspieszy, bo nie ma fazy jasnej', 'Zacznie wytwarzać tlen'],
+        why: '„Niezależny od światła” nie znaczy „działa w nocy”. Cykl Calvina potrzebuje ATP i NADPH z fazy jasnej, więc bez światła szybko staje. Uważaj na tę pułapkę na maturze!' },
+    ] },
+    { icon: '🫧', title: 'Skąd się bierze tlen?', part: 1, steps: [
+      { t: 'learn', icon: '💧', title: 'Tlen pochodzi z wody', text: 'Wiele osób myśli, że tlen pochodzi z CO₂. <b>Nie!</b> Tlen pochodzi z <b>wody</b>.<br><br>Światło wzbudza chlorofil w <b>fotosystemie II</b> – chlorofil oddaje elektron. Brakujący elektron jest uzupełniany z wody, która się rozkłada (<b>fotoliza wody</b>):<br><br><b>2 H₂O → 4 H⁺ + 4 e⁻ + O₂</b>' },
+      { t: 'learn', icon: '🧪', title: 'Jak to sprawdzono?', text: 'Badacze użyli „oznakowanego” tlenu – izotopu <b>¹⁸O</b> (jest cięższy i można go wykryć).<br><br>• Woda z ¹⁸O → w wydzielanym tlenie <b>jest</b> ¹⁸O.<br>• CO₂ z ¹⁸O → w wydzielanym tlenie <b>nie ma</b> ¹⁸O.<br><br>Wniosek: wydzielany tlen pochodzi z wody.' },
+      { t: 'choice', q: 'Roślina dostała wodę z izotopem ¹⁸O. Gdzie go znajdziemy?', opts: ['W wydzielanym tlenie (O₂)', 'W glukozie', 'W pobranym CO₂', 'Nigdzie – roślina go nie używa'],
+        why: 'Woda jest rozkładana w fazie jasnej, a jej tlen trafia do O₂ wydzielanego do powietrza.' },
+      { t: 'choice', q: 'Po co roślina rozkłada wodę?', opts: ['Żeby dostać elektrony (i H⁺) dla fazy jasnej', 'Żeby wytworzyć tlen do oddychania', 'Żeby pozbyć się nadmiaru wody', 'Żeby zbudować z niej glukozę'],
+        why: 'Woda jest źródłem elektronów, które uzupełniają braki w chlorofilu fotosystemu II. Tlen to „produkt uboczny”.' },
+      { t: 'order', q: 'Ułóż po kolei: co dzieje się na początku fazy jasnej?', items: ['Światło wzbudza chlorofil w fotosystemie II', 'Chlorofil oddaje elektron dalej', 'Woda rozkłada się i uzupełnia brakujący elektron', 'Tlen z wody wydziela się do powietrza'],
+        why: 'Światło → wzbudzony chlorofil oddaje elektron → woda uzupełnia brak (fotoliza) → O₂ uchodzi z liścia.' },
+    ] },
+  ];
+  // the next levels, shown locked until they are built
+  const FS_SOON = [['⛓️', 'Łańcuch transportu elektronów', 1], ['⚙️', 'Syntaza ATP i gradient H⁺', 1], ['🔄', 'Cykl Calvina krok po kroku', 2],
+                   ['📈', 'Czynniki ograniczające', 2], ['🌵', 'Fotooddychanie, rośliny C4 i CAM', 2], ['📝', 'Zadania maturalne', 2]];
+  const FS_PARTS = [['Podstawy', 'l1'], ['Średni poziom', 'l2'], ['Do matury', 'l4']];
+
+  const fs = { n: 0, i: 0, mis: 0, solved: false, ord: 0, order: [] };
+  const fsDone = () => { try { return JSON.parse(localStorage.getItem('raadspel-foto') || '{}'); } catch (e) { return {}; } };
+  const fsShuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+  function fsMenu() {
+    const D = fsDone();
+    const all = FS_LEVELS.map((L, n) => ({ ...L, n })).concat(FS_SOON.map(([icon, title, part]) => ({ icon, title, part, soon: true })));
+    let html = '';
+    FS_PARTS.forEach(([name, cls], p) => {
+      const list = all.map((L, k) => ({ ...L, k })).filter(L => L.part === p);
+      if (!list.length) return;
+      html += `<p class="ghead">${name}</p><div class="levels">`;
+      for (const L of list) {
+        const open = !L.soon && (L.n === 0 || D[L.n - 1]);
+        const sub = L.soon ? 'Wkrótce' : !open ? 'Najpierw poprzedni poziom' : D[L.n] ? '⭐'.repeat(D[L.n]) + '☆'.repeat(3 - D[L.n]) : 'Nowy';
+        html += `<button class="level lv ${cls}" data-fs="${L.soon ? '' : L.n}" ${open ? '' : 'disabled'}><span class="gi">${open ? L.icon : '🔒'}</span>` +
+                `<span class="gx"><span class="gn">${L.k + 1}. ${L.title}</span><small>${sub}</small></span></button>`;
+      }
+      html += '</div>';
+    });
+    $('fsLevels').innerHTML = html;
+    show('fotoMenu');
+  }
+
+  function fsStart(n) { Object.assign(fs, { n, i: 0, mis: 0 }); fsStep(); show('foto'); }
+  function fsStep() {
+    const L = FS_LEVELS[fs.n];
+    if (fs.i >= L.steps.length) return fsEnd();
+    const S = L.steps[fs.i];
+    fs.solved = S.t === 'learn'; fs.ord = 0;
+    $('fsTitle').textContent = `${L.icon} ${L.title}`;
+    $('fsCount').textContent = `${fs.i + 1} / ${L.steps.length}`;
+    $('fsBar').style.width = (fs.i / L.steps.length * 100) + '%';
+    let h = '';
+    if (S.t === 'learn') h = `<div class="fs-icon">${S.icon}</div><h3>${S.title}</h3>${S.pic || ''}<p class="fs-text">${S.text}</p>`;
+    else h = `<p class="fs-q">${S.q}</p>`;
+    if (S.t === 'choice') h += `<div class="fs-opts">${fsShuffle(S.opts.map((o, k) => [o, k === 0])).map(([o, ok]) => `<button class="fs-opt" data-ok="${ok ? 1 : 0}">${o}</button>`).join('')}</div>`;
+    if (S.t === 'sort') h += `<div class="fs-sort">${fsShuffle(S.items.map((it, k) => [it[0], k])).map(([label, k]) => `<div class="fs-row" data-k="${k}"><span>${label}</span>` +
+      S.bins.map((b, j) => `<button class="fs-chip" data-bin="${j}">${b}</button>`).join('') + '</div>').join('')}</div><button class="again" data-check>Sprawdź</button>`;
+    if (S.t === 'order') { fs.order = fsShuffle(S.items.map((_, k) => k));
+      h += `<ol class="fs-placed"></ol><div class="fs-opts">${fs.order.map(k => `<button class="fs-opt" data-o="${k}">${S.items[k]}</button>`).join('')}</div>`; }
+    if (S.t === 'num') h += `<div class="fs-eq">${S.parts.map((p, k) => p + (k < S.ans.length ? `<span class="fs-num" data-s="${k}"><button data-d="-1">−</button><b>1</b><button data-d="1">+</button></span>` : '')).join('')}</div><button class="again" data-check>Sprawdź</button>`;
+    if (S.t === 'tap') h += `<div class="fs-tap">${S.pic}</div>`;
+    if (S.t === 'learn') h += `<button class="again" data-next>Dalej →</button>`;
+    $('fsBody').innerHTML = h;
+    window.scrollTo(0, 0);
+  }
+  function fsRight(extra) {
+    const S = FS_LEVELS[fs.n].steps[fs.i];
+    fs.solved = true; blip(880);
+    $('fsBody').querySelectorAll('[data-check]').forEach(b => b.remove());
+    $('fsBody').insertAdjacentHTML('beforeend', `<div class="fs-why">✅ ${extra || ''}${S.why}</div><button class="again" data-next>Dalej →</button>`);
+  }
+  function fsWrong(el) {
+    fs.mis++; blip(200);
+    if (el) { el.classList.remove('fs-shake'); void el.offsetWidth; el.classList.add('fs-shake'); }
+  }
+  function fsEnd() {
+    const stars = fs.mis === 0 ? 3 : fs.mis <= 2 ? 2 : 1;
+    const D = fsDone(); D[fs.n] = Math.max(D[fs.n] || 0, stars);
+    try { localStorage.setItem('raadspel-foto', JSON.stringify(D)); } catch (e) {}
+    $('fsBar').style.width = '100%';
+    $('fsCount').textContent = '';
+    const next = fs.n + 1 < FS_LEVELS.length;
+    $('fsBody').innerHTML = `<div class="fs-icon">${'⭐'.repeat(stars)}${'☆'.repeat(3 - stars)}</div><h3>Poziom ukończony!</h3>` +
+      `<p class="fs-text" style="text-align:center">${fs.mis === 0 ? 'Bez ani jednego błędu. Brawo!' : `Błędy: ${fs.mis}. ${stars < 3 ? 'Spróbuj jeszcze raz po 3 gwiazdki.' : ''}`}</p>` +
+      (next ? `<button class="again" data-go="${fs.n + 1}">Następny poziom →</button>` : `<p class="fs-text" style="text-align:center">Kolejne poziomy już wkrótce.</p>`) +
+      `<div class="fs-endrow"><button class="fs-opt" data-go="${fs.n}">🔁 Jeszcze raz</button><button class="fs-opt" data-menu>📋 Poziomy</button></div>`;
+  }
+
+  $('fsLevels').addEventListener('click', e => { const b = e.target.closest('[data-fs]'); if (b && !b.disabled && b.dataset.fs !== '') fsStart(Number(b.dataset.fs)); });
+  $('fsMenuBack').addEventListener('click', () => show('soloGames'));
+  $('fsBack').addEventListener('click', fsMenu);
+  $('fsBody').addEventListener('click', e => {
+    const S = FS_LEVELS[fs.n].steps[fs.i], body = $('fsBody');
+    const t = e.target.closest('button, [data-part]'); if (!t) return;
+    if (t.dataset.next !== undefined) { fs.i++; return fsStep(); }
+    if (t.dataset.go !== undefined) return fsStart(Number(t.dataset.go));
+    if (t.dataset.menu !== undefined) return fsMenu();
+    if (fs.solved) return;
+    if (S.t === 'choice' && t.dataset.ok !== undefined) {
+      if (t.dataset.ok === '1') { t.classList.add('right'); body.querySelectorAll('.fs-opt').forEach(b => b.disabled = true); fsRight(); }
+      else { t.classList.add('wrong'); t.disabled = true; fsWrong(t); }
+    }
+    if (S.t === 'sort' && t.dataset.bin !== undefined) {
+      const row = t.closest('.fs-row'); row.dataset.v = t.dataset.bin; row.classList.remove('wrong');
+      row.querySelectorAll('.fs-chip').forEach(c => c.classList.toggle('on', c === t));
+    }
+    if (S.t === 'sort' && t.dataset.check !== undefined) {
+      const rows = [...body.querySelectorAll('.fs-row')];
+      if (rows.some(r => r.dataset.v === undefined)) { rows.filter(r => r.dataset.v === undefined).forEach(r => fsShakeOnly(r)); return; }
+      const bad = rows.filter(r => Number(r.dataset.v) !== S.items[r.dataset.k][1]);
+      if (!bad.length) { rows.forEach(r => r.classList.add('right')); return fsRight(); }
+      bad.forEach(r => { r.classList.add('wrong'); fsWrong(r); });
+    }
+    if (S.t === 'order' && t.dataset.o !== undefined) {
+      if (Number(t.dataset.o) === fs.ord) {
+        fs.ord++; blip(660);
+        body.querySelector('.fs-placed').insertAdjacentHTML('beforeend', `<li>${S.items[t.dataset.o]}</li>`); t.remove();
+        if (fs.ord === S.items.length) fsRight();
+      } else fsWrong(t);
+    }
+    if (S.t === 'num' && t.dataset.d !== undefined) {
+      const b = t.parentElement.querySelector('b'); b.textContent = Math.max(1, Math.min(20, Number(b.textContent) + Number(t.dataset.d)));
+      t.closest('.fs-eq').classList.remove('wrong');
+    }
+    if (S.t === 'num' && t.dataset.check !== undefined) {
+      const vals = [...body.querySelectorAll('.fs-num b')].map(b => Number(b.textContent));
+      if (vals.every((v, k) => v === S.ans[k])) fsRight(); else { const eq = body.querySelector('.fs-eq'); eq.classList.add('wrong'); fsWrong(eq); }
+    }
+    if (S.t === 'tap' && t.dataset.part !== undefined) {
+      if (t.dataset.part === S.ok) { t.classList.add('fs-hit'); fsRight(); }
+      else { t.classList.add('fs-miss'); setTimeout(() => t.classList.remove('fs-miss'), 500); fsWrong(); }
+    }
+  });
+  function fsShakeOnly(el) { el.classList.remove('fs-shake'); void el.offsetWidth; el.classList.add('fs-shake'); }
+  $('soloFoto').addEventListener('click', () => { mode = 'solo'; fsMenu(); });
+
+
   // ----- The game lists (alone and together): groups, one icon per game, search and recently played -----
   // Each game keeps its button (and its click); here it gets an icon, a group and a few extra search words.
   const LIST_GROUPS = [
@@ -25302,7 +25578,7 @@ window.HELP_UI = {"nl": {"rules": "📖 Zo speel je", "tips": "💡 Tips", "clos
       ['Bricks', '🧱'], ['Snake', '🐍'], ['Gravity', '🪐'], ['Crash', '💫', 'auto'], ['Pong', '🏓'], ['Pool', '🎱', 'biljart'],
       ['Bat', '🦇', 'halloween'], ['Mole', '🔨'], ['Race', '🏎️', 'auto halloween'], ['Dakrace', '🐴', 'sint sinterklaas feest']]],
     ['Puzzels & rekenen', '#2fb06c', 'puzzel rekenen', [
-      ['Guess', '🔢'], ['Cijfer', '➕', 'sommen'], ['Tangram', '🧩'], ['Park', '🚗', 'auto'], ['Sudoku', '#️⃣'], ['Lingo', '🔤', 'woord']]],
+      ['Guess', '🔢'], ['Cijfer', '➕', 'sommen'], ['Tangram', '🧩'], ['Park', '🚗', 'auto'], ['Sudoku', '#️⃣'], ['Lingo', '🔤', 'woord'], ['Foto', '🌿', 'fotosynteza biologie matura plant leren']]],
     ['Maken & versieren', '#ec4899', 'maken versieren', [
       ['Nails', '💅', 'nagels'], ['Pumpkin', '🎃', 'halloween'], ['Card', '💌'], ['Kitchen', '🍳', 'koken']]],
     ['Wedstrijden', '#f59e0b', 'wedstrijd', [['Lily', '👑'], ['Dominik', '🏆']]],

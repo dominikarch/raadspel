@@ -22,6 +22,8 @@ window.LANG_TEXTS = [
   ['← Ander spel', '← Inna gra', '← Other game'],
   ['← Ander level', '← Inny poziom', '← Other level'],
   ['Welk spel?', 'Która gra?', 'Which game?'],
+  ["🌿 Fotosynthese", "🌿 Fotosynteza", "🌿 Photosynthesis"],
+  ["Leren hoe planten eten maken: van nul tot eindexamen (Pools)", "Jak rośliny robią pokarm: od zera do matury", "How plants make food: from zero to final exams (in Polish)"],
   ["Zoek een spel…", "Szukaj gry…", "Search for a game…"],
   ["Laatst gespeeld", "Ostatnio grane", "Played recently"],
   ["Geen spel gevonden", "Nie znaleziono gry", "No game found"],
@@ -1617,6 +1619,8 @@ window.LANG_TEXTS = [
 
 // Slovak (for Lily's Slovak grandmother), as a list from each Dutch text to its Slovak one; a text missing here shows in English.
 window.LANG_SK = {
+"🌿 Fotosynthese": "🌿 Fotosyntéza",
+"Leren hoe planten eten maken: van nul tot eindexamen (Pools)": "Ako rastliny vyrábajú potravu: od nuly po maturitu (po poľsky)",
 "Zoek een spel…": "Hľadaj hru…",
 "Laatst gespeeld": "Naposledy hrané",
 "Geen spel gevonden": "Žiadna hra sa nenašla",
