@@ -1055,6 +1055,15 @@
   .fs-hit { filter: drop-shadow(0 0 6px #ffd23f) brightness(1.1); } .fs-miss { opacity: .45; }
   .fs-shake { animation: fsShake .35s; }
   @keyframes fsShake { 25% { transform: translateX(-6px); } 50% { transform: translateX(6px); } 75% { transform: translateX(-3px); } }
+  .fs-ctx { background: var(--key); border-radius: 12px; padding: 8px 12px; margin: 0 0 12px; font-size: .95rem; }
+  .fs-ctx .fs-svg { margin: 4px auto; }
+  .fs-pts { color: var(--soft); font-weight: 500; font-size: .9rem; white-space: nowrap; }
+  .fs-src { font-size: .85rem; color: var(--soft); margin: 10px 0 0; line-height: 1.35; } .fs-src a { color: var(--down); }
+  .fs-ta { width: 100%; box-sizing: border-box; font: inherit; font-size: 1rem; padding: 10px 12px; border: none; border-radius: 12px; background: var(--card); color: var(--ink);
+           box-shadow: 0 0 0 1.5px var(--key-edge); resize: vertical; margin-bottom: 4px; }
+  .fs-ta:focus { outline: none; box-shadow: 0 0 0 3px var(--ink); }
+  .fs-key { background: #eef5ff; color: #1d3550; border-radius: 14px; padding: 12px 14px; margin-top: 14px; line-height: 1.45; } .fs-key ul { margin: 6px 0 0; padding-left: 1.2em; }
+  .fs-tab { border-collapse: collapse; margin: 10px auto 0; font-size: .95rem; } .fs-tab th, .fs-tab td { border: 1px solid var(--key-edge); padding: 4px 8px; text-align: center; }
   .fs-endrow { display: flex; gap: 10px; margin-top: 12px; } .fs-endrow .fs-opt { flex: 1; text-align: center; }
 </style>
 <div class="net-note" id="awayNote" hidden style="top:calc(env(safe-area-inset-top, 0px) + 48px)"></div>
@@ -14287,6 +14296,36 @@
     <text x="160" y="76" font-size="11" font-weight="700" fill="#2b2140" text-anchor="middle">mało – odbija (zielone)</text>
   </svg>`;
 
+  // Sources of the bonus tasks: the official CKE papers (biologia, poziom rozszerzony, termin główny)
+  const FS_CKE = { 2023: ['2023/Biologia/MBIP-R0-100-2305.pdf', '2023/Biologia/MBIP-R0-100-2305-zasady.pdf'],
+                   2026: ['2026/Biologia/MBIP-R0-100-A-2605-arkusz.pdf', '2026/Biologia/MBIP-R0-100-2605-zasady.pdf'] };
+  const FS_SRC = (y, z) => { const b = 'https://cke.gov.pl/images/_EGZAMIN_MATURALNY_OD_2023/Arkusze_egzaminacyjne/';
+    return `Na podstawie: matura z biologii (poziom rozszerzony, maj ${y}), zadanie ${z}. Zadania opowiedziane naszymi słowami. Oryginał: <a href="${b + FS_CKE[y][0]}" target="_blank" rel="noopener">arkusz CKE</a> · <a href="${b + FS_CKE[y][1]}" target="_blank" rel="noopener">zasady oceniania</a>`; };
+  // the C4 scheme of matura 2023, task 5 (simplified, drawn by us)
+  const FS_C4 = `<svg viewBox="0 0 340 250" class="fs-svg" aria-label="Schemat fotosyntezy C4">
+    <defs><marker id="fsAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2b2140"/></marker></defs>
+    <g font-size="11" fill="#2b2140">
+      <rect x="4" y="4" width="120" height="242" rx="12" fill="#eef8e6" stroke="#9fd39a"/><text x="64" y="22" text-anchor="middle" font-weight="700">komórka mezofilu</text>
+      <rect x="134" y="4" width="202" height="242" rx="12" fill="#e6f1fb" stroke="#9cc4e8"/><text x="235" y="22" text-anchor="middle" font-weight="700">komórka pochwy okołowiązkowej</text>
+      <text x="64" y="50" text-anchor="middle">CO₂ + PEP (C3)</text><text x="64" y="68" text-anchor="middle">↓</text>
+      <text x="64" y="88" text-anchor="middle" font-weight="800" font-size="15">X</text><text x="64" y="106" text-anchor="middle">↓</text>
+      <text x="64" y="124" text-anchor="middle">jabłczan (C4)</text>
+      <text x="64" y="170" text-anchor="middle">pirogronian (C3)</text><text x="64" y="188" text-anchor="middle" font-size="10">→ znów PEP</text>
+      <text x="146" y="52" font-size="10.5">jabłczan → CO₂ + pirogronian</text>
+      <path d="M104 112 L146 60" stroke="#2b2140" fill="none" marker-end="url(#fsAr)"/>
+      <path d="M160 60 L112 158" stroke="#2b2140" fill="none" marker-end="url(#fsAr)"/>
+      <path d="M232 58 L244 100" stroke="#2b2140" fill="none" marker-end="url(#fsAr)"/>
+      <circle cx="255" cy="145" r="40" fill="none" stroke="#2f8de0" stroke-width="2" stroke-dasharray="5 4"/>
+      <text x="255" y="142" text-anchor="middle" font-weight="700" font-size="10.5">cykl</text><text x="255" y="155" text-anchor="middle" font-weight="700" font-size="10.5">Calvina</text>
+      <text x="222" y="113" font-weight="800" font-size="14" text-anchor="end">A</text>
+      <text x="210" y="150" text-anchor="end">RuBP</text>
+      <text x="290" y="110">PGA</text>
+      <text x="300" y="150" font-weight="800" font-size="14">B</text><text x="300" y="166" font-size="10">ATP</text><text x="300" y="178" font-size="10">NADPH</text>
+      <text x="284" y="196">PGAl</text>
+      <text x="222" y="190" font-weight="800" font-size="14" text-anchor="end">C</text><text x="206" y="204" font-size="10" text-anchor="end">ATP</text>
+      <text x="235" y="234" text-anchor="middle" font-size="10">PGAl → produkt fotosyntezy</text>
+    </g>
+  </svg>`;
   const FS_LEVELS = [
     { icon: '🌱', title: 'Co to jest fotosynteza?', part: 0, steps: [
       { t: 'learn', icon: '🌱', title: 'Roślina robi sobie jedzenie', text: 'Zwierzęta i ludzie muszą jeść. Rośliny nie – one same wytwarzają pokarm: <b>cukier</b>. Robią to z bardzo prostych rzeczy, a energię biorą ze <b>światła</b>.<br><br>Ten proces to <b>fotosynteza</b>: „foto” = światło, „synteza” = tworzenie. Czyli: <i>tworzenie przy pomocy światła</i>.' },
@@ -14442,6 +14481,59 @@
       { t: 'choice', q: 'Po płynie Lugola liść zrobił się granatowy wszędzie, oprócz miejsca zasłoniętego. Wniosek?', opts: ['Do wytworzenia skrobi (fotosyntezy) potrzebne jest światło', 'Płyn Lugola niszczy chlorofil', 'Skrobia powstaje w ciemności', 'Zasłona zatrzymała wodę'],
         why: 'Skrobia (produkt fotosyntezy) powstała tylko w oświetlonej części liścia. To klasyczne doświadczenie – na maturze trzeba umieć je opisać i wyciągnąć wniosek.' },
     ] },
+    // ----- Bonus: tasks from real CKE matura papers (biologia, poziom rozszerzony, formuła 2023), retold in our words,
+    // with the source and a link to the official paper and its answer key (zasady oceniania).
+    { icon: '🎓', title: 'Matura 2023: storczyk i światło', part: 3, free: true, steps: [
+      { t: 'learn', icon: '🌸', title: 'Doświadczenie ze storczykiem', src: FS_SRC(2023, 4), text: 'Badano, jak <b>natężenie światła</b> wpływa na ilość <b>chlorofilu</b> w liściach storczyka <i>Phalaenopsis</i>.<br><br><b>Etap 1.</b> 10 roślin przez 2 miesiące rosło w identycznych warunkach: 28 °C, wilgotność 75%, światło 12 h dziennie o natężeniu 100 µmol fotonów·m⁻²·s⁻¹.<br><br><b>Etap 2.</b> Rośliny podzielono na dwie grupy po 5. Przez 10 tygodni, 12 h dziennie:<br>• grupa <b>LL</b> – słabe światło (50),<br>• grupa <b>HL</b> – silne światło (200).<br><br>Chlorofil (a, b, całkowity i stosunek a/b) zmierzono pierwszego dnia etapu 2 oraz na koniec 4., 6. i 10. tygodnia.<br><br><small>W arkuszu są też wykresy z wynikami i zadanie 4.1 do nich – zobacz oryginał.</small>' },
+      { t: 'open', pts: '0–1', q: 'Zadanie 4.2. Określ, w jakim celu w etapie 1. wszystkie rośliny rosły w takich samych warunkach.',
+        key: 'Punkt za odpowiedź, że chodziło o uzyskanie roślin jak najbardziej do siebie podobnych (np. o zbliżonej zawartości chlorofilu) <b>albo</b> o wykluczenie wpływu innych czynników środowiska na wynik doświadczenia.',
+        ex: ['Dzięki temu do doświadczenia trafiły rośliny o podobnej zawartości chlorofilu w liściach.', 'Wyeliminowano wpływ wcześniejszych, różnych warunków środowiska, które mogłyby zmienić wynik.'] },
+      { t: 'open', pts: '0–1', q: 'Zadanie 4.3. Określ, w jakim celu zmierzono zawartość chlorofilu w pierwszym dniu etapu 2.',
+        key: 'Punkt za odpowiedź, że był to <b>pomiar kontrolny</b> (punkt wyjścia) – pozwala obliczyć, jak zmieniła się zawartość chlorofilu po zmianie oświetlenia – <b>albo</b> że sprawdzano, czy grupy na starcie były do siebie podobne.',
+        ex: ['To był pomiar kontrolny.', 'Porównanie zawartości chlorofilu na początku i na końcu pozwala określić zmiany spowodowane innym oświetleniem.', 'Żeby upewnić się, że obie grupy na początku się nie różnią, więc późniejsze różnice wynikają tylko ze światła.'] },
+    ] },
+    { icon: '🎓', title: 'Matura 2023: rośliny C4', part: 3, free: true, steps: [
+      { t: 'learn', icon: '🌽', title: 'RuBisCO, fotooddychanie i C4', src: FS_SRC(2023, 5), pic: FS_C4, text: 'RuBisCO w cyklu Calvina przyłącza CO₂ do RuBP. W <b>wysokiej temperaturze</b> i przy <b>dużym stężeniu O₂</b> coraz częściej przyłącza jednak tlen – zaczyna się <b>fotooddychanie</b>, a roślina słabiej wiąże CO₂.<br><br>U roślin <b>C4</b> (tropiki, subtropiki) fotooddychanie jest ograniczone dzięki <b>dwuetapowemu</b> wiązaniu CO₂: najpierw w komórkach <b>mezofilu</b> (powstaje szczawiooctan), a do cyklu Calvina CO₂ trafia dopiero w komórkach <b>pochwy okołowiązkowej</b>. U niektórych roślin C4 w komórkach pochwy <b>nie ma fotosystemu II</b>.' },
+      { t: 'sort', pts: '0–2', ctx: FS_C4, q: 'Zadanie 5.1. Nazwij etapy cyklu Calvina oznaczone na schemacie literami A, B i C.', bins: ['karboksylacja', 'redukcja', 'regeneracja RuBP'],
+        items: [['A', 0], ['B', 1], ['C', 2]],
+        why: 'A – karboksylacja (przyłączenie CO₂ do RuBP), B – redukcja PGA do PGAl, C – regeneracja RuBP. Klucz CKE uznaje też np. „asymilacja CO₂” dla A i „odtworzenie RuBP” dla C. Punktacja: 2 pkt za trzy nazwy, 1 pkt za dwie.' },
+      { t: 'choice', pts: '0–1', ctx: FS_C4, q: 'Zadanie 5.2. Literą X oznaczono na schemacie…', opts: ['szczawiooctan, który jest pierwotnym produktem karboksylacji u roślin C4', 'szczawiooctan, który jest pierwotnym akceptorem CO₂ u roślin C4, tak jak RuBP u roślin C3', 'enzym RuBisCO – kompleks enzymatyczny odpowiedzialny za karboksylację', 'acetylo-CoA, który jest pierwotnym produktem karboksylacji u roślin C4'],
+        why: 'X to szczawiooctan – produkt przyłączenia CO₂ do PEP. Akceptorem CO₂ u roślin C4 jest PEP, nie szczawiooctan (to częsta pułapka). W kluczu CKE: C1.' },
+      { t: 'sort', pts: '0–2', ctx: FS_C4, q: 'Zadanie 5.3. Oceń, czy stwierdzenia o fotosyntezie C4 są prawdziwe.', bins: ['P – prawda', 'F – fałsz'],
+        items: [['CO₂ jest transportowany do komórek pochwy okołowiązkowej w postaci 3-węglowego pirogronianu.', 1], ['Obecność RuBisCO powoduje utlenianie RuBP i intensywne fotooddychanie u roślin C4.', 1], ['Redukcja PGA do PGAl zachodzi w komórkach mezofilu.', 1]],
+        why: 'Wszystkie trzy są fałszywe. CO₂ jest przenoszony jako 4-węglowy jabłczan (pirogronian wraca do mezofilu). U roślin C4 fotooddychanie jest ograniczone. Redukcja PGA to etap cyklu Calvina, który zachodzi w komórkach pochwy okołowiązkowej.' },
+      { t: 'open', pts: '0–2', q: 'Zadanie 5.4. Wykaż związek między ograniczeniem fotooddychania u roślin C4 a: 1) dwuetapowym wiązaniem CO₂, 2) brakiem PS II w komórkach pochwy okołowiązkowej.',
+        key: 'Po 1 pkt za każdą część:<br>1) dwuetapowe wiązanie daje <b>wysokie stężenie CO₂</b> tam, gdzie działa RuBisCO;<br>2) bez PS II nie ma fotolizy wody, więc <b>mało O₂</b> przy RuBisCO. Wtedy RuBisCO rzadziej wiąże tlen.',
+        ex: ['1. Pozwala to bardzo zwiększyć stężenie CO₂ w komórkach z RuBisCO. 2. Dzięki temu nie powstaje tlen, który konkurowałby z CO₂ o miejsce aktywne RuBisCO.', '1. CO₂ gromadzi się w komórkach pochwy okołowiązkowej, więc RuBisCO częściej łączy się z CO₂ niż z O₂. 2. Bez PS II nie zachodzi fotoliza wody, więc stężenie O₂ jest tam niskie.'] },
+    ] },
+    { icon: '🎓', title: 'Matura 2026: fotosystem II', part: 3, free: true, steps: [
+      { t: 'learn', icon: '⚡', title: 'Centrum reakcji PS II', src: FS_SRC(2026, 2), text: 'Rośliny mają dwa fotosystemy: PS I i PS II.<br><br>Centrum reakcji <b>PS II</b> współpracuje z <b>enzymem rozszczepiającym wodę</b>: 2 H₂O → O₂ + 4 H⁺ (+ elektrony).<br><br>Światło wzbudza <b>specjalną parę cząsteczek chlorofilu</b>. Oddaje ona wysokoenergetyczne elektrony na <b>plastochinon (Q)</b>, który przekazuje je dalej w łańcuchu transportu elektronów.' },
+      { t: 'choice', pts: '0–1', q: 'Zadanie 2.1. PS II w komórkach miękiszu asymilacyjnego znajduje się w…', opts: ['błonach tylakoidów', 'błonie komórkowej', 'zewnętrznej błonie otoczki chloroplastu', 'wewnętrznej błonie otoczki chloroplastu'],
+        why: 'Fotosystemy leżą w błonach tylakoidów. W kluczu CKE: B.' },
+      { t: 'open', pts: '0–1', q: 'Zadanie 2.2. Wykaż, że PS II działa tylko we współpracy z enzymem rozszczepiającym wodę.',
+        key: 'Punkt za odpowiedź, że elektrony <b>wybite</b> światłem z centrum reakcji PS II muszą zostać <b>uzupełnione elektronami z wody</b>, którą rozkłada ten enzym.<br><br>Nie uznaje się „rozpuszczania wody” ani odpowiedzi, że enzym „wytwarza elektrony”, bez wskazania wody jako ich źródła.',
+        ex: ['Z centrum reakcji PS II są wybijane elektrony. Żeby proces mógł zajść ponownie, potrzebne są kolejne elektrony – pochodzą z fotolizy wody.', 'Elektrony z rozkładu wody wypełniają lukę w centrum reakcji PS II, powstałą po przekazaniu elektronów na plastochinon.'] },
+      { t: 'choice', pts: '0–1', q: 'Zadanie 2.3. W fazie zależnej od światła elektrony z PS I trafiają na …, a produkt tej reakcji jest zużywany na etapie … cyklu Calvina.', opts: ['NADP⁺ … redukcji', 'NADP⁺ … regeneracji', 'ADP … redukcji', 'ADP … regeneracji'],
+        why: 'Elektrony z PS I redukują NADP⁺ do NADPH, a NADPH jest potrzebny do redukcji PGA do PGAl. Regeneracja RuBP zużywa tylko ATP. W kluczu CKE: BC.' },
+    ] },
+    { icon: '🎓', title: 'Matura 2026: rzodkiewka i sucha masa', part: 3, free: true, steps: [
+      { t: 'learn', icon: '🌱', title: 'Bilans węgla u siewek', src: FS_SRC(2026, 6), text: 'Badano, jak fotosynteza i oddychanie wpływają na <b>bilans węgla</b> – wzrost lub spadek ilości związków organicznych w roślinie.<br><br>Na trzech szalkach wysiano po <b>1,5 g</b> nasion rzodkiewki. Po 10 dniach wysuszono materiał i zważono <b>suchą masę</b>.' +
+        '<table class="fs-tab"><tr><th>Grupa</th><th>Woda</th><th>Światło</th><th>Kiełkowanie</th><th>Sucha masa</th></tr><tr><td>1.</td><td>nie</td><td>tak</td><td>nie</td><td>1,46 g</td></tr><tr><td>2.</td><td>tak</td><td>tak</td><td>tak</td><td>1,63 g</td></tr><tr><td>3.</td><td>tak</td><td>nie</td><td>tak</td><td>1,20 g</td></tr></table>' },
+      { t: 'open', pts: '0–1', ctx: 'Grupa 1.: bez wody, ze światłem – nasiona nie wykiełkowały.', q: 'Zadanie 6.1. Wyjaśnij, dlaczego nasiona z grupy 1. nie wykiełkowały.',
+        key: 'Punkt za odpowiedź, że <b>nie było wody</b>, a woda jest potrzebna do kiełkowania – np. do <b>pęcznienia</b> nasion (imbibicji), przerwania spoczynku albo uruchomienia procesów metabolicznych.<br><br>Nie uznaje się słów „nabrzmiewanie” ani „puchnięcie” nasion.',
+        ex: ['Nie było dostępu do wody, a woda jest potrzebna do przerwania spoczynku nasion i rozpoczęcia kiełkowania.', 'Woda jest konieczna do pęcznienia nasion – pierwszego etapu kiełkowania.'] },
+      { t: 'open', pts: '0–1', q: 'Zadanie 6.2. Uzasadnij, że do oszacowania bilansu węgla trzeba było zmierzyć suchą, a nie świeżą masę.',
+        key: 'Punkt za odpowiedź, że świeża masa zawiera <b>zmienną / nieznaną ilość wody</b>, więc nie pokazuje, ile jest związków organicznych.',
+        ex: ['Świeże rośliny zawierają nieokreśloną ilość wody, która zaburza wynik.', 'Siewki pobierają wodę, więc nie wiadomo, czy przyrost masy to związki węgla, czy po prostu więcej wody.'] },
+      { t: 'choice', pts: '0–1', ctx: 'Grupa 1.: 1,46 g · Grupa 2.: 1,63 g · Grupa 3.: 1,20 g', q: 'Zadanie 6.3. Z którą grupą porównać wynik grupy 2., żeby określić łączny wpływ fotosyntezy i oddychania na bilans węgla?', opts: ['Z grupą 1. – bez wody nasiona pozostały w spoczynku, nie zachodziła fotosynteza ani oddychanie, więc zachowały wyjściową ilość związków organicznych', 'Z grupą 3. – bo jej nasiona też wykiełkowały', 'Z grupą 1. – bo też była oświetlana', 'Z grupą 3. – bo ma najmniejszą suchą masę'],
+        why: 'Grupa 1. jest punktem odniesienia: jej związki organiczne się nie zmieniły. Grupa 3. pokazuje tylko wpływ oddychania (bez fotosyntezy). W kluczu: grupa 1. z uzasadnieniem.' },
+      { t: 'open', pts: '0–1', ctx: 'Grupa 1.: 1,46 g · Grupa 2.: 1,63 g · Grupa 3.: 1,20 g', q: 'Zadanie 6.4. Wykaż, że u roślin z grupy 2. zachodziła fotosynteza.',
+        key: 'Punkt za odwołanie do <b>wyniku</b>: sucha masa w grupie 2. <b>wzrosła</b> (1,63 g – więcej niż w grupie 1. i więcej niż wysiane 1,5 g), więc węgiel został przyswojony.<br><br>Nie wystarczy napisać, że była woda i światło – to warunki, a nie dowód.',
+        ex: ['Sucha masa roślin w grupie 2. wzrosła, więc musiało dojść do asymilacji CO₂ – fotosyntezy.', 'Grupa 2. ma na koniec większą suchą masę niż grupa 1., więc przybyło związków organicznych.'] },
+      { t: 'sort', pts: '0–1', q: 'Zadanie 6.5. Czy podczas doświadczenia zachodziło oddychanie komórkowe?', bins: ['T – zachodziło', 'N – nie zachodziło'],
+        items: [['Grupa 2.', 0], ['Grupa 3.', 0]],
+        why: 'W obu grupach – kiełkujące nasiona i siewki oddychają cały czas. W grupie 3. (ciemność) nie było fotosyntezy, dlatego sucha masa spadła do 1,20 g. W kluczu CKE: TT.' },
+    ] },
   ];
   const FS_SOON = [];
   // The lab of level 10: a simple model of a waterweed in a tank. Light and CO₂ as 0–100 %, temperature in °C.
@@ -14476,7 +14568,7 @@
       <text x="310" y="${Y(0) - 4}" font-size="10" fill="#7a6e8f" text-anchor="end">0</text>
       <path d="${path}" fill="none" stroke="#2fb06c" stroke-width="3"/><circle cx="${X(L)}" cy="${Y(net)}" r="6" fill="#e8603c"/>`;
   }
-  const FS_PARTS = [['Podstawy', 'l1'], ['Średni poziom', 'l2'], ['Do matury', 'l4']];
+  const FS_PARTS = [['Podstawy', 'l1'], ['Średni poziom', 'l2'], ['Do matury', 'l4'], ['Bonus: prawdziwe matury CKE', 'l3']];
 
   const fs = { n: 0, i: 0, mis: 0, solved: false, ord: 0, order: [] };
   const fsDone = () => { try { return JSON.parse(localStorage.getItem('raadspel-foto') || '{}'); } catch (e) { return {}; } };
@@ -14491,7 +14583,7 @@
       if (!list.length) return;
       html += `<p class="ghead">${name}</p><div class="levels">`;
       for (const L of list) {
-        const open = !L.soon && (L.n === 0 || D[L.n - 1]);
+        const open = !L.soon && (L.n === 0 || L.free || D[L.n - 1]);
         const sub = L.soon ? 'Wkrótce' : !open ? 'Najpierw poprzedni poziom' : D[L.n] ? '⭐'.repeat(D[L.n]) + '☆'.repeat(3 - D[L.n]) : 'Nowy';
         html += `<button class="level lv ${cls}" data-fs="${L.soon ? '' : L.n}" ${open ? '' : 'disabled'}><span class="gi">${open ? L.icon : '🔒'}</span>` +
                 `<span class="gx"><span class="gn">${L.k + 1}. ${L.title}</span><small>${sub}</small></span></button>`;
@@ -14512,8 +14604,9 @@
     $('fsCount').textContent = `${fs.i + 1} / ${L.steps.length}`;
     $('fsBar').style.width = (fs.i / L.steps.length * 100) + '%';
     let h = '';
-    if (S.t === 'learn') h = `<div class="fs-icon">${S.icon}</div><h3>${S.title}</h3>${S.pic || ''}<p class="fs-text">${S.text}</p>`;
-    else h = `<p class="fs-q">${S.q}</p>`;
+    if (S.t === 'learn') h = `<div class="fs-icon">${S.icon}</div><h3>${S.title}</h3>${S.pic || ''}<p class="fs-text">${S.text}</p>${S.src ? `<p class="fs-src">📄 ${S.src}</p>` : ''}`;
+    else h = (S.ctx ? `<div class="fs-ctx">${S.ctx}</div>` : '') + `<p class="fs-q">${S.q}${S.pts ? ` <span class="fs-pts">(${S.pts} pkt)</span>` : ''}</p>`;
+    if (S.t === 'open') h += `<textarea class="fs-ta" rows="4" placeholder="Napisz swoją odpowiedź, tak jak na maturze…"></textarea><button class="again" data-show>Pokaż odpowiedź z klucza</button>`;
     if (S.t === 'choice') h += `<div class="fs-opts">${fsShuffle(S.opts.map((o, k) => [o, k === 0])).map(([o, ok]) => `<button class="fs-opt" data-ok="${ok ? 1 : 0}">${o}</button>`).join('')}</div>`;
     if (S.t === 'sort') h += `<div class="fs-sort">${fsShuffle(S.items.map((it, k) => [it[0], k])).map(([label, k]) => `<div class="fs-row" data-k="${k}"><span>${label}</span>` +
       S.bins.map((b, j) => `<button class="fs-chip" data-bin="${j}">${b}</button>`).join('') + '</div>').join('')}</div><button class="again" data-check>Sprawdź</button>`;
@@ -14546,7 +14639,8 @@
     const next = fs.n + 1 < FS_LEVELS.length;
     $('fsBody').innerHTML = `<div class="fs-icon">${'⭐'.repeat(stars)}${'☆'.repeat(3 - stars)}</div><h3>Poziom ukończony!</h3>` +
       `<p class="fs-text" style="text-align:center">${fs.mis === 0 ? 'Bez ani jednego błędu. Brawo!' : `Błędy: ${fs.mis}. ${stars < 3 ? 'Spróbuj jeszcze raz po 3 gwiazdki.' : ''}`}</p>` +
-      (next ? `<button class="again" data-go="${fs.n + 1}">Następny poziom →</button>` : `<p class="fs-text" style="text-align:center">To był ostatni poziom. Fotosyntezę masz przerobioną od zera do matury! 🎓</p>`) +
+      (fs.n === 11 ? `<p class="fs-text" style="text-align:center">Wszystkie 12 poziomów zrobione! 🎓 Teraz bonus: zadania z prawdziwych matur.</p>` : '') +
+      (next ? `<button class="again" data-go="${fs.n + 1}">${FS_LEVELS[fs.n + 1].part === 3 && fs.n === 11 ? 'Do bonusu →' : 'Następny poziom →'}</button>` : `<p class="fs-text" style="text-align:center">To było ostatnie zadanie bonusowe. Powodzenia na maturze! 🍀</p>`) +
       `<div class="fs-endrow"><button class="fs-opt" data-go="${fs.n}">🔁 Jeszcze raz</button><button class="fs-opt" data-menu>📋 Poziomy</button></div>`;
   }
 
@@ -14585,6 +14679,20 @@
     if (S.t === 'num' && t.dataset.check !== undefined) {
       const vals = [...body.querySelectorAll('.fs-in')].map(b => Number(b.value.trim() || -1));
       if (vals.every((v, k) => v === S.ans[k])) fsRight(); else { const eq = body.querySelector('.fs-eq'); eq.classList.add('wrong'); fsWrong(eq); }
+    }
+    if (S.t === 'open' && t.dataset.show !== undefined) {
+      t.remove();
+      body.insertAdjacentHTML('beforeend', `<div class="fs-key"><b>Za co jest punkt (klucz CKE):</b><br>${S.key}` +
+        `<br><br><b>Przykładowe dobre odpowiedzi:</b><ul>${S.ex.map(x => `<li>${x}</li>`).join('')}</ul></div>` +
+        `<p class="fs-q" style="margin-top:14px">Porównaj ze swoją odpowiedzią. Jak poszło?</p><div class="fs-endrow"><button class="fs-opt" data-self="1">✅ Mam to</button><button class="fs-opt" data-self="0">🔁 Do powtórki</button></div>`);
+      return;
+    }
+    if (S.t === 'open' && t.dataset.self !== undefined) {
+      body.querySelectorAll('[data-self]').forEach(b => { b.disabled = true; b.classList.toggle('right', b === t); });
+      if (t.dataset.self === '0') fs.mis++;
+      fs.solved = true; blip(t.dataset.self === '1' ? 880 : 440);
+      body.insertAdjacentHTML('beforeend', '<button class="again" data-next>Dalej →</button>');
+      return;
     }
     if (S.t === 'lab' && t.dataset.step !== undefined) {
       const r = body.querySelector(`[data-lab="${t.dataset.step}"]`);
