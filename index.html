@@ -211,6 +211,19 @@
   /* The back / stop button of every screen sits at the top left */
   .topback { display: flex; justify-content: flex-start; margin: 0 0 10px; }
   .topback .back { margin: 0; }
+  .topback .gt { display: none; }
+  /* In a game the big title goes: one row with the back button (only the arrow), the game's name and room for ❓ */
+  body.in-game { padding-top: max(10px, env(safe-area-inset-top)) !important; }
+  body.in-game h1 { display: none; }
+  body.in-game .topback { align-items: center; gap: 8px; min-height: 46px; margin-bottom: 8px; padding-right: 54px; }
+  body.in-game .topback .back { flex: none; min-width: 46px; height: 46px; padding: 0 12px; border-radius: 15px; white-space: nowrap; line-height: 1;
+                                background: var(--card); border: 2px solid var(--key-edge); color: var(--ink); }
+  body.in-game .topback .back:not(.temp) { font-size: 0; }
+  body.in-game .topback .back:not(.temp)::before { content: "←"; font-size: 1.5rem; }
+  body.in-game .topback .gt { display: block; flex: 1; min-width: 0; font-size: clamp(1.1rem, 5.2vw, 1.4rem); line-height: 1.1; }
+  body.in-game .topback:has(.temp) .gt { display: none; }   /* 'Houd vast om te stoppen' needs the room */
+  body.in-game .sd-bar { padding-right: 60px; }
+  body.in-game:is(.sd-mode, .cd-plain, .rk-plain) .topback { margin-left: 10px; margin-right: 10px; padding-right: 44px; }
   .gbar { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 10px; background: var(--bg); padding: 8px 0; margin: 0 0 4px; }
   .gbar .gsearch { flex: 1; margin: 0; min-width: 0; }
   .gback { margin: 0; flex: none; min-width: 56px; height: 56px; border-radius: 18px; font-size: 1.6rem; line-height: 1; padding: 0 14px; white-space: nowrap;
@@ -2459,6 +2472,7 @@
     pad.hidden = !slot;
     window.scrollTo(0, 0);
     helpUpdate();
+    gameTitle();
   }
 
   // What the keypad types into depends on the screen
@@ -14210,6 +14224,13 @@
     let seen = true; try { seen = !!localStorage.getItem('help-seen-' + k); localStorage.setItem('help-seen-' + k, '1'); } catch (e) {}
     if (!seen) setTimeout(() => { if (help.key === k) helpOpen('rules'); }, 300);
   }
+  // The row above a game: its icon and name, taken from the game list (so already in the chosen language)
+  function gameTitle() {
+    const k = helpKeyOf(screen), btn = k ? $('solo' + HELP_BUTTON[k]) : screen === 'foto' || screen === 'fotoMenu' ? $('soloFoto') : null;
+    document.body.classList.toggle('in-game', !!btn);
+    const gt = document.querySelector('#' + screen + ' .topback .gt');
+    if (btn && gt) gt.textContent = btn.querySelector('.gi').textContent + ' ' + btn.querySelector('.gn').textContent;
+  }
   function helpOpen(tab) {
     if (!help.key) return;
     help.tab = tab || 'rules';
@@ -14846,7 +14867,8 @@
     const backs = [...sec.children].filter(c => c.classList.contains('back') && c.id !== 'changeName');   // 'Ik ben iemand anders' is no back button
     if (!backs.length) return;
     const bar = document.createElement('div'); bar.className = 'topback';
-    bar.append(...backs); sec.prepend(bar);
+    const gt = document.createElement('b'); gt.className = 'gt'; gt.dataset.notr = '1';
+    bar.append(...backs, gt); sec.prepend(bar);
   });
 
   // Every other choice button (welcome, levels, setups) gets the same look: its emoji in a square, the name and the line under it.
