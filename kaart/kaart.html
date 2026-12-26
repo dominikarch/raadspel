@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#bfe6ff">
+<title>💌</title>
+<meta property="og:title" content="💌 Kartka dla Ciebie">
+<meta property="og:description" content="Een kaart voor jou · A card for you · Pohľadnica pre teba">
+<meta property="og:image" content="https://dominikarch.github.io/raadspel/zeilen/og.jpg">
+<link rel="icon" href="icon-192.png">
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #bfe6ff; color: #1c3f6e; font-family: CardBaloo, "Baloo 2", system-ui, sans-serif; user-select: none; -webkit-user-select: none; }
+  [hidden] { display: none !important; }
+  #stage { position: fixed; inset: 0; cursor: pointer; touch-action: manipulation; }
+  #sky { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  #say { position: absolute; left: 16px; right: 16px; top: max(28px, calc(env(safe-area-inset-top) + 16px)); text-align: center; font-size: clamp(1.6rem, 7vw, 2.6rem); line-height: 1.15; text-shadow: 0 2px 0 #fff8; pointer-events: none; }
+  #say small { display: block; font-size: .6em; margin-top: 6px; opacity: .8; }
+  #gift { position: absolute; left: 50%; top: 52%; font-size: min(46vw, 34vh); line-height: 1; transform: translate(-50%, -50%); }
+  #gift.shake { animation: shake .4s; }
+  @keyframes shake { 25% { transform: translate(-54%, -53%) rotate(-9deg); } 60% { transform: translate(-46%, -53%) rotate(9deg); } }
+  #open { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: max(12px, env(safe-area-inset-top)) 14px max(12px, env(safe-area-inset-bottom)); background: #1c3f6e55; animation: fade .5s; }
+  @keyframes fade { from { opacity: 0; } }
+  #scene { perspective: 1600px; height: min(calc(100dvh - 110px), calc((100vw - 28px) * 4 / 3), 860px); aspect-ratio: 3 / 4; animation: rise .9s cubic-bezier(.2, 1.3, .4, 1); }
+  @keyframes rise { from { transform: translateY(60vh) rotate(-14deg) scale(.4); } }
+  #card { width: 100%; height: 100%; position: relative; transform-style: preserve-3d; -webkit-transform-style: preserve-3d; transition: transform .8s; border: 0; padding: 0; background: none; display: block; cursor: pointer; }
+  #card.over { transform: rotateY(180deg); }
+  #card canvas { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 18px; box-shadow: 0 14px 40px #0f244466; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+  #card .b { transform: rotateY(180deg); }
+  #bar { display: flex; gap: 10px; }
+  #bar button { font: inherit; font-size: 1.15rem; padding: 10px 18px; min-height: 48px; border: 0; border-radius: 16px; background: #fff; color: #1c3f6e; box-shadow: 0 4px 0 #0f244433; cursor: pointer; }
+  .conf { position: fixed; top: -40px; font-size: 1.7rem; pointer-events: none; animation: fall linear forwards; }
+  @keyframes fall { to { transform: translateY(110vh) rotate(540deg); } }
+  @media (prefers-reduced-motion: reduce) { #scene, #open, .conf { animation: none; } .conf { display: none; } #card { transition: none; } }
+</style>
+<script>/*CARD*/</script>
+</head>
+<body>
+<div id="stage" role="button" tabindex="0"><canvas id="sky"></canvas><div id="gift" hidden>🎁</div><div id="say"></div></div>
+<div id="open" hidden>
+  <div id="scene"><button id="card"><canvas class="f"></canvas><canvas class="b"></canvas></button></div>
+  <div id="bar"><button id="flip"></button><button id="again"></button></div>
+</div>
+<script>
+(async () => {
+  const $ = id => document.getElementById(id);
+  const T = {
+    pl: { sail: 'Stukaj i dmuchaj w żagiel!', gift: 'Stuknij w prezent!', from: 'Kartka od: ', back: '📝 Odwróć', front: '🖼️ Odwróć', again: '↻ Jeszcze raz', bad: 'Tej kartki nie da się otworzyć. Poproś o link jeszcze raz.', al: 'Kartka' },
+    nl: { sail: 'Tik en blaas in het zeil!', gift: 'Tik op het cadeau!', from: 'Kaart van: ', back: '📝 Omdraaien', front: '🖼️ Omdraaien', again: '↻ Nog een keer', bad: 'Deze kaart gaat niet open. Vraag de link nog een keer.', al: 'Kaart' },
+    en: { sail: 'Tap to blow into the sail!', gift: 'Tap the present!', from: 'A card from: ', back: '📝 Turn over', front: '🖼️ Turn over', again: '↻ Once more', bad: 'This card does not open. Please ask for the link again.', al: 'Card' },
+    sk: { sail: 'Ťukaj a fúkaj do plachty!', gift: 'Ťukni na darček!', from: 'Pohľadnica od: ', back: '📝 Otočiť', front: '🖼️ Otočiť', again: '↻ Ešte raz', bad: 'Táto pohľadnica sa nedá otvoriť. Popros o odkaz ešte raz.', al: 'Pohľadnica' },
+  };
+  CARD.loadFont('baloo');
+  let card; try { card = await CARD.decode(location.hash.slice(1)); } catch (e) { $('say').textContent = T.pl.bad + ' · ' + T.en.bad; return; }
+  addEventListener('hashchange', () => location.reload());
+  const L = T[card.lang], calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.documentElement.lang = card.lang; document.title = '💌 ' + (card.from ? L.from + card.from : L.al);
+  const loaded = CARD.ready(card), open = CARD.THEMES[card.theme].open;
+
+  // --- sound: only after the first tap ---
+  let au;
+  const sound = () => { try { au = au || new (window.AudioContext || window.webkitAudioContext)(); au.resume(); } catch (e) {} };
+  function wind() {
+    if (!au) return; const n = au.sampleRate * .9, b = au.createBuffer(1, n, au.sampleRate), d = b.getChannelData(0);
+    for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
+    const s = au.createBufferSource(), f = au.createBiquadFilter(), g = au.createGain(), t = au.currentTime; s.buffer = b;
+    f.type = 'bandpass'; f.Q.value = 1.2; f.frequency.setValueAtTime(300, t); f.frequency.linearRampToValueAtTime(1100, t + .35); f.frequency.linearRampToValueAtTime(350, t + .9);
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.3, t + .3); g.gain.linearRampToValueAtTime(0, t + .9);
+    s.connect(f).connect(g).connect(au.destination); s.start();
+  }
+  function bells() {
+    if (!au) return; [523, 659, 784, 1047, 784, 1047].forEach((hz, i) => { const o = au.createOscillator(), g = au.createGain(), t = au.currentTime + i * .14; o.type = 'triangle'; o.frequency.value = hz;
+      g.gain.setValueAtTime(.2, t); g.gain.exponentialRampToValueAtTime(.001, t + .6); o.connect(g).connect(au.destination); o.start(t); o.stop(t + .6); });
+  }
+
+  // --- the lake: every tap is a gust; the boat sails to the jetty on the other side ---
+  const cv = $('sky'), c = cv.getContext('2d'), sea = { x: 0, v: 0, gust: 0, puffs: [], done: false, t: 0, idle: 0 };
+  let VW, VH;
+  const fit = () => { const k = Math.min(devicePixelRatio || 1, 2); VW = innerWidth; VH = innerHeight; cv.width = VW * k; cv.height = VH * k; c.setTransform(k, 0, 0, k, 0, 0); };
+  addEventListener('resize', fit); fit();
+  function drawBoat(x, y, s, tilt) {
+    c.save(); c.translate(x, y); c.rotate(tilt); c.scale(s, s);
+    const b = 6 + sea.gust * 26;                         // how full the sail is
+    c.lineJoin = 'round';
+    c.strokeStyle = '#7a4a22'; c.lineWidth = 5; c.beginPath(); c.moveTo(0, -8); c.lineTo(0, -168); c.stroke();
+    c.fillStyle = '#fff'; c.strokeStyle = '#c9d8e8'; c.lineWidth = 2;
+    c.beginPath(); c.moveTo(-4, -160); c.quadraticCurveTo(-40 + b, -90, -78, -26); c.quadraticCurveTo(-40, -20 + b * .3, -4, -26); c.closePath(); c.fill(); c.stroke();
+    c.fillStyle = '#e8344e'; c.beginPath(); c.moveTo(4, -150); c.quadraticCurveTo(26 + b * 1.4, -80, 66, -24); c.quadraticCurveTo(30, -20, 4, -28); c.closePath(); c.fill();
+    c.fillStyle = '#ffb43c'; c.beginPath(); c.moveTo(0, -168); c.quadraticCurveTo(16, -174 + Math.sin(sea.t * 9) * 4, 30, -164); c.lineTo(0, -156); c.fill();
+    c.fillStyle = '#b8682e'; c.beginPath(); c.moveTo(-92, -12); c.lineTo(100, -12); c.quadraticCurveTo(84, 26, 48, 28); c.lineTo(-58, 28); c.quadraticCurveTo(-86, 20, -92, -12); c.fill();
+    c.fillStyle = '#fff'; c.fillRect(-90, -12, 187, 7);
+    c.restore();
+  }
+  const pine = (x, y, h) => { c.beginPath(); for (let i = 0; i < 3; i++) { const w = h * (.2 + i * .09), t = y - h + i * h * .27; c.moveTo(x, t); c.lineTo(x + w, t + h * .46); c.lineTo(x - w, t + h * .46); } c.fill(); };
+  function drawSea() {
+    const hor = VH * .5, g = c.createLinearGradient(0, 0, 0, hor); g.addColorStop(0, '#8fd0f5'); g.addColorStop(1, '#ffe9c4'); c.fillStyle = g; c.fillRect(0, 0, VW, hor + 2);
+    c.fillStyle = '#ffd35c'; c.beginPath(); c.arc(VW * .78, hor - VH * .13, Math.min(VW, VH) * .08, 0, 7); c.fill();
+    c.fillStyle = '#6fae7f'; c.beginPath(); c.moveTo(0, hor); c.quadraticCurveTo(VW * .25, hor - VH * .07, VW * .55, hor - 8); c.quadraticCurveTo(VW * .8, hor - VH * .05, VW, hor - 14); c.lineTo(VW, hor + 2); c.lineTo(0, hor + 2); c.fill();
+    c.fillStyle = '#2f7a56'; for (let i = 0; i * 24 < VW + 24; i++) pine(i * 24 + (i * 37 % 11), hor + 2, VH * .06 + (i * 53 % 23));
+    const w = c.createLinearGradient(0, hor, 0, VH); w.addColorStop(0, '#6bbbe0'); w.addColorStop(1, '#2272a8'); c.fillStyle = w; c.fillRect(0, hor, VW, VH - hor);
+    const s = Math.min(VW / 330, VH / 620, 1.7), by = VH * .72, bx = VW * .12 + sea.x * VW * .62;
+    const wave = (y, a, len, sp, col) => { c.fillStyle = col; c.beginPath(); c.moveTo(0, VH); for (let x = 0; x <= VW + 8; x += 8) c.lineTo(x, y + Math.sin(x / len + sea.t * sp) * a); c.lineTo(VW, VH); c.fill(); };
+    wave(hor + VH * .07, 3, 40, .9, '#ffffff1f'); wave(hor + VH * .14, 4, 52, -1.1, '#ffffff1a');
+    // the jetty with a balloon
+    c.fillStyle = '#9b6a3c'; const jx = VW * .87; c.fillRect(jx, by - 20 * s, VW, 12 * s); for (let i = 0; i < 4; i++) c.fillRect(jx + 6 * s + i * 32 * s, by - 20 * s, 8 * s, 70 * s);
+    c.font = `${46 * s}px system-ui, "Apple Color Emoji"`; c.textAlign = 'center'; c.textBaseline = 'alphabetic'; c.fillStyle = '#000'; c.fillText('🎈', jx + 14 * s, by - 24 * s + Math.sin(sea.t * 2) * 3);
+    drawBoat(bx, by + Math.sin(sea.t * 1.8) * 4, s, Math.sin(sea.t * 1.3) * .03 + sea.gust * .07);
+    wave(by + 22 * s, 5, 46, 1.6, '#2f86bd'); wave(by + 60 * s, 6, 60, -1.3, '#2272a8');
+    c.lineCap = 'round'; for (const p of sea.puffs) { c.strokeStyle = `rgba(255,255,255,${p.a})`; c.lineWidth = 5 * s; c.beginPath(); c.moveTo(p.x, p.y); c.bezierCurveTo(p.x + 30 * s, p.y - 14 * s, p.x + 50 * s, p.y + 14 * s, p.x + 90 * s, p.y); c.stroke(); }
+  }
+  let last = 0, running = false;
+  function tick(now) {
+    if (!running) return;
+    const dt = Math.min(.05, (now - last) / 1000 || 0); last = now; sea.t += dt; sea.idle += dt;
+    sea.v *= Math.pow(.35, dt); sea.gust *= Math.pow(.2, dt); sea.x = Math.min(1, sea.x + sea.v * dt);
+    if (sea.idle > 12) { sea.idle = 9; gust(); }          // nobody taps: the wind helps by itself
+    sea.puffs = sea.puffs.filter(p => (p.x += 420 * dt, p.a -= dt * 1.1) > 0);
+    drawSea();
+    if (sea.x >= 1 && !sea.done) { sea.done = true; setTimeout(show, 500); }
+    requestAnimationFrame(tick);
+  }
+  function gust() { if (sea.done) return; sea.v = Math.min(.5, sea.v + .17); sea.gust = 1; for (let i = 0; i < 3; i++) sea.puffs.push({ x: VW * .12 + sea.x * VW * .62 - 150 - i * 30, y: VH * (.5 + i * .06), a: .9 }); wind(); }
+
+  let taps = 0, shown = false;
+  $('stage').addEventListener('pointerdown', () => {
+    if (shown) return; sound(); sea.idle = 0;
+    if (open === 'sail') return gust();
+    const gi = $('gift'); gi.classList.remove('shake'); void gi.offsetWidth; gi.classList.add('shake'); wind();
+    if (++taps >= 3) show();
+  });
+  $('stage').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') $('stage').dispatchEvent(new Event('pointerdown')); });
+
+  function begin() {
+    $('open').hidden = true; $('card').classList.remove('over'); shown = false; taps = 0; Object.assign(sea, { x: 0, v: 0, gust: 0, puffs: [], done: false, idle: 0 });
+    $('say').innerHTML = ''; $('say').append(open === 'sail' ? L.sail : L.gift);
+    if (card.from) { const s = document.createElement('small'); s.textContent = L.from + card.from; $('say').append(s); }
+    $('gift').hidden = open !== 'gift';
+    if (!running) { running = true; requestAnimationFrame(t => { last = t; tick(t); }); }
+    if (open === 'gift') sea.x = -9;
+    if (calm) show();
+  }
+  function label() { $('flip').textContent = $('card').classList.contains('over') ? L.front : L.back; }
+  async function show() {
+    if (shown) return; shown = true; await loaded;
+    const has = !!card.backText.trim(), k = 2, put = (sel, side) => { const cc = document.querySelector('#card ' + sel); cc.width = CARD.W * k; cc.height = CARD.H * k; const x = cc.getContext('2d'); x.scale(k, k); CARD[side](x, card); };
+    put('.f', 'front'); if (has) put('.b', 'back');
+    $('card').setAttribute('aria-label', card.items.filter(i => i.t === 'tx').map(i => i.text).concat(card.backText).join(' '));
+    $('flip').hidden = !has; $('again').textContent = L.again; label();
+    $('open').hidden = false; $('say').textContent = ''; bells(); running = false;
+    ['🎉', '🎈', '⭐', '✨', '💖'].concat(CARD.THEMES[card.theme].emoji.slice(0, 5)).forEach((e, i, a) => { for (let j = 0; j < 4; j++) { const d = document.createElement('div'); d.className = 'conf'; d.textContent = e; d.style.left = Math.random() * 96 + 'vw'; d.style.animationDuration = 2 + Math.random() * 2.5 + 's'; d.style.animationDelay = Math.random() * .8 + 's'; document.body.append(d); setTimeout(() => d.remove(), 5600); } });
+  }
+  const turn = () => { if (!card.backText.trim()) return; $('card').classList.toggle('over'); label(); };
+  $('card').addEventListener('click', turn); $('flip').addEventListener('click', turn); $('again').addEventListener('click', begin);
+  begin();
+})();
+</script>
+</body>
+</html>

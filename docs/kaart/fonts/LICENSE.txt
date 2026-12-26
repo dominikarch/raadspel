@@ -1,0 +1,7 @@
+These fonts are subsets (Latin letters only) of fonts from Google Fonts, all under the SIL Open Font License 1.1
+(https://openfontlicense.org):
+caveat.woff2    Copyright 2014 The Caveat Project Authors (https://github.com/googlefonts/caveat)
+indie.woff2     Copyright 2010 The Indie Flower Authors (kimberlygeswein.com)
+patrick.woff2   Copyright 2010-2012 Patrick Wagesreiter (mail@patrickwagesreiter.at)
+playwrite.woff2 Copyright 2023 The Playwrite Project Authors (https://github.com/TypeTogether/Playwrite)
+baloo.woff2     Copyright 2019 The Baloo 2 Project Authors (https://github.com/EkType/Baloo2)

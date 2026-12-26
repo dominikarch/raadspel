@@ -650,20 +650,32 @@
   .kt-fill { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: rgba(232,96,60,.7); }
   .kt-stars { font-size: 2rem; }
   .kt-book-row { display: flex; gap: 10px; align-items: center; text-align: left; padding: 8px; border-bottom: 1px solid var(--key); }
-  /* Monsterkaart */
-  #cdCanvas { width: 100%; max-width: 420px; aspect-ratio: 3 / 4; display: block; margin: 0 auto; border-radius: 16px; touch-action: none; box-shadow: 0 6px 20px var(--shadow); }
-  .cd-tabs { grid-template-columns: repeat(5, 1fr); }
-  .cd-side { margin-bottom: 10px; }
-  .cd-text { width: 100%; font: inherit; font-size: 1rem; border-radius: 14px; border: 2px solid var(--key-edge); padding: 10px; background: var(--card); color: var(--ink); resize: vertical; }
-  .palette .cd-word.on { border-color: var(--ink); }
-  .cd-group { display: inline-flex; flex-direction: column; align-items: center; background: var(--card); border-radius: 14px; padding: 4px 6px 6px; }
-  .cd-group small { font-weight: 700; font-size: .85rem; }
-  .cd-group > div { display: flex; gap: 4px; flex-wrap: wrap; justify-content: center; }
-  .cd-group button { padding: 4px; }
-  .cd-group .pk-thumb { width: 66px; height: 84px; }
-  .cd-group { background: var(--key); }
-  .cd-thumb { width: 60px; height: 80px; object-fit: cover; border-radius: 8px; display: block; }
-  .palette .cd-word { font-size: 1rem; font-weight: 700; padding: 8px 10px; }
+  /* Kaarten maken: the card with its buttons beside it, tools below, so all of it fits on one iPhone screen */
+  #cardMake .card { padding: 10px; }
+  .cd-top { display: flex; gap: 8px; justify-content: center; }
+  .cd-stage { --cdh: clamp(252px, calc(100dvh - 330px), 560px); width: calc(var(--cdh) * .75); max-width: calc(100% - 92px); flex: none; }
+  #cdCanvas { width: 100%; aspect-ratio: 3 / 4; display: block; border-radius: 14px; touch-action: none; box-shadow: 0 4px 14px var(--shadow); }
+  .cd-acts { width: 84px; flex: none; display: flex; flex-direction: column; gap: 6px; }
+  .cd-acts button { font: inherit; font-size: .85rem; line-height: 1.1; min-height: 45px; padding: 2px; border: 2px solid var(--key-edge); border-radius: 14px; background: var(--card); color: var(--ink); cursor: pointer; }
+  .cd-acts button span { display: block; font-size: 1.25rem; }
+  .cd-acts .on { border-color: var(--ok); }
+  .cd-acts .done { background: var(--ok); border-color: var(--ok); color: var(--on); font-weight: 800; margin-top: auto; min-height: 50px; }
+  #cdSel { flex-wrap: nowrap; gap: 4px; margin-top: 6px; }
+  #cdSel button { flex: 1 1 0; min-width: 0; height: 44px; padding: 0; background: var(--key); }
+  .cd-tabs { gap: 4px; margin-top: 6px; }
+  .cd-tabs button { font-size: .8rem; padding: 5px 0; min-width: 0; overflow: hidden; } .cd-tabs button span { font-size: 1.25rem; }
+  #cdPalette { margin: 8px 0 0; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; gap: 6px; }
+  .cd-text, .cd-own input { width: 100%; font: inherit; font-size: 1rem; border-radius: 14px; border: 2px solid var(--key-edge); padding: 10px; background: var(--card); color: var(--ink); resize: vertical; user-select: text; -webkit-user-select: text; }
+  .cd-own { display: flex; gap: 6px; width: 100%; } .cd-own input { flex: 1; min-width: 0; } .palette .cd-own button { background: var(--ok); color: var(--on); font-weight: 800; }
+  .cd-thumb { width: 60px; height: 80px; object-fit: cover; border-radius: 8px; display: block; background: var(--key); }
+  .cd-head { flex-basis: 100%; font-size: .85rem; font-weight: 700; color: var(--soft); text-align: left; margin: 4px 0 -2px 4px; }
+  .palette .cd-word { font-size: 1rem; font-weight: 700; padding: 8px 10px; min-height: 44px; }
+  .cd-wish { display: flex; gap: 6px; width: 100%; } .cd-wish .cd-word { flex: 1; text-align: left; font-size: 1.05rem; line-height: 1.2; background: var(--key); } .palette .cd-wish .cd-copy { min-width: 48px; background: var(--key); }
+  .cd-flags { display: flex; gap: 6px; width: 100%; justify-content: center; } .palette .cd-flags button { font-size: 1.4rem; min-width: 52px; }
+  .palette .cd-font { font-size: 1.15rem; line-height: 1.25; padding: 6px 12px; min-height: 44px; }
+  .cd-shots { display: flex; gap: 10px; justify-content: center; margin-bottom: 14px; }
+  .cd-shots img { width: min(46%, 200px); border-radius: 12px; box-shadow: 0 4px 14px var(--shadow); -webkit-touch-callout: default; }
+  .cd-link { font-size: .9rem; word-break: break-all; user-select: all; -webkit-user-select: all; background: var(--key); border-radius: 12px; padding: 10px; margin: 10px 0 0; max-height: 90px; overflow: auto; text-align: left; }
   #mjCanvas { width: 100%; display: block; touch-action: manipulation; }
   .mj-left { font-size: 1.05rem; color: #888; padding-left: 4px; }
   /* Gwint */
@@ -1138,7 +1150,7 @@
       <button class="level l3" id="soloRummi">🀄 Rummi<small>Stenen-spel met 1 tot 4 spelers</small></button>
       <button class="level w4" id="soloShips">🚢 Zeeslag<small>Laat de schepen van het hondje zinken</small></button>
       <button class="level l3" id="soloPumpkin">🎃 Halloween versieren<small>Pompoenen, zombies, skeletten en meer</small></button>
-      <button class="level w1" id="soloCard">💌 Monsterkaart<small>Maak een kaart voor een verjaardag of Halloween</small></button>
+      <button class="level w1" id="soloCard">💌 Kaarten maken<small>Voor een verjaardag: zeilen, monsters en meer</small></button>
       <button class="level w4" id="soloKitchen">👾 Monsterkeuken<small>Maak je monster en kook gekke recepten</small></button>
       <button class="level w2" id="soloMemory">🃏 Memory<small>Zoek de paren, tegen het hondje of alleen</small></button>
       <button class="level l1" id="soloLingo">🔤 Lingo<small>Raad het woord, zoals op tv</small></button>
@@ -1778,11 +1790,23 @@
     <button class="back" id="ktBookBack">← Terug</button>
   </section>
 
-  <!-- Monsterkaart -->
+  <!-- Kaarten maken: kies een thema -->
+  <section id="cardSetup" class="hidden">
+    <div class="levels" id="cdThemes"></div>
+    <button class="back" id="cdSetupBack">← Terug</button>
+  </section>
+
+  <!-- Kaarten maken -->
   <section id="cardMake" class="hidden">
     <div class="card">
-      <div class="rk-pick cd-side" id="cdSide"><button data-side="front">🖼️ Voorkant</button><button data-side="back">📝 Achterkant</button></div>
-      <canvas id="cdCanvas" width="600" height="800" aria-label="Monsterkaart"></canvas>
+      <div class="cd-top">
+        <div class="cd-stage"><canvas id="cdCanvas" width="1200" height="1600" aria-label="Kaart"></canvas></div>
+        <div class="cd-acts" id="cdSide">
+          <button data-side="front"><span>🖼️</span>Voorkant</button><button data-side="back"><span>📝</span>Achterkant</button>
+          <button id="cdUndo"><span>↩️</span>Stapje terug</button><button id="cdClear"><span>🧹</span>Alles weg</button>
+          <button class="done" id="cdDone"><span>✨</span>Klaar!</button>
+        </div>
+      </div>
       <div class="pk-sel" id="cdSel" hidden>
         <button data-do="smaller">➖</button><button data-do="bigger">➕</button>
         <button data-do="left">↺</button><button data-do="right">↻</button>
@@ -1790,15 +1814,22 @@
       </div>
       <div class="tabs cd-tabs" id="cdTabs"></div>
       <div class="palette" id="cdPalette"></div>
-      <div class="salon-actions">
-        <button id="cdUndo">↩️ Terug</button>
-        <button id="cdClear">🧹 Alles weg</button>
-        <button id="cdNone" style="visibility:hidden"></button>
-        <button class="done" id="cdDone">✨ Klaar!</button>
-      </div>
-      <div class="photo-box" id="cdPhoto" hidden></div>
     </div>
-    <button class="back" id="cdBack" data-hold="always">← Ander spel</button>
+    <button class="back" id="cdBack">← Terug</button>
+  </section>
+
+  <!-- Kaarten maken: klaar, versturen of printen -->
+  <section id="cardDone" class="hidden">
+    <div class="cd-shots" id="cdShots"></div>
+    <div class="levels">
+      <button class="level w2" id="cdGoLink">💬 Stuur als link<small>De kaart gaat open met wind, een bootje en confetti</small></button>
+      <button class="level w1" id="cdGoLook">👀 Kijk hoe hij opengaat<small>Zo ziet de jarige het</small></button>
+      <button class="level w3" id="cdGoPhoto">📷 Bewaar of stuur als foto<small>Voor WhatsApp of je foto's</small></button>
+      <button class="level w4" id="cdGoPrint">🖨️ Printen op papier<small>A4, één keer vouwen. Print op ware grootte, dubbelzijdig over de korte kant</small></button>
+    </div>
+    <p class="wait" id="cdNote"></p>
+    <p class="cd-link" id="cdLink" data-notr="1" hidden></p>
+    <button class="back" id="cdDoneBack">← Terug</button>
   </section>
 
   <!-- Wie is het monster? -->
@@ -2454,7 +2485,7 @@
 
   const $ = id => document.getElementById(id);
   const SCREENS = ['welcome', 'name', 'soloGames', 'start', 'together', 'hosting', 'join', 'lobby', 'roles',
-                   'tttSetup', 'ttt', 'shipsLevel', 'shipsPlace', 'shipsPlay', 'bricksLevel', 'bricks', 'snakeLevel', 'snake', 'gravity', 'nailsMenu', 'nails', 'crash', 'dam', 'pongLevel', 'pong', 'chessSetup', 'chess', 'poolLevel', 'pool', 'rummiSetup', 'rummi', 'sudokuLevel', 'sudoku', 'moleLevel', 'mole', 'wirusSetup', 'wirus', 'pumpkin', 'mahjongLevel', 'mahjong', 'gwintMenu', 'gwintDeck', 'gwint', 'batLevel', 'bat', 'lingoLevel', 'lingo', 'memorySetup', 'memory', 'kitchenMenu', 'monsterMake', 'kitchen', 'kitchenBook', 'cardMake', 'whoMonster', 'monsterRace', 'dreidelSetup', 'dreidel', 'dominik', 'kkSetup', 'kk', 'tysiacSetup', 'tysiac', 'sbSetup', 'spookbom', 'tfSetup', 'tfive', 'funSetup', 'fun', 'pjSetup', 'pakjes', 'dakrace', 'parkMenu', 'park', 'tangramMenu', 'tangram', 'cijferMenu', 'cijfer', 'fotoMenu', 'foto',
+                   'tttSetup', 'ttt', 'shipsLevel', 'shipsPlace', 'shipsPlay', 'bricksLevel', 'bricks', 'snakeLevel', 'snake', 'gravity', 'nailsMenu', 'nails', 'crash', 'dam', 'pongLevel', 'pong', 'chessSetup', 'chess', 'poolLevel', 'pool', 'rummiSetup', 'rummi', 'sudokuLevel', 'sudoku', 'moleLevel', 'mole', 'wirusSetup', 'wirus', 'pumpkin', 'mahjongLevel', 'mahjong', 'gwintMenu', 'gwintDeck', 'gwint', 'batLevel', 'bat', 'lingoLevel', 'lingo', 'memorySetup', 'memory', 'kitchenMenu', 'monsterMake', 'kitchen', 'kitchenBook', 'cardSetup', 'cardMake', 'cardDone', 'whoMonster', 'monsterRace', 'dreidelSetup', 'dreidel', 'dominik', 'kkSetup', 'kk', 'tysiacSetup', 'tysiac', 'sbSetup', 'spookbom', 'tfSetup', 'tfive', 'funSetup', 'fun', 'pjSetup', 'pakjes', 'dakrace', 'parkMenu', 'park', 'tangramMenu', 'tangram', 'cijferMenu', 'cijfer', 'fotoMenu', 'foto',
                    'hideLevel', 'hideNumber', 'watch', 'waitHide', 'game', 'win'];
   let screen = 'welcome';
 
@@ -9710,190 +9741,143 @@
     if (d.do === 'serve') return ktServe();
   });
 
-  // ----- Monsterkaart: make a card (birthday, Halloween, party, love) with monsters, stickers and words; save it as a photo.
-  // Everything on the card is a list of things on a 600 × 800 canvas: tap to pick up, drag to move, buttons for size and turning.
+  // ----- Kaarten maken: a birthday card with a theme (sailing, monsters …), pictures, stickers and wishes. Send it as a link
+  // that opens with a little show, as a photo, or print it. The themes, fonts and all drawing are in kaart/card.js (CARD).
+  // Everything on the card is a list of things on a 600 × 800 canvas: tap to pick up, drag to move, two fingers to size and turn.
 
-  const CD_W = 600, CD_H = 800;
-  const CD_BACKS = ['hs-real', 'hs-3d', 'hs-comic', 'hs-cartoon', 'hs-water', 'hs-anime', 'hs-clay', 'hs-paper', 'hs-pixel', 'hs-poster', 'c-hotel', 'c-hotel2', 'c-birthday', 'c-halloween', 'c-party', 'c-love'];
-  const CD_MONSTERS = ['mine', 'h-vampire', 'h-vampgirl', 'h-wolf', 'h-mummy', 'h-blob', 'h-big', 'h-invisible', 'mon-purple', 'mon-green', 'mon-blue', 'mon-orange', 'f-ghost', 'f-cat', 's-bat', 's-ghost', 's-cat', 's-owl', 's-spider'];
-  const CD_EMOJI = ['🎈', '🎉', '🎁', '🎂', '🧁', '🎊', '⭐', '✨', '💖', '🌈', '🎃', '👻', '🦇', '🕷️', '🍬', '🍭', '🍫', '🌙', '🔮', '💀', '🌸', '🦄', '👑', '🎀'];
-  const CD_WORDS = ['Welkom in het monsterhotel!', 'Gefeliciteerd!', 'Fijne verjaardag, monster!', 'Hiep hiep hoera!', 'Happy Halloween!', 'Boe!', 'Snoep of je leven!',
-                    'Je bent een lief monster', 'Ik vind jou lief', 'Groetjes van je monster'];
-  const CD_INKS = ['#e8344e', '#b05cff', '#2f6fd6', '#2fb06c', '#ff9f43', '#2b2140', '#ffffff'];
-  const cd = { back: 'c-birthday', items: [], sel: -1, tab: 'back', ink: '#e8344e', drag: null, undo: [],
-              side: 'front', backText: '', backStyle: 'match', backInk: '#2b2140' };
-  // The back of the card: room for a long text (an invitation), in the same look as the front but calm
-  const CD_BACK_STYLES = [['match', 'Zelfde als voorkant'], ['paper', 'Perkament'], ['night', 'Nacht'], ['white', 'Wit']];
+  const cdNew = theme => {
+    const T = CARD.THEMES[theme];
+    return { theme, lang: T.lang || window.LANG || 'nl', back: T.backs[0], items: [], ink: T.ink, font: T.font, backText: '', backStyle: 'match', backInk: '#2b2140', backFont: T.font };
+  };
+  const cd = Object.assign({ sel: -1, tab: 'back', drag: null, undo: [], side: 'front', touches: new Map() }, cdNew('zeilen'));
+  const cdT = () => CARD.THEMES[cd.theme];
+  const cdTr = s => window.t ? window.t(s) : s;
+  const cdMine = () => { const p = mbPicture(); return p && p.canvas; };
+  const CD_KEEP = Object.keys(cdNew('zeilen'));
+  const cdPlainCopy = () => Object.fromEntries(CD_KEEP.map(k => [k, cd[k]]));
 
-  function cardStart() {
+  function cdSetup() {
     mode = 'solo';
-    try { const s = JSON.parse(localStorage.getItem('raadspel-card')); if (s) Object.assign(cd, s); } catch (e) {}
-    cd.sel = -1; cd.undo = [];
-    CD_BACKS.forEach(k => pkImg(k)); CD_MONSTERS.forEach(k => k !== 'mine' && pkImg(k));
-    $('cdPhoto').hidden = true;
+    $('cdThemes').innerHTML = Object.entries(CARD.THEMES).map(([k, T], i) => `<button class="level lv w${i % 4 + 1}" data-theme-card="${k}"><span class="gi">${T.icon}</span><span class="gx"><span class="gn">${T.name}</span><small>${T.sub}</small></span></button>`).join('');
+    show('cardSetup');
+  }
+  $('cdThemes').addEventListener('click', e => { const b = e.target.closest('[data-theme-card]'); if (b) cardStart(b.dataset.themeCard); });
+
+  function cardStart(theme) {                             // every theme keeps its own unfinished card
+    let old = null;
+    try {
+      old = JSON.parse(localStorage.getItem('raadspel-card-' + theme));
+      if (!old && theme === 'monsters') {                 // a card from before the themes
+        old = JSON.parse(localStorage.getItem('raadspel-card'));
+        if (old) for (const it of old.items || []) if (it.t === 'tx') { it.font = 'baloo'; if (!it.own) it.text = cdTr(it.text); }
+      }
+    } catch (e) {}
+    Object.assign(cd, cdNew(theme), old || {}, { theme, sel: -1, undo: [], side: 'front', tab: 'back', drag: null });
+    cd.touches.clear();
     show('cardMake');
-    cdTools(); cdDraw(); setTimeout(cdDraw, 500); setTimeout(cdDraw, 1500);
+    Object.keys(CARD.FONTS).forEach(f => CARD.loadFont(f).then(cdRedraw));
+    cdSel(); cdTools(); cdDraw();
   }
 
-  function cdSave() { try { localStorage.setItem('raadspel-card', JSON.stringify({ back: cd.back, items: cd.items, ink: cd.ink, backText: cd.backText, backStyle: cd.backStyle, backInk: cd.backInk })); } catch (e) {} }
+  function cdSave() { try { localStorage.setItem('raadspel-card-' + cd.theme, JSON.stringify(cdPlainCopy())); } catch (e) {} }
   function cdRemember() { cd.undo.push(JSON.stringify({ back: cd.back, items: cd.items })); if (cd.undo.length > 40) cd.undo.shift(); }
-
-  function cdThing(it) {                                  // the picture for a monster or sticker
-    if (it.k === 'mine') { const p = mbPicture(); return p && p.canvas; }
-    return it.k ? pkImg(it.k) : null;
-  }
-
-  function cdSize(ctx, it) {                              // how big a thing is (for picking it up)
-    if (it.t === 'tx') { ctx.font = `800 ${Math.round(48 * it.s)}px "Baloo 2", system-ui, sans-serif`; return [ctx.measureText(it.text).width + 20, 64 * it.s]; }
-    if (it.e) return [120 * it.s, 120 * it.s];
-    const im = cdThing(it), w = 220 * it.s;
-    const w0 = im && (im.naturalWidth || im.width), h0 = im && (im.naturalHeight || im.height);
-    return [w, w0 ? w * h0 / w0 : w];
-  }
-
-  // The back: the front picture made pale (or paper, night, white) with the text in the middle, as big as it fits
-  function cdDrawBack(ctx) {
-    const st = cd.backStyle, bg = pkImg(cd.back);
-    if (st === 'match') {
-      if (bg.naturalWidth) ctx.drawImage(bg, 0, 0, CD_W, CD_H); else { ctx.fillStyle = '#fff7e8'; ctx.fillRect(0, 0, CD_W, CD_H); }
-      ctx.fillStyle = 'rgba(255,255,255,.45)'; ctx.fillRect(0, 0, CD_W, CD_H);
-      ctx.fillStyle = 'rgba(255,255,255,.9)'; ctx.beginPath(); ctx.roundRect(40, 50, CD_W - 80, CD_H - 100, 28); ctx.fill();
-    } else if (st === 'paper') {
-      ctx.fillStyle = '#f6ecd6'; ctx.fillRect(0, 0, CD_W, CD_H);
-      ctx.strokeStyle = '#c9a86a'; ctx.lineWidth = 6; ctx.strokeRect(24, 24, CD_W - 48, CD_H - 48); ctx.lineWidth = 2; ctx.strokeRect(38, 38, CD_W - 76, CD_H - 76);
-    } else if (st === 'night') {
-      const g = ctx.createLinearGradient(0, 0, 0, CD_H); g.addColorStop(0, '#1d1235'); g.addColorStop(1, '#3b2266'); ctx.fillStyle = g; ctx.fillRect(0, 0, CD_W, CD_H);
-      ctx.strokeStyle = 'rgba(255,255,255,.35)'; ctx.lineWidth = 3; ctx.strokeRect(24, 24, CD_W - 48, CD_H - 48);
-    } else { ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, CD_W, CD_H); ctx.strokeStyle = '#ddd'; ctx.lineWidth = 3; ctx.strokeRect(24, 24, CD_W - 48, CD_H - 48); }
-    const text = cd.backText.trim();
-    const ink = st === 'night' && cd.backInk === '#2b2140' ? '#ffffff' : cd.backInk;
-    ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = text ? ink : '#9a8fb0';
-    ctx.noTranslate = !!text;                          // your own words are never translated
-    const lines = cdWrap(ctx, text || 'Tik op ✏️ Tekst en typ of plak hier je tekst.', CD_W - 140, CD_H - 160);
-    let y = CD_H / 2 - lines.h / 2;
-    for (const l of lines.list) { ctx.font = lines.font; if (l) ctx.fillText(l, CD_W / 2, y + lines.lh / 2); y += l ? lines.lh : lines.lh * .55; }
-    ctx.noTranslate = false;
-  }
-
-  // Wraps the text into lines; makes the letters smaller until it all fits
-  function cdWrap(ctx, text, maxW, maxH) {
-    for (let size = 46; size >= 14; size -= 2) {
-      const font = `700 ${size}px "Baloo 2", system-ui, sans-serif`, lh = size * 1.28, list = [];
-      ctx.font = font;
-      for (const para of text.split('\n')) {
-        if (!para.trim()) { list.push(''); continue; }
-        let line = '';
-        for (const word of para.split(/\s+/)) {
-          const next = line ? line + ' ' + word : word;
-          if (ctx.measureText(next).width > maxW && line) { list.push(line); line = word; } else line = next;
-        }
-        list.push(line);
-      }
-      const h = list.reduce((sum, l) => sum + (l ? lh : lh * .55), 0);
-      if (h <= maxH || size === 14) return { list, font, lh, h };
-    }
-  }
-
-  function cdDraw(forPhoto) {
-    const c = $('cdCanvas'); if (!c) return;
-    const ctx = c.getContext('2d');
-    ctx.clearRect(0, 0, CD_W, CD_H);
-    if (cd.side === 'back') return cdDrawBack(ctx);
-    const bg = pkImg(cd.back);
-    if (bg.naturalWidth) ctx.drawImage(bg, 0, 0, CD_W, CD_H); else { ctx.fillStyle = '#fff7e8'; ctx.fillRect(0, 0, CD_W, CD_H); }
-    cd.items.forEach((it, n) => {
-      ctx.save(); ctx.translate(it.x, it.y); ctx.rotate(it.r || 0); if (it.flip) ctx.scale(-1, 1);
-      if (it.t === 'tx') {
-        ctx.font = `800 ${Math.round(48 * it.s)}px "Baloo 2", system-ui, sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-        ctx.lineWidth = 10 * it.s; ctx.strokeStyle = it.ink === '#ffffff' ? '#2b2140' : '#ffffff'; ctx.lineJoin = 'round';
-        ctx.noTranslate = !!it.own;
-        ctx.strokeText(it.text, 0, 0); ctx.fillStyle = it.ink; ctx.fillText(it.text, 0, 0);
-        ctx.noTranslate = false;
-      } else if (it.e) {
-        ctx.font = `${Math.round(110 * it.s)}px system-ui, "Apple Color Emoji", sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#000';
-        ctx.fillText(it.e, 0, 0);
-      } else {
-        const im = cdThing(it), [w, h] = cdSize(ctx, it);
-        if (im && (im.naturalWidth || im.width)) ctx.drawImage(im, -w / 2, -h / 2, w, h);
-      }
-      ctx.restore();
-      if (!forPhoto && n === cd.sel) {
-        const [w, h] = cdSize(ctx, it);
-        ctx.save(); ctx.translate(it.x, it.y); ctx.rotate(it.r || 0);
-        ctx.strokeStyle = '#4aa3ff'; ctx.lineWidth = 4; ctx.setLineDash([12, 8]); ctx.strokeRect(-w / 2 - 6, -h / 2 - 6, w + 12, h + 12); ctx.restore();
-      }
-    });
+  function cdRedraw() { if (screen === 'cardMake') cdDraw(); }
+  function cdDraw() {
+    const ctx = $('cdCanvas').getContext('2d');
+    ctx.setTransform(2, 0, 0, 2, 0, 0); ctx.clearRect(0, 0, CARD.W, CARD.H);
+    const o = { again: cdRedraw, sel: cd.sel, mine: cd.items.some(i => i.k === 'mine') ? cdMine() : null, hint: cdTr('Typ hieronder je tekst.') };
+    if (cd.side === 'back') CARD.back(ctx, cd, o); else CARD.front(ctx, cd, o);
   }
 
   function cdAdd(it) {
     cdRemember();
-    cd.items.push(Object.assign({ x: CD_W / 2 + (Math.random() - .5) * 160, y: CD_H / 2 + (Math.random() - .5) * 240, s: 1, r: 0, flip: false }, it));
+    cd.items.push(Object.assign({ x: CARD.W / 2 + (Math.random() - .5) * 160, y: CARD.H / 2 + (Math.random() - .5) * 240, s: 1, r: 0, flip: false }, it));
     cd.sel = cd.items.length - 1;
     blip(650); cdSave(); cdSel(); cdDraw();
   }
+  const cdAddText = text => cdAdd({ t: 'tx', text, ink: cd.ink, font: cd.font, x: CARD.W / 2, y: 150 + cd.items.filter(i => i.t === 'tx').length % 4 * 150, s: 1 });
+  function cdSel() { $('cdSel').hidden = cd.sel < 0; cdFit(); }
+  // The tools at the bottom scroll by themselves and end where the screen ends
+  function cdFit() { if (screen === 'cardMake') $('cdPalette').style.maxHeight = Math.max(130, innerHeight - $('cdPalette').getBoundingClientRect().top - scrollY - 26) + 'px'; }
+  addEventListener('resize', cdFit);
 
-  function cdSel() { $('cdSel').hidden = cd.sel < 0; }
+  const cdFonts = cur => Object.entries(CARD.FONTS).map(([k, f]) => `<button data-font="${k}" class="cd-font${cur === k ? ' on' : ''}" style="font-family:${f.family}">${f.name}</button>`).join('');
+  const cdInks = cur => CARD.INKS.map(c => `<button data-ink="${c}" class="${cur === c ? 'on' : ''}" aria-label="${c}"><div class="swatch" style="background:${c};outline:1px solid #ccc"></div></button>`).join('');
+  const cdWishes = () => `<div class="cd-flags">${[['nl', '🇳🇱'], ['pl', '🇵🇱'], ['en', '🇬🇧'], ['sk', '🇸🇰']].map(([k, f]) => `<button data-cardlang="${k}" class="${cd.lang === k ? 'on' : ''}" aria-label="${k}">${f}</button>`).join('')}</div>` +
+    cdT().wishes[cd.lang].map((w, i) => `<div class="cd-wish" data-notr="1"><button data-wish="${i}" class="cd-word" data-notr="1">${w}</button><button data-copy="${i}" class="cd-copy" aria-label="Kopieer">📋</button></div>`).join('');
 
-  const CD_TABS = [['back', '🖼️', 'Kaart'], ['styles', '🎨', 'Figuren'], ['monsters', '👾', 'Monsters'], ['stickers', '🎈', 'Stickers'], ['words', '🔤', 'Tekst']];
-  // The same characters drawn in different styles (Nano Banana Pro), so you can see which style you like
-  const CD_STYLES = [['real', 'Echt', ['girl', 'vampire', 'mummy', 'giant', 'invisible', 'cat']], ['3d', '3D', ['girl', 'wolf']], ['comic', 'Strip', ['girl', 'wolf']], ['cartoon', 'Tekenfilm', ['girl', 'wolf']],
-                     ['water', 'Waterverf', ['girl', 'wolf']], ['anime', 'Anime', ['girl', 'wolf']], ['clay', 'Klei', ['girl', 'wolf']], ['paper', 'Papier', ['girl', 'wolf']],
-                     ['pixel', 'Pixels', ['girl', 'wolf']], ['poster', 'Oude poster', ['girl', 'wolf']]];
   function cdTools() {
-    document.querySelectorAll('#cdSide button').forEach(b => b.classList.toggle('on', b.dataset.side === cd.side));
+    document.querySelectorAll('#cdSide [data-side]').forEach(b => b.classList.toggle('on', b.dataset.side === cd.side));
     $('cdUndo').style.visibility = $('cdClear').style.visibility = cd.side === 'back' ? 'hidden' : '';
-    if (cd.side === 'back') {
-      if (!['bstyle', 'btext'].includes(cd.tab)) cd.tab = 'btext';
-      $('cdTabs').innerHTML = [['btext', '✏️', 'Tekst'], ['bstyle', '🖼️', 'Achtergrond']].map(([k, e, n]) => `<button data-tab="${k}" class="${cd.tab === k ? 'on' : ''}"><span>${e}</span>${n}</button>`).join('');
-      $('cdPalette').innerHTML = cd.tab === 'bstyle'
-        ? CD_BACK_STYLES.map(([k, n]) => `<button data-bstyle="${k}" class="cd-word${cd.backStyle === k ? ' on' : ''}">${n}</button>`).join('')
-        : CD_INKS.filter(c => c !== '#ffffff').concat(['#2b2140']).filter((c, i, a) => a.indexOf(c) === i).map(c => `<button data-bink="${c}" class="${cd.backInk === c ? 'on' : ''}"><div class="swatch" style="background:${c}"></div></button>`).join('') +
-          `<span class="row-break"></span><textarea id="cdText" class="cd-text" rows="10" placeholder="Typ of plak hier je tekst"></textarea>`;
-      if (cd.tab === 'btext') { $('cdText').value = cd.backText; $('cdText').addEventListener('input', e => { cd.backText = e.target.value; cdDraw(); cdSave(); }); }
-      return;
-    }
-    if (!CD_TABS.some(([k]) => k === cd.tab)) cd.tab = 'back';
-    $('cdTabs').innerHTML = CD_TABS.map(([k, e, n]) => `<button data-tab="${k}" class="${cd.tab === k ? 'on' : ''}"><span>${e}</span>${n}</button>`).join('');
+    const tabs = cd.side === 'back' ? [['btext', '✏️', 'Tekst'], ['words', '💬', 'Wensen'], ['letters', '🖍️', 'Letters'], ['bstyle', '🖼️', 'Achtergrond']]
+      : [['back', '🖼️', 'Decor'], ['pics', cdT().icon, 'Plaatjes'], ['stickers', '🎈', 'Stickers'], ['words', '💬', 'Wensen'], ['letters', '🖍️', 'Letters']];
+    if (!tabs.some(([k]) => k === cd.tab)) cd.tab = tabs[0][0];
+    $('cdTabs').style.gridTemplateColumns = `repeat(${tabs.length}, 1fr)`;
+    $('cdTabs').innerHTML = tabs.map(([k, e, n]) => `<button data-tab="${k}" class="${cd.tab === k ? 'on' : ''}"><span>${e}</span>${n}</button>`).join('');
+    const it = cd.items[cd.sel], tx = it && it.t === 'tx' ? it : null, isBack = cd.side === 'back';
     let html = '';
-    if (cd.tab === 'back') html = CD_BACKS.map(k => `<button data-back="${k}" class="${cd.back === k ? 'on' : ''}"><img src="pompoen/${k}.jpg" alt="" class="cd-thumb"></button>`).join('');
-    if (cd.tab === 'monsters') html = CD_MONSTERS.map(k => k === 'mine'
-      ? (mbLoad() ? `<button data-mon="mine"><span class="emo">⭐</span><small>Mijn monster</small></button>` : '')
-      : `<button data-mon="${k}"><img src="pompoen/${k}.webp" alt="" class="pk-thumb"></button>`).join('');
-    if (cd.tab === 'styles') html = CD_STYLES.map(([k, name, who]) => `<div class="cd-group"><small>${name}</small><div>${who.map(c =>
-      `<button data-mon="ch-${k}-${c}"><img src="pompoen/ch-${k}-${c}.webp" alt="" class="pk-thumb"></button>`).join('')}</div></div>`).join('');
-    if (cd.tab === 'stickers') html = CD_EMOJI.map(e => `<button data-emoji="${e}"><span class="emo">${e}</span></button>`).join('');
-    if (cd.tab === 'words') html = CD_INKS.map(c => `<button data-ink="${c}" class="${cd.ink === c ? 'on' : ''}"><div class="swatch" style="background:${c};outline:1px solid #ccc"></div></button>`).join('') +
-      '<span class="row-break"></span>' + CD_WORDS.map(w => `<button data-word="${w}" class="cd-word">${w}</button>`).join('') +
-      `<button data-own class="cd-word">✏️ Zelf typen</button>`;
-    $('cdPalette').innerHTML = html;
+    if (cd.tab === 'btext') html = '<textarea id="cdText" class="cd-text" rows="5" maxlength="1500" placeholder="Typ of plak hier je tekst"></textarea>';
+    if (cd.tab === 'bstyle') html = CARD.BACK_STYLES.map(([k, n]) => `<button data-bstyle="${k}" class="cd-word${cd.backStyle === k ? ' on' : ''}">${n}</button>`).join('');
+    if (cd.tab === 'back') html = cdT().backs.map(k => `<button data-back="${k}" class="${cd.back === k ? 'on' : ''}"><img src="${CARD.src(k, true)}" alt="" class="cd-thumb"></button>`).join('');
+    if (cd.tab === 'pics') html = cdT().pics.map(([name, list]) => `<div class="cd-head">${name}</div>` + list.map(k => k === 'mine'
+      ? (mbLoad() ? '<button data-pic="mine"><span class="emo">⭐</span><small>Mijn monster</small></button>' : '')
+      : `<button data-pic="${k}"><img src="${CARD.src(k)}" alt="" loading="lazy" class="pk-thumb"></button>`).join('')).join('');
+    if (cd.tab === 'stickers') html = cdT().emoji.map(e => `<button data-emoji="${e}"><span class="emo">${e}</span></button>`).join('');
+    if (cd.tab === 'words') html = (isBack ? '' : '<div class="cd-own"><input id="cdOwn" maxlength="120" placeholder="Zelf typen" enterkeyhint="done"><button data-own>➕</button></div>') + cdWishes();
+    if (cd.tab === 'letters') html = cdFonts(isBack ? cd.backFont : tx ? tx.font : cd.font) + '<span class="row-break"></span>' + cdInks(isBack ? cd.backInk : tx ? tx.ink : cd.ink) +
+      (tx && !isBack ? '<textarea id="cdEdit" class="cd-text" rows="2" maxlength="150"></textarea>' : '');
+    $('cdPalette').innerHTML = html; $('cdPalette').scrollTop = 0; cdFit();
+    if ($('cdText')) { $('cdText').value = cd.backText; $('cdText').addEventListener('input', e => { cd.backText = e.target.value; cdDraw(); cdSave(); }); }
+    if ($('cdEdit')) { $('cdEdit').value = tx.text; $('cdEdit').addEventListener('input', e => { tx.text = e.target.value || ' '; cdDraw(); cdSave(); }); }
+    if ($('cdOwn')) $('cdOwn').addEventListener('keydown', e => { if (e.key === 'Enter') cdOwnAdd(); });
   }
+  function cdOwnAdd() { const text = $('cdOwn').value.trim(); if (!text) return $('cdOwn').focus(); $('cdOwn').value = ''; $('cdOwn').blur(); cdAddText(text); }
 
   // --- picking things up and moving them ---
-  function cdPoint(e) { const r = $('cdCanvas').getBoundingClientRect(); return [(e.clientX - r.left) * CD_W / r.width, (e.clientY - r.top) * CD_H / r.height]; }
+  function cdPoint(e) { const r = $('cdCanvas').getBoundingClientRect(); return [(e.clientX - r.left) * CARD.W / r.width, (e.clientY - r.top) * CARD.H / r.height]; }
   function cdHit(x, y) {
-    const ctx = $('cdCanvas').getContext('2d');
+    const ctx = $('cdCanvas').getContext('2d'), mine = cdMine();
     for (let n = cd.items.length - 1; n >= 0; n--) {
-      const it = cd.items[n], [w, h] = cdSize(ctx, it);
+      const it = cd.items[n], [w, h] = CARD.size(ctx, it, mine);
       const dx = x - it.x, dy = y - it.y, a = -(it.r || 0), rx = dx * Math.cos(a) - dy * Math.sin(a), ry = dx * Math.sin(a) + dy * Math.cos(a);
-      if (Math.abs(rx) < w / 2 + 10 && Math.abs(ry) < h / 2 + 10) return n;
+      if (Math.abs(rx) < w / 2 + 14 && Math.abs(ry) < h / 2 + 14) return n;
     }
     return -1;
   }
-  $('cdSide').addEventListener('click', e => { const b = e.target.closest('[data-side]'); if (!b) return; cd.side = b.dataset.side; cd.sel = -1; cdSel(); cdTools(); cdDraw(); });
+  const cdTwo = () => { const [a, b] = [...cd.touches.values()]; return { d: Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, a: Math.atan2(b[1] - a[1], b[0] - a[0]) }; };
+  $('cdSide').addEventListener('click', e => { const b = e.target.closest('[data-side]'); if (!b) return; cd.side = b.dataset.side; cd.sel = -1; cd.tab = cd.side === 'back' ? 'btext' : 'back'; cdSel(); cdTools(); cdDraw(); });
   $('cdCanvas').addEventListener('pointerdown', e => {
-    if (cd.side === 'back') { if (cd.tab !== 'btext') { cd.tab = 'btext'; cdTools(); } return $('cdText') && $('cdText').focus(); }
+    if (cd.side === 'back') { if (cd.tab !== 'btext') { cd.tab = 'btext'; cdTools(); } return $('cdText').focus(); }
     e.preventDefault(); $('cdCanvas').setPointerCapture(e.pointerId);
-    const [x, y] = cdPoint(e), n = cdHit(x, y);
+    if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+    const [x, y] = cdPoint(e);
+    cd.touches.set(e.pointerId, [x, y]);
+    if (cd.touches.size === 2 && cd.sel >= 0) {           // a second finger: make it bigger or smaller, and turn it
+      const it = cd.items[cd.sel];
+      if (!cd.drag) cdRemember();
+      cd.drag = { two: cdTwo(), s: it.s, r: it.r || 0, moved: true };
+      return;
+    }
+    if (cd.touches.size > 1) return;
+    const was = cd.sel, n = cdHit(x, y);
     cd.sel = n;
     if (n >= 0) { cdRemember(); cd.drag = { dx: x - cd.items[n].x, dy: y - cd.items[n].y, moved: false }; }
-    cdSel(); cdDraw();
+    cdSel(); if (was !== n && cd.tab === 'letters') cdTools();
+    cdDraw();
   });
   $('cdCanvas').addEventListener('pointermove', e => {
-    if (!cd.drag || cd.sel < 0) return;
-    const [x, y] = cdPoint(e), it = cd.items[cd.sel];
-    it.x = x - cd.drag.dx; it.y = y - cd.drag.dy; cd.drag.moved = true; cdDraw();
+    if (!cd.touches.has(e.pointerId)) return;
+    const [x, y] = cdPoint(e); cd.touches.set(e.pointerId, [x, y]);
+    const it = cd.items[cd.sel], d = cd.drag; if (!d || !it) return;
+    if (d.two) {
+      if (cd.touches.size < 2) return;
+      const now = cdTwo(); it.s = Math.max(.25, Math.min(4, d.s * now.d / d.two.d)); it.r = d.r + now.a - d.two.a;
+    } else {
+      it.x = Math.max(0, Math.min(CARD.W, x - d.dx)); it.y = Math.max(0, Math.min(CARD.H, y - d.dy)); d.moved = true;
+    }
+    cdDraw();
   });
-  const cdUp = () => { if (cd.drag && !cd.drag.moved) cd.undo.pop(); cd.drag = null; cdSave(); };
+  const cdUp = e => { cd.touches.delete(e.pointerId); if (cd.drag && !cd.drag.moved) cd.undo.pop(); cd.drag = null; cdSave(); };
   $('cdCanvas').addEventListener('pointerup', cdUp);
   $('cdCanvas').addEventListener('pointercancel', cdUp);
 
@@ -9905,52 +9889,78 @@
     if (d === 'smaller') it.s = Math.max(.25, it.s / 1.15);
     if (d === 'left') it.r = (it.r || 0) - Math.PI / 16;
     if (d === 'right') it.r = (it.r || 0) + Math.PI / 16;
-    if (d === 'flip') it.flip = !it.flip;
+    if (d === 'flip' && it.t !== 'tx') it.flip = !it.flip;
     if (d === 'front') { cd.items.splice(cd.sel, 1); cd.items.push(it); cd.sel = cd.items.length - 1; }
-    if (d === 'delete') { cd.items.splice(cd.sel, 1); cd.sel = -1; }
+    if (d === 'delete') { cd.items.splice(cd.sel, 1); cd.sel = -1; if (cd.tab === 'letters') cdTools(); }
     cdSave(); cdSel(); cdDraw();
   });
-  $('cdTabs').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (b) { cd.tab = b.dataset.tab; cd.sel = -1; cdSel(); cdTools(); cdDraw(); } });
+  $('cdTabs').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (b) { cd.tab = b.dataset.tab; if (cd.tab !== 'letters') cd.sel = -1; cdSel(); cdTools(); cdDraw(); } });
+  async function cdCopy(text) {
+    try { await navigator.clipboard.writeText(text); return true; } catch (e) {}
+    const a = document.createElement('textarea'); a.value = text; a.style.cssText = 'position:fixed;top:0;opacity:0'; document.body.append(a); a.select();
+    let ok = false; try { ok = document.execCommand('copy'); } catch (e) {} a.remove(); return ok;
+  }
   $('cdPalette').addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
-    const d = b.dataset;
-    if (d.back) { cdRemember(); cd.back = d.back; cdSave(); cdTools(); return cdDraw(); }
-    if (d.bstyle) { cd.backStyle = d.bstyle; cdSave(); cdTools(); return cdDraw(); }
-    if (d.bink) { cd.backInk = d.bink; cdSave(); cdTools(); return cdDraw(); }
-    if (d.mon) return cdAdd({ t: 'pic', k: d.mon, s: d.mon.startsWith('s-') ? .7 : d.mon.startsWith('ch-') ? .9 : 1 });
+    const d = b.dataset, it = cd.items[cd.sel], tx = it && it.t === 'tx' ? it : null, isBack = cd.side === 'back', wish = i => cdT().wishes[cd.lang][i];
+    const pickOn = () => { cdSave(); $('cdPalette').querySelectorAll(d.back ? '[data-back]' : d.bstyle ? '[data-bstyle]' : d.font ? '[data-font]' : '[data-ink]').forEach(x => x.classList.toggle('on', x === b)); cdDraw(); };
+    if (d.back) { cdRemember(); cd.back = d.back; return pickOn(); }
+    if (d.bstyle) { cd.backStyle = d.bstyle; return pickOn(); }
+    if (d.font) { if (isBack) cd.backFont = d.font; else { cd.font = d.font; if (tx) { cdRemember(); tx.font = d.font; } } return pickOn(); }
+    if (d.ink) { if (isBack) cd.backInk = d.ink; else { cd.ink = d.ink; if (tx) { cdRemember(); tx.ink = d.ink; } } return pickOn(); }
+    if (d.pic) return cdAdd({ t: 'pic', k: d.pic, s: d.pic.startsWith('s-') ? .7 : 1 });
     if (d.emoji) return cdAdd({ t: 'pic', e: d.emoji, s: .8 });
-    if (d.ink) { cd.ink = d.ink; const it = cd.items[cd.sel]; if (it && it.t === 'tx') { it.ink = d.ink; cdDraw(); } cdSave(); return cdTools(); }
-    if (d.word) return cdAdd({ t: 'tx', text: d.word, ink: cd.ink, y: 140, x: CD_W / 2, s: d.word.length > 18 ? .8 : 1 });
-    if (d.own !== undefined) {
-      const text = prompt(window.t ? window.t('Wat wil je schrijven?') : 'Wat wil je schrijven?', '');
-      if (text && text.trim()) cdAdd({ t: 'tx', text: text.trim().slice(0, 40), ink: cd.ink, x: CD_W / 2, y: CD_H - 140, s: .9, own: true });
+    if (d.cardlang) { cd.lang = d.cardlang; cdSave(); return cdTools(); }
+    if (d.copy !== undefined) return void cdCopy(wish(+d.copy)).then(ok => { b.textContent = ok ? '✅' : '❌'; setTimeout(() => { b.textContent = '📋'; }, 1200); });
+    if (d.wish !== undefined) {
+      if (!isBack) return cdAddText(wish(+d.wish).replace(/([!?]) /g, '$1\n'));   // every sentence on its own line
+      cd.backText = (cd.backText.trim() ? cd.backText.trimEnd() + '\n\n' : '') + wish(+d.wish); blip(650); cdSave(); return cdDraw();
     }
+    if (d.own !== undefined) cdOwnAdd();
   });
   $('cdUndo').addEventListener('click', () => { if (!cd.undo.length) return; Object.assign(cd, JSON.parse(cd.undo.pop())); cd.sel = -1; cdSave(); cdSel(); cdTools(); cdDraw(); });
   $('cdClear').addEventListener('click', () => { if (!cd.items.length) return; cdRemember(); cd.items = []; cd.sel = -1; cdSave(); cdSel(); cdDraw(); });
-  // A picture of one side of the card
-  function cdBlob(side) {
-    const was = cd.side; cd.side = side; cdDraw(true);
-    return new Promise(ok => $('cdCanvas').toBlob(b => { cd.side = was; cdDraw(); ok(b); }, 'image/png'));
-  }
+
+  // --- done: send, save or print. Everything is made ready first, because the iPhone only shares straight after a tap. ---
+  const cdOut = { photos: null, pdf: null, link: '', n: 0 };
   $('cdDone').addEventListener('click', async () => {
-    cd.sel = -1; cdSel();
-    confetti(); winSound();
-    const front = await cdBlob('front'), back = cd.backText.trim() ? await cdBlob('back') : null;
-    const box = $('cdPhoto'), urls = [front, back].filter(Boolean).map(b => URL.createObjectURL(b));
-    box.hidden = false;
-    box.innerHTML = `<p class="who">📸 Je kaart is klaar!</p>${urls.map((u, i) => `<p class="wait">${i ? '📝 Achterkant' : '🖼️ Voorkant'}</p><img src="${u}" alt="">`).join('')}
-      <p class="wait">Houd je vinger op een foto en kies <b>Bewaar in Foto's</b>.</p>
-      <button class="again" id="cdShare" hidden>Bewaren of delen</button>`;
-    const files = [front, back].filter(Boolean).map((b, i) => new File([b], i ? 'kaart-achterkant.png' : 'kaart-voorkant.png', { type: 'image/png' }));
-    if (navigator.canShare && navigator.canShare({ files })) {
-      $('cdShare').hidden = false;
-      $('cdShare').addEventListener('click', () => navigator.share({ files }).catch(() => {}));
-    }
-    box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    cd.sel = -1; cdSel(); cdSave(); confetti(); winSound();
+    const n = ++cdOut.n, card = JSON.parse(JSON.stringify(cdPlainCopy())), mine = card.items.some(i => i.k === 'mine') ? cdMine() : null;
+    const goes = ['cdGoLink', 'cdGoLook', 'cdGoPhoto', 'cdGoPrint'];
+    Object.assign(cdOut, { photos: null, pdf: null, link: '' }); goes.forEach(b => { $(b).disabled = true; });
+    $('cdShots').innerHTML = ''; $('cdLink').hidden = true; $('cdNote').textContent = '⏳';
+    show('cardDone');
+    try {
+      await CARD.ready(card);
+      const sides = card.backText.trim() ? ['front', 'back'] : ['front'];
+      const blobs = await Promise.all(sides.map(s => new Promise(ok => CARD.picture(card, s, 2.5, mine).toBlob(ok, 'image/jpeg', .92))));
+      const link = new URL('kaart.html', location.href.split('#')[0]).href + '#' + await CARD.encode(card, myName);
+      const pdf = await CARD.printPdf(card, mine, myName);
+      if (n !== cdOut.n) return;
+      cdOut.photos = blobs.map((b, i) => new File([b], i ? 'kaart-achterkant.jpg' : 'kaart-voorkant.jpg', { type: 'image/jpeg' }));
+      cdOut.pdf = new File([pdf], 'kaart-a4.pdf', { type: 'application/pdf' }); cdOut.link = link;
+      $('cdShots').innerHTML = blobs.map(b => `<img src="${URL.createObjectURL(b)}" alt="">`).join('');
+      $('cdNote').textContent = mine ? 'Je eigen monster staat wel op de foto en op papier, maar niet in de link.' : '';
+      goes.forEach(b => { $(b).disabled = false; });
+    } catch (e) { $('cdNote').textContent = 'Dat lukte niet. Ga terug en probeer het nog een keer.'; }
   });
-  $('soloCard').addEventListener('click', cardStart);
-  $('cdBack').addEventListener('click', () => { cdSave(); show('soloGames'); });
+  async function cdShare(files) {
+    if (navigator.canShare && navigator.canShare({ files })) return navigator.share({ files }).catch(() => {});
+    for (const f of files) { const a = document.createElement('a'); a.href = URL.createObjectURL(f); a.download = f.name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 60000); }   // a computer: just save the file
+  }
+  $('cdGoPhoto').addEventListener('click', () => cdShare(cdOut.photos));
+  $('cdGoPrint').addEventListener('click', () => cdShare([cdOut.pdf]));
+  $('cdGoLook').addEventListener('click', () => window.open(cdOut.link, '_blank'));
+  $('cdGoLink').addEventListener('click', async () => {
+    if (navigator.share) { try { return await navigator.share({ url: cdOut.link }); } catch (e) { if (e.name === 'AbortError') return; } }
+    const ok = await cdCopy(cdOut.link);
+    $('cdLink').textContent = cdOut.link; $('cdLink').hidden = false;
+    $('cdNote').textContent = ok ? '📋 De link is gekopieerd. Plak hem in een bericht.' : 'Kopieer deze link en plak hem in een bericht.';
+  });
+  $('soloCard').addEventListener('click', cdSetup);
+  $('cdSetupBack').addEventListener('click', () => show('soloGames'));
+  $('cdBack').addEventListener('click', () => { cdSave(); cdSetup(); });
+  $('cdDoneBack').addEventListener('click', () => { cdOut.n++; show('cardMake'); cdTools(); cdDraw(); });
 
   // ----- Mahjong (solitaire): take away two equal tiles that are free (nothing on top, left or right side open) until the
   // stack is empty. Plain look like Sudoku. Every deal can be solved: the tiles are laid by taking a full stack apart
@@ -14198,7 +14208,7 @@
     pong: ['pongLevel', 'pong'], chess: ['chessSetup', 'chess'], pool: ['poolLevel', 'pool'], rummi: ['rummiSetup', 'rummi'],
     sudoku: ['sudokuLevel', 'sudoku'], mole: ['moleLevel', 'mole'], wirus: ['wirusSetup', 'wirus'], pumpkin: ['pumpkin'],
     mahjong: ['mahjongLevel', 'mahjong'], gwint: ['gwintMenu', 'gwintDeck', 'gwint'], bat: ['batLevel', 'bat'], lingo: ['lingoLevel', 'lingo'],
-    memory: ['memorySetup', 'memory'], kitchen: ['kitchenMenu', 'monsterMake', 'kitchen', 'kitchenBook'], card: ['cardMake'], who: ['whoMonster'],
+    memory: ['memorySetup', 'memory'], kitchen: ['kitchenMenu', 'monsterMake', 'kitchen', 'kitchenBook'], card: ['cardSetup', 'cardMake', 'cardDone'], who: ['whoMonster'],
     race: ['monsterRace'], spookbom: ['sbSetup', 'spookbom'], tfive: ['tfSetup', 'tfive'], pakjes: ['pjSetup', 'pakjes'], dakrace: ['dakrace'], park: ['parkMenu', 'park'], tangram: ['tangramMenu', 'tangram'], cijfer: ['cijferMenu', 'cijfer'], dreidel: ['dreidelSetup', 'dreidel'], kleur: ['kkSetup', 'kk'], tysiac: ['tysiacSetup', 'tysiac'],
   };
   const HELP_BUTTON = { guess: 'Guess', ttt: 'Ttt', c4: 'C4', dam: 'Dam', ships: 'Ships', bricks: 'Bricks', snake: 'Snake', gravity: 'Gravity', nails: 'Nails',
@@ -14760,7 +14770,7 @@
     ['Puzzels & rekenen', '#2fb06c', 'puzzel rekenen', [
       ['Guess', '🔢'], ['Cijfer', '➕', 'sommen'], ['Tangram', '🧩'], ['Park', '🚗', 'auto'], ['Sudoku', '#️⃣'], ['Lingo', '🔤', 'woord'], ['Foto', '🌿', 'fotosynteza biologie matura plant leren']]],
     ['Maken & versieren', '#ec4899', 'maken versieren', [
-      ['Nails', '💅', 'nagels'], ['Pumpkin', '🎃', 'halloween'], ['Card', '💌'], ['Kitchen', '🍳', 'koken']]],
+      ['Nails', '💅', 'nagels'], ['Pumpkin', '🎃', 'halloween'], ['Card', '💌', 'verjaardag monster zeilen halloween'], ['Kitchen', '🍳', 'koken']]],
     ['Wedstrijden', '#f59e0b', 'wedstrijd', [['Lily', '👑'], ['Dominik', '🏆']]],
     ['Feest', '#d97706', 'feest', [['Pakjes', '🎁', 'sint sinterklaas']]],
   ];

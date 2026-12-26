@@ -24,6 +24,9 @@ head = '''<!doctype html>
 <script>
 ''' + (here / 'help.js').read_text() + '''
 </script>
+<script>
+''' + (here / 'kaart' / 'card.js').read_text() + '''
+</script>
 '''
 tail = '''
 <script>
@@ -103,6 +106,17 @@ maatjes = sorted(p.name for p in (here / 'maatjes').glob('*.jpg'))
 for name in maatjes:
     shutil.copy(here / 'maatjes' / name, here / 'docs' / 'maatjes' / name)
 
+# Kaarten maken: the page that opens a card from a link, its fonts, and the pictures of the sailing theme
+(here / 'docs' / 'kaart.html').write_text((here / 'kaart' / 'kaart.html').read_text().replace('/*CARD*/', (here / 'kaart' / 'card.js').read_text()))
+(here / 'docs' / 'kaart' / 'fonts').mkdir(parents=True, exist_ok=True)
+kaartfonts = sorted(p.name for p in (here / 'kaart' / 'fonts').glob('*'))
+for name in kaartfonts:
+    shutil.copy(here / 'kaart' / 'fonts' / name, here / 'docs' / 'kaart' / 'fonts' / name)
+(here / 'docs' / 'zeilen').mkdir(exist_ok=True)
+zeilen = sorted(p.name for p in (here / 'zeilen').glob('*'))
+for name in zeilen:
+    shutil.copy(here / 'zeilen' / name, here / 'docs' / 'zeilen' / name)
+
 # The voices of the Cijferen tutorials (not kept offline in advance: they load when played)
 if (here / 'tut').exists():
     shutil.copytree(here / 'tut', here / 'docs' / 'tut', dirs_exist_ok=True, ignore=shutil.ignore_patterns('*.py', '*.json'))
@@ -129,7 +143,7 @@ for name in pieces:
 
 # Offline: keep a copy of the game on the iPad. A new version number makes the iPad fetch the update.
 (here / 'docs' / 'sw.js').write_text(f'''const CACHE = 'raadspel-{version}';
-const FILES = ['./', 'index.html', 'manifest.webmanifest', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', {', '.join(repr('hands/' + h) for h in hands)}, {', '.join(repr('pieces/' + x) for x in pieces)}, {', '.join(repr('cards/' + x) for x in cards)}, {', '.join(repr('pompoen/' + x) for x in pompoen)}, {', '.join(repr('kleur/' + x) for x in kleur)}, {', '.join(repr('bom/' + x) for x in bom)}, {', '.join(repr('bom2/' + x) for x in bom2)}, {', '.join(repr('fun/' + x) for x in funimg)}, 'sint/sint.jpg', 'sint/run.jpg', 'park/chica.jpg', 'park/lucy.jpg', {', '.join(repr('maatjes/' + x) for x in maatjes)}];
+const FILES = ['./', 'index.html', 'manifest.webmanifest', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', {', '.join(repr('hands/' + h) for h in hands)}, {', '.join(repr('pieces/' + x) for x in pieces)}, {', '.join(repr('cards/' + x) for x in cards)}, {', '.join(repr('pompoen/' + x) for x in pompoen)}, {', '.join(repr('kleur/' + x) for x in kleur)}, {', '.join(repr('bom/' + x) for x in bom)}, {', '.join(repr('bom2/' + x) for x in bom2)}, {', '.join(repr('fun/' + x) for x in funimg)}, 'sint/sint.jpg', 'sint/run.jpg', 'park/chica.jpg', 'park/lucy.jpg', {', '.join(repr('maatjes/' + x) for x in maatjes)}, 'kaart.html', {', '.join(repr('kaart/fonts/' + x) for x in kaartfonts if x.endswith('.woff2'))}, {', '.join(repr('zeilen/' + x) for x in zeilen if x != 'og.jpg')}];
 self.addEventListener('install', e => {{
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
 }});
