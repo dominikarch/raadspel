@@ -12185,7 +12185,7 @@ window.HELP_UI = {"nl": {"rules": "📖 Zo speel je", "tips": "💡 Tips", "clos
       <button class="level w2" id="goTogether">👫 Samen spelen<small>Met een vriend op een ander apparaat</small></button>
     </div>
     <button class="back" id="changeName" hidden>Ik ben iemand anders</button>
-    <p class="version" id="version">versie 24-12 10.54</p>
+    <p class="version" id="version">versie 26-12 07.20</p>
   </section>
 
   <!-- Naam -->
@@ -17708,7 +17708,7 @@ window.HELP_UI = {"nl": {"rules": "📖 Zo speel je", "tips": "💡 Tips", "clos
     b.addEventListener('click', () => { mode = 'solo'; startGuessing(Number(b.dataset.max)); }));
   document.querySelectorAll('#hideLevels .level').forEach(b =>
     b.addEventListener('click', () => hidePickLevel(Number(b.dataset.max))));
-  document.querySelectorAll('[data-to]').forEach(b => b.addEventListener('click', () => show(b.dataset.to)));
+  document.querySelectorAll('.back[data-to]').forEach(b => b.addEventListener('click', () => show(b.dataset.to)));
   document.querySelectorAll('[data-leave]').forEach(b => b.addEventListener('click', () => {
     const wasJoining = screen === 'join';
     leave();
@@ -24682,7 +24682,7 @@ window.HELP_UI = {"nl": {"rules": "📖 Zo speel je", "tips": "💡 Tips", "clos
   function cfDraw() {
     const S = cf.sum, L = S.len, cols = [...Array(L).keys()].reverse();   // left to right on screen
     const cell = (c, inner, cls = '') => `<div class="cf-c ${cls}${c === S.col && !cf.done ? ' on' : ''}" data-col="${c}">${inner}</div>`;
-    let h = `<div class="cf-grid" style="grid-template-columns: 1.4em repeat(${L}, 2.2em)">`;
+    let h = `<div class="cf-grid" style="grid-template-columns: 1.4em repeat(${L}, minmax(0, 2.2em))">`;
     h += '<div></div>' + cols.map(c => cell(c, `<b class="cf-place">${CF_PLACE[c] || ''}</b>`, 'head')).join('');
     h += '<div></div>' + cols.map(c => cell(c, S.op === '+' && S.carry[c] ? `<i class="cf-carry">${S.carry[c]}</i>` : S.need === 'carry' && c === S.col ? '<i class="cf-carry">?</i>' : '', 'carry' + (S.need === 'carry' && c === S.col ? ' ask' : ''))).join('');
     h += '<div></div>' + cols.map(c => {
@@ -24911,7 +24911,7 @@ window.HELP_UI = {"nl": {"rules": "📖 Zo speel je", "tips": "💡 Tips", "clos
     const G = cf.g, W = G.W, cols = [...Array(W).keys()].reverse(), st = G.steps[G.si];
     const on = (r, c) => st && !cf.done && ((st.carry && r === 'carry' && st.col === c) || (!st.carry && st.row === r && st.col === c));
     const cell = (inner, cls, r, c) => `<div class="cf-c ${cls}${on(r, c) ? (r === 'carry' ? ' ask' : ' on') : ''}">${inner}</div>`;
-    let h = `<div class="cf-grid" style="grid-template-columns: 1.4em repeat(${W}, 2.2em)">`;
+    let h = `<div class="cf-grid" style="grid-template-columns: 1.4em repeat(${W}, minmax(0, 2.2em))">`;
     h += '<div></div>' + cols.map(c => `<div class="cf-c head"><b class="cf-place">${CF_PLACE[c] || ''}</b></div>`).join('');
     h += '<div></div>' + cols.map(c => cell(G.carry[c] !== undefined ? `<i class="cf-carry">${G.carry[c]}</i>` : on('carry', c) ? '<i class="cf-carry">?</i>' : '', 'carry', 'carry', c)).join('');
     G.rows.forEach((row, r) => {
