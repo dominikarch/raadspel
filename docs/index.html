@@ -920,6 +920,7 @@ window.LANG_TEXTS = [
   ["Geen troef", "Bez atu", "No trumps"],
   ["Geen slagen", "Bez lew", "No tricks"],
   ["De pot", "Pula", "The kitty"],
+  ["Je moet hoger spelen.", "Musisz przebić.", "You must play higher."],
   ["Je moet troef spelen.", "Musisz zagrać atu.", "You must play a trump."],
   ["jou", "tobą", "you"],
   ["Niet ruilen", "Bez wymiany", "Don't swap"],
@@ -2182,6 +2183,7 @@ window.LANG_SK = {
 "Geen troef": "Bez tromfu",
 "Geen slagen": "Bez štychov",
 "De pot": "Kôpka",
+"Je moet hoger spelen.": "Musíš zahrať vyššiu kartu.",
 "Je moet troef spelen.": "Musíš zahrať tromf.",
 "jou": "tebou",
 "Niet ruilen": "Bez výmeny",
@@ -9633,7 +9635,7 @@ window.HELP = {
 ],
 [
 "👆",
-"Beken kleur als je kunt. Heb je de kleur niet, dan moet je troef spelen. Heb je ook geen troef, dan mag alles. Hoger spelen hoeft nooit. Troef wint van de rest."
+"Beken kleur als je kunt. De tweede speler moet hoger spelen in die kleur als dat kan. De derde mag kiezen. Heb je de kleur niet, dan moet je troef spelen. Heb je ook geen troef, dan mag alles. Troef wint van de rest."
 ],
 [
 "🏆",
@@ -9691,7 +9693,7 @@ window.HELP = {
 ],
 [
 "👆",
-"Dokładaj do koloru, jeśli możesz. Nie masz koloru? Musisz zagrać atu. Nie masz też atu? Możesz zagrać cokolwiek. Nigdy nie musisz przebijać. Atu bije resztę."
+"Dokładaj do koloru, jeśli możesz. Drugi gracz musi przebić w tym kolorze, jeśli może. Trzeci ma wolny wybór. Nie masz koloru? Musisz zagrać atu. Nie masz też atu? Możesz zagrać cokolwiek. Atu bije resztę."
 ],
 [
 "🏆",
@@ -9749,7 +9751,7 @@ window.HELP = {
 ],
 [
 "👆",
-"Follow suit if you can. If you don't have the suit, you must play a trump. No trump either? Play anything. You never have to play higher. Trumps beat the rest."
+"Follow suit if you can. The second player must play higher in that suit if they can. The third may choose. If you don't have the suit, you must play a trump. No trump either? Play anything. Trumps beat the rest."
 ],
 [
 "🏆",
@@ -9807,7 +9809,7 @@ window.HELP = {
 ],
 [
 "👆",
-"Priznaj farbu, ak môžeš. Ak farbu nemáš, musíš zahrať tromf. Nemáš ani tromf? Môžeš zahrať čokoľvek. Vyššiu kartu nemusíš zahrať nikdy. Tromf bije ostatné."
+"Priznaj farbu, ak môžeš. Druhý hráč musí zahrať vyššiu kartu tej farby, ak môže. Tretí si môže vybrať. Ak farbu nemáš, musíš zahrať tromf. Nemáš ani tromf? Môžeš zahrať čokoľvek. Tromf bije ostatné."
 ],
 [
 "🏆",
@@ -12715,7 +12717,7 @@ window.CARD = (function () {
       <button class="level w2" id="goTogether">👫 Samen spelen<small>Met een vriend op een ander apparaat</small></button>
     </div>
     <button class="back" id="changeName" hidden>Ik ben iemand anders</button>
-    <p class="version" id="version">versie 28-12 18.57</p>
+    <p class="version" id="version">versie 28-12 18.58</p>
   </section>
 
   <!-- Naam -->
@@ -23991,7 +23993,8 @@ window.CARD = (function () {
   // suit, whoever won points last round may first give cards (not trumps) to whoever lost points, one per point, and gets
   // back that player's highest card of the suit, or their own card if there is nothing higher. Then the caller takes the
   // pot (everyone sees it), puts 4 cards away and leads. Follow suit if you can; without the suit you must
-  // play a trump if you have one (Dominik's choice). Nobody has to play higher. + a point per trick over your target,
+  // play a trump if you have one. The second card of a trick must be higher in the suit if it can, the third is free
+  // (both Dominik's choice). + a point per trick over your target,
   // − per trick under; the other way round in "no tricks".
   const TF_ORDER = '23456789TJQKA';
   const tf = { st: null, me: 0, setup: { hands: 18 }, sel: [], shownV: '' };
@@ -24079,8 +24082,11 @@ window.CARD = (function () {
     if (!st.trick.length) return hand.slice();
     const same = hand.filter(c => c[1] === st.trick[0].c[1]);
     if (!same.length) { const tr = hand.filter(c => c[1] === st.trump); return tr.length ? tr : hand.slice(); }   // no card of the suit: trump if you have one
-    return same;
+    const up = tfHigher(st, same);
+    return up.length ? up : same;
   }
+  // przebijanie, only for the second card of a trick: following suit, it must be higher if it can; the third card is free
+  const tfHigher = (st, same) => st.trick.length === 1 ? same.filter(c => tfRank(c) > tfRank(st.trick[0].c)) : [];
   function tfWinner(st, trick) {
     let best = trick[0];
     for (const t of trick.slice(1)) {
@@ -24180,7 +24186,8 @@ window.CARD = (function () {
     else if (myTurn) status += `<span>Jij bent aan de beurt!</span> <span>${st.game === 'l' ? `Jij hebt ${me.tricks} slagen, het liefst niet meer dan ${me.target}.` : `Jij hebt ${me.tricks} van de ${me.target} slagen.`}</span>`;
     else status += `<span>${st.seats[st.turn].dog ? '🐶 ' : ''}${st.seats[st.turn].name} is aan de beurt…</span>`;
     if (myTurn && st.phase === 'play' && st.trick.length) {
-      const same = me.cards.filter(c => c[1] === st.trick[0].c[1]);
+      const same = me.cards.filter(c => c[1] === st.trick[0].c[1]), n = tfHigher(st, same).length;
+      if (n && n < same.length) status += ' <span>Je moet hoger spelen.</span>';
       const tr = me.cards.filter(c => c[1] === st.trump).length;
       if (!same.length && tr && tr < me.cards.length) status += ' <span>Je moet troef spelen.</span>';
     }
