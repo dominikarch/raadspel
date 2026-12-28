@@ -920,6 +920,9 @@ window.LANG_TEXTS = [
   ["Geen troef", "Bez atu", "No trumps"],
   ["Geen slagen", "Bez lew", "No tricks"],
   ["De pot", "Pula", "The kitty"],
+  ["Iedereen heeft nu 6 kaarten. Na de keuze krijg je er 10 bij.", "Każdy ma teraz 6 kart. Po wyborze dostaniesz jeszcze 10.", "Everyone has 6 cards now. After the choice you get 10 more."],
+  ["⚠️ Oude versie bij: {0}. Sluit daar de app helemaal en open hem opnieuw. Begin dan samen met een nieuwe code.", "⚠️ Stara wersja u: {0}. Zamknij tam aplikację całkiem i otwórz ją ponownie. Potem zacznijcie razem z nowym kodem.", "⚠️ Old version on: {0}. Close the app there completely and open it again. Then start together with a new code."],
+  ["⚠️ Iemand begon 3-5-8 met een oude versie. Sluit daar de app helemaal en open hem opnieuw.", "⚠️ Ktoś zaczął 3-5-8 w starej wersji. Zamknij tam aplikację całkiem i otwórz ją ponownie.", "⚠️ Someone started 3-5-8 with an old version. Close the app there completely and open it again."],
   ["Je moet hoger spelen.", "Musisz przebić.", "You must play higher."],
   ["Je moet troef spelen.", "Musisz zagrać atu.", "You must play a trump."],
   ["jou", "tobą", "you"],
@@ -2183,6 +2186,9 @@ window.LANG_SK = {
 "Geen troef": "Bez tromfu",
 "Geen slagen": "Bez štychov",
 "De pot": "Kôpka",
+"Iedereen heeft nu 6 kaarten. Na de keuze krijg je er 10 bij.": "Každý má teraz 6 kariet. Po voľbe dostaneš ešte 10.",
+"⚠️ Oude versie bij: {0}. Sluit daar de app helemaal en open hem opnieuw. Begin dan samen met een nieuwe code.": "⚠️ Stará verzia u: {0}. Zatvor tam aplikáciu úplne a otvor ju znova. Potom začnite spolu s novým kódom.",
+"⚠️ Iemand begon 3-5-8 met een oude versie. Sluit daar de app helemaal en open hem opnieuw.": "⚠️ Niekto začal 3-5-8 so starou verziou. Zatvor tam aplikáciu úplne a otvor ju znova.",
 "Je moet hoger spelen.": "Musíš zahrať vyššiu kartu.",
 "Je moet troef spelen.": "Musíš zahrať tromf.",
 "jou": "tebou",
@@ -12717,7 +12723,7 @@ window.CARD = (function () {
       <button class="level w2" id="goTogether">👫 Samen spelen<small>Met een vriend op een ander apparaat</small></button>
     </div>
     <button class="back" id="changeName" hidden>Ik ben iemand anders</button>
-    <p class="version" id="version">versie 28-12 19.02</p>
+    <p class="version" id="version">versie 28-12 19.37</p>
   </section>
 
   <!-- Naam -->
@@ -14420,13 +14426,14 @@ window.CARD = (function () {
   // (A presence list turned out to be slow on the old server; plain messages are not.)
 
   const MAX_PLAYERS = 4;
+  const TF_RULES = 2;                           // the 3-5-8 rules this version plays; every device tells the others, a mix gets stuck
   let known = {};                               // id -> { id, name, at, host, last }: everybody we heard from
   let away = {};                                // people we have not heard from for a while: id -> since when
-  function sayHello(type) { if (channel) transmit({ type, from: myId, name: myName, at: joinedAt, host: iAmHost }); }
+  function sayHello(type) { if (channel) transmit({ type, from: myId, name: myName, at: joinedAt, host: iAmHost, tf: TF_RULES }); }
 
   function heard(m) {
     const k = known[m.from];
-    if (k) { k.last = Date.now(); k.name = m.name; } else known[m.from] = { id: m.from, name: m.name, at: m.at, host: m.host, last: Date.now() };
+    if (k) { k.last = Date.now(); k.name = m.name; k.tf = m.tf; } else known[m.from] = { id: m.from, name: m.name, at: m.at, host: m.host, tf: m.tf, last: Date.now() };
     updatePeople();
   }
 
@@ -14448,6 +14455,7 @@ window.CARD = (function () {
     const came = others.filter(o => !before.some(b => b.id === o.id));
     if (!before.length && others.length) { clearTimeout(joinTimer); return toLobby(); }
     if (came.length && screen === 'lobby') drawLobby(`${came.map(c => c.name).join(' en ')} doet mee!`);
+    if (screen === 'tfSetup' && mode === 'together') tfPeople();
     awayNote(back.length ? `👋 ${back.join(' en ')} is terug!` : '');
   }
 
@@ -24004,22 +24012,28 @@ window.CARD = (function () {
   const tfName = c => c[0] === 'T' ? '10' : /\d/.test(c[0]) ? c[0] : tsCardName(c);
   const tfCard = (c, cls = '', attrs = '') => `<div class="ts-card ${c[1] === 'h' || c[1] === 'd' ? 'red' : ''} ${cls}" ${attrs} translate="no"><b>${tfName(c)}</b><i>${TS_SUIT[c[1]]}</i></div>`;
 
+  const tfOld = () => mode === 'together' ? others.filter(o => o.tf !== TF_RULES).map(o => o.name) : [];   // friends whose app still has the old rules
+  function tfPeople() {
+    const people = mode === 'together' ? others.length + 1 : 1, dogs = 3 - people;
+    const old = tfOld();
+    $('tfHint').textContent = people > 3 ? 'Dit spel is voor 3 spelers.' : old.length ? `⚠️ Oude versie bij: ${old.join(', ')}. Sluit daar de app helemaal en open hem opnieuw. Begin dan samen met een nieuwe code.` : dogs ? `Jij en ${dogs} ${dogs > 1 ? 'hondjes' : 'hondje'}.` : '';
+    $('tfGo').disabled = people > 3 || old.length > 0;
+  }
   function tfStart() {
     $('tfSetupBack').textContent = mode === 'solo' ? '← Terug' : '← Ander spel';
-    const people = mode === 'together' ? others.length + 1 : 1, dogs = 3 - people;
-    $('tfHint').textContent = people > 3 ? 'Dit spel is voor 3 spelers.' : dogs ? `Jij en ${dogs} ${dogs > 1 ? 'hondjes' : 'hondje'}.` : '';
-    $('tfGo').disabled = people > 3;
+    tfPeople();
     document.querySelectorAll('#tfLen button').forEach(b => b.classList.toggle('on', Number(b.dataset.len) === tf.setup.hands));
     show('tfSetup');
   }
   function tfGo() {
+    if (tfOld().length) return tfPeople();
     const dogNames = ['Hondje Bo', 'Hondje Fien'];
     const seats = [{ id: myId, name: myName || 'Jij', dog: false }];
     if (mode === 'together') others.forEach(o => seats.push({ id: o.id, name: o.name, dog: false }));
     const people = seats.length;
     while (seats.length < 3) seats.push({ id: 'dog' + seats.length, name: dogNames[seats.length - people], dog: true });
     seats.forEach(x => { x.score = 0; x.diff = 0; x.calls = []; });
-    const st = { id: Math.random().toString(36).slice(2), v: 0, seats, hands: tf.setup.hands, hand: 0, dealer: 2, runner: myId };
+    const st = { id: Math.random().toString(36).slice(2), v: 0, rules: TF_RULES, seats, hands: tf.setup.hands, hand: 0, dealer: 2, runner: myId };
     tfDeal(st); tf.st = st; tfSend(); tfShow(st);
   }
   function tfDeal(st) {
@@ -24037,6 +24051,7 @@ window.CARD = (function () {
   const tfSend = () => { if (mode === 'together') send('tfstate', { st: tf.st }); };
   function tfReceive(st) {
     if (!st || !st.seats) return;
+    if (st.rules !== TF_RULES) { if (screen === 'lobby') drawLobby('⚠️ Iemand begon 3-5-8 met een oude versie. Sluit daar de app helemaal en open hem opnieuw.'); return; }
     const old = tf.st;
     if (old && old.id === st.id && st.v <= old.v) return;
     tfShow(st);
@@ -24187,6 +24202,7 @@ window.CARD = (function () {
     else if (myTurn && st.phase === 'kitty') status += `<span>De 4 kaarten van de pot zitten in je hand. Kies 4 kaarten om weg te leggen.</span>`;
     else if (myTurn) status += `<span>Jij bent aan de beurt!</span> <span>${st.game === 'l' ? `Jij hebt ${me.tricks} slagen, het liefst niet meer dan ${me.target}.` : `Jij hebt ${me.tricks} van de ${me.target} slagen.`}</span>`;
     else status += `<span>${st.seats[st.turn].dog ? '🐶 ' : ''}${st.seats[st.turn].name} is aan de beurt…</span>`;
+    if (!myTurn && st.phase === 'trump') status += '<br><span>Iedereen heeft nu 6 kaarten. Na de keuze krijg je er 10 bij.</span>';
     if (myTurn && st.phase === 'play' && st.trick.length) {
       const same = me.cards.filter(c => c[1] === st.trick[0].c[1]), n = tfMust(st, same).length;
       if (n && n < same.length) status += ' <span>Je moet hoger spelen.</span>';
