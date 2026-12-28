@@ -5911,7 +5911,7 @@ window.HELP = {
 ],
 [
 "🔁",
-"Had je vorige ronde te veel slagen? Geef een kaart aan wie te weinig had, en krijg zijn hoogste van die kleur terug."
+"Had je vorige ronde te veel slagen? Geef een kaart aan wie te weinig had, en krijg zijn hoogste van die kleur terug. Heeft hij niets hogers? Dan krijg je je eigen kaart terug."
 ],
 [
 "👑",
@@ -5961,7 +5961,7 @@ window.HELP = {
 ],
 [
 "🔁",
-"Miałaś/eś za dużo lew? Daj kartę temu, kto miał za mało, i dostaniesz jego najwyższą w tym kolorze."
+"Miałaś/eś za dużo lew? Daj kartę temu, kto miał za mało, i dostaniesz jego najwyższą w tym kolorze. Nie ma wyższej? Wtedy wraca do ciebie twoja karta."
 ],
 [
 "👑",
@@ -6011,7 +6011,7 @@ window.HELP = {
 ],
 [
 "🔁",
-"Too many tricks last round? Give a card to whoever had too few, and get back their highest of that suit."
+"Too many tricks last round? Give a card to whoever had too few, and get back their highest of that suit. Nothing higher? Then you get your own card back."
 ],
 [
 "👑",
@@ -6061,7 +6061,7 @@ window.HELP = {
 ],
 [
 "🔁",
-"Mal/a si priveľa štychov? Daj kartu tomu, kto mal málo, a dostaneš jeho najvyššiu tej farby."
+"Mal/a si priveľa štychov? Daj kartu tomu, kto mal málo, a dostaneš jeho najvyššiu tej farby. Nemá vyššiu? Potom sa ti vráti tvoja karta."
 ],
 [
 "👑",

@@ -916,7 +916,9 @@ window.LANG_TEXTS = [
   ["Jij legt 4 kaarten weg en pakt de pot", "Odkładasz 4 karty i bierzesz pulę", "You put away 4 cards and take the kitty"],
   ["{0} pakt 12 slagen of meer!", "{0} bierze 12 lew albo więcej!", "{0} takes 12 tricks or more!"],
   ["Jij pakt 12 slagen of meer!", "Bierzesz 12 lew albo więcej!", "You take 12 tricks or more!"],
-  ["Je had te veel slagen: kies een kaart voor {0}. Je krijgt de hoogste kaart van die kleur terug.", "Miałaś/eś za dużo lew: wybierz kartę dla: {0}. Dostaniesz z powrotem najwyższą kartę w tym kolorze.", "You had too many tricks: pick a card for {0}. You get back the highest card of that suit."],
+  ["Je had te veel slagen: kies een kaart voor {0}. Je krijgt een hogere kaart van die kleur terug, of je eigen kaart.", "Miałaś/eś za dużo lew: wybierz kartę dla: {0}. Dostaniesz wyższą kartę w tym kolorze albo swoją z powrotem.", "You had too many tricks: pick a card for {0}. You get a higher card of that suit, or your own card back."],
+  ["{0} krijgt de eigen kaart terug", "{0} dostaje swoją kartę z powrotem", "{0} gets their own card back"],
+  ["Jij krijgt de eigen kaart terug", "Dostajesz swoją kartę z powrotem", "You get your own card back"],
   ["Jij moet 8 slagen halen: kies de troef!", "Musisz wziąć 8 lew: wybierz atu!", "You must take 8 tricks: pick trumps!"],
   ["Kies 4 kaarten om weg te leggen. Daarna krijg je de 4 kaarten van de pot.", "Wybierz 4 karty do odłożenia. Potem dostaniesz 4 karty z puli.", "Pick 4 cards to put away. Then you get the 4 kitty cards."],
   ["Uit de pot kreeg je:", "Z puli masz:", "You got from the kitty:"],
@@ -2161,7 +2163,9 @@ window.LANG_SK = {
 "Jij legt 4 kaarten weg en pakt de pot": "Odkladáš 4 karty a berieš kôpku",
 "{0} pakt 12 slagen of meer!": "{0} získa 12 štychov alebo viac!",
 "Jij pakt 12 slagen of meer!": "Získaš 12 štychov alebo viac!",
-"Je had te veel slagen: kies een kaart voor {0}. Je krijgt de hoogste kaart van die kleur terug.": "Mal/a si priveľa štychov: vyber kartu pre: {0}. Dostaneš späť najvyššiu kartu tej farby.",
+"Je had te veel slagen: kies een kaart voor {0}. Je krijgt een hogere kaart van die kleur terug, of je eigen kaart.": "Mal/a si priveľa štychov: vyber kartu pre: {0}. Dostaneš vyššiu kartu tej farby alebo späť svoju.",
+"{0} krijgt de eigen kaart terug": "{0} dostane späť svoju kartu",
+"Jij krijgt de eigen kaart terug": "Dostaneš späť svoju kartu",
 "Jij moet 8 slagen halen: kies de troef!": "Musíš získať 8 štychov: vyber tromf!",
 "Kies 4 kaarten om weg te leggen. Daarna krijg je de 4 kaarten van de pot.": "Vyber 4 karty na odloženie. Potom dostaneš 4 karty z kôpky.",
 "Uit de pot kreeg je:": "Z kôpky máš:",
@@ -9583,7 +9587,7 @@ window.HELP = {
 ],
 [
 "🔁",
-"Had je vorige ronde te veel slagen? Geef een kaart aan wie te weinig had, en krijg zijn hoogste van die kleur terug."
+"Had je vorige ronde te veel slagen? Geef een kaart aan wie te weinig had, en krijg zijn hoogste van die kleur terug. Heeft hij niets hogers? Dan krijg je je eigen kaart terug."
 ],
 [
 "👑",
@@ -9633,7 +9637,7 @@ window.HELP = {
 ],
 [
 "🔁",
-"Miałaś/eś za dużo lew? Daj kartę temu, kto miał za mało, i dostaniesz jego najwyższą w tym kolorze."
+"Miałaś/eś za dużo lew? Daj kartę temu, kto miał za mało, i dostaniesz jego najwyższą w tym kolorze. Nie ma wyższej? Wtedy wraca do ciebie twoja karta."
 ],
 [
 "👑",
@@ -9683,7 +9687,7 @@ window.HELP = {
 ],
 [
 "🔁",
-"Too many tricks last round? Give a card to whoever had too few, and get back their highest of that suit."
+"Too many tricks last round? Give a card to whoever had too few, and get back their highest of that suit. Nothing higher? Then you get your own card back."
 ],
 [
 "👑",
@@ -9733,7 +9737,7 @@ window.HELP = {
 ],
 [
 "🔁",
-"Mal/a si priveľa štychov? Daj kartu tomu, kto mal málo, a dostaneš jeho najvyššiu tej farby."
+"Mal/a si priveľa štychov? Daj kartu tomu, kto mal málo, a dostaneš jeho najvyššiu tej farby. Nemá vyššiu? Potom sa ti vráti tvoja karta."
 ],
 [
 "👑",
@@ -12648,7 +12652,7 @@ window.CARD = (function () {
       <button class="level w2" id="goTogether">👫 Samen spelen<small>Met een vriend op een ander apparaat</small></button>
     </div>
     <button class="back" id="changeName" hidden>Ik ben iemand anders</button>
-    <p class="version" id="version">versie 28-12 18.39</p>
+    <p class="version" id="version">versie 28-12 18.41</p>
   </section>
 
   <!-- Naam -->
@@ -23920,7 +23924,7 @@ window.CARD = (function () {
 
   // ----- 🎯 3-5-8 (three players, 52 cards, 16 each, 4 in the kitty). Targets: the dealer 8 tricks, the next one 5, the
   // last one 3. Whoever was over their target last hand gives a card to whoever was under, and gets back that player's
-  // highest card of the same suit (one per trick). The 8-player picks trumps, puts 4 cards away and only then takes the
+  // highest card of the same suit if it is higher, else their own card (one per trick). The 8-player picks trumps, puts 4 cards away and only then takes the
   // 4 kitty cards. Follow
   // suit if you can. Per hand: + a point per trick over your target, − per trick under. 12 tricks or more wins at once.
   const TF_ORDER = '23456789TJQKA';
@@ -23979,11 +23983,11 @@ window.CARD = (function () {
   function tfSwap(st, c) {
     const S = st.swaps[0], A = st.seats[S.from], B = st.seats[S.to];
     A.cards.splice(A.cards.indexOf(c), 1); B.cards.push(c);
-    const same = B.cards.filter(x => x[1] === c[1] && x !== c);
-    const back = (same.length ? same : B.cards.filter(x => x !== c)).sort((a, b) => tfRank(b) - tfRank(a))[0];
+    const back = B.cards.filter(x => x[1] === c[1]).sort((a, b) => tfRank(b) - tfRank(a))[0];   // nothing higher: c itself comes back
+    if (back === c) S.none = (S.none || '') + c[1];
     B.cards.splice(B.cards.indexOf(back), 1); A.cards.push(back);
     tfSort(A.cards); tfSort(B.cards);
-    st.log = ['{0} ruilt een kaart met {1}', S.from, S.to];
+    st.log = back === c ? ['{0} krijgt de eigen kaart terug', S.from] : ['{0} ruilt een kaart met {1}', S.from, S.to];
     if (--S.n <= 0) st.swaps.shift();
     if (st.swaps.length) st.turn = st.swaps[0].from; else { st.phase = 'trump'; st.turn = st.dealer; }
     st.v++;
@@ -24039,7 +24043,7 @@ window.CARD = (function () {
   // --- the dogs ---
   function tfDogMove(st) {
     const P = st.seats[st.turn], H = P.cards, low = arr => arr.slice().sort((a, b) => tfRank(a) - tfRank(b))[0], high = arr => arr.slice().sort((a, b) => tfRank(b) - tfRank(a))[0];
-    if (st.phase === 'swap') return tfSwap(st, low(H.filter(c => c[1] !== st.trump)) || low(H));
+    if (st.phase === 'swap') return tfSwap(st, low(H.filter(c => !(st.swaps[0].none || '').includes(c[1]))) || low(H));   // not again a suit that came back
     if (st.phase === 'trump') {
       const val = s => H.filter(c => c[1] === s).reduce((a, c) => a + 2 + Math.max(0, tfRank(c) - 7), 0);
       return tfTrump(st, 'hdcs'.split('').sort((a, b) => val(b) - val(a))[0]);
@@ -24096,7 +24100,7 @@ window.CARD = (function () {
       if (w.includes(tf.me) && fresh) { confetti(); winSound(); }
       $('tfEnd').hidden = false;
     } else if (st.phase === 'done') status += st.runner === myId ? '' : `<span>Wachten op ${st.seats.find(x => x.id === st.runner)?.name || ''}…</span>`;
-    else if (myTurn && st.phase === 'swap') status += `<span>${tfLine(['Je had te veel slagen: kies een kaart voor {0}. Je krijgt de hoogste kaart van die kleur terug.', st.swaps[0].to])}</span>`;
+    else if (myTurn && st.phase === 'swap') status += `<span>${tfLine(['Je had te veel slagen: kies een kaart voor {0}. Je krijgt een hogere kaart van die kleur terug, of je eigen kaart.', st.swaps[0].to])}</span>`;
     else if (myTurn && st.phase === 'trump') status += '<span>Jij moet 8 slagen halen: kies de troef!</span>';
     else if (myTurn && st.phase === 'kitty') status += `<span>Kies 4 kaarten om weg te leggen. Daarna krijg je de 4 kaarten van de pot.</span>`;
     else if (myTurn) status += `<span>Jij bent aan de beurt!</span> <span>Jij hebt ${me.tricks} van de ${me.target} slagen.</span>`;

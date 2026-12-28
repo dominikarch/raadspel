@@ -12386,7 +12386,7 @@
 
   // ----- 🎯 3-5-8 (three players, 52 cards, 16 each, 4 in the kitty). Targets: the dealer 8 tricks, the next one 5, the
   // last one 3. Whoever was over their target last hand gives a card to whoever was under, and gets back that player's
-  // highest card of the same suit (one per trick). The 8-player picks trumps, puts 4 cards away and only then takes the
+  // highest card of the same suit if it is higher, else their own card (one per trick). The 8-player picks trumps, puts 4 cards away and only then takes the
   // 4 kitty cards. Follow
   // suit if you can. Per hand: + a point per trick over your target, − per trick under. 12 tricks or more wins at once.
   const TF_ORDER = '23456789TJQKA';
@@ -12445,11 +12445,11 @@
   function tfSwap(st, c) {
     const S = st.swaps[0], A = st.seats[S.from], B = st.seats[S.to];
     A.cards.splice(A.cards.indexOf(c), 1); B.cards.push(c);
-    const same = B.cards.filter(x => x[1] === c[1] && x !== c);
-    const back = (same.length ? same : B.cards.filter(x => x !== c)).sort((a, b) => tfRank(b) - tfRank(a))[0];
+    const back = B.cards.filter(x => x[1] === c[1]).sort((a, b) => tfRank(b) - tfRank(a))[0];   // nothing higher: c itself comes back
+    if (back === c) S.none = (S.none || '') + c[1];
     B.cards.splice(B.cards.indexOf(back), 1); A.cards.push(back);
     tfSort(A.cards); tfSort(B.cards);
-    st.log = ['{0} ruilt een kaart met {1}', S.from, S.to];
+    st.log = back === c ? ['{0} krijgt de eigen kaart terug', S.from] : ['{0} ruilt een kaart met {1}', S.from, S.to];
     if (--S.n <= 0) st.swaps.shift();
     if (st.swaps.length) st.turn = st.swaps[0].from; else { st.phase = 'trump'; st.turn = st.dealer; }
     st.v++;
@@ -12505,7 +12505,7 @@
   // --- the dogs ---
   function tfDogMove(st) {
     const P = st.seats[st.turn], H = P.cards, low = arr => arr.slice().sort((a, b) => tfRank(a) - tfRank(b))[0], high = arr => arr.slice().sort((a, b) => tfRank(b) - tfRank(a))[0];
-    if (st.phase === 'swap') return tfSwap(st, low(H.filter(c => c[1] !== st.trump)) || low(H));
+    if (st.phase === 'swap') return tfSwap(st, low(H.filter(c => !(st.swaps[0].none || '').includes(c[1]))) || low(H));   // not again a suit that came back
     if (st.phase === 'trump') {
       const val = s => H.filter(c => c[1] === s).reduce((a, c) => a + 2 + Math.max(0, tfRank(c) - 7), 0);
       return tfTrump(st, 'hdcs'.split('').sort((a, b) => val(b) - val(a))[0]);
@@ -12562,7 +12562,7 @@
       if (w.includes(tf.me) && fresh) { confetti(); winSound(); }
       $('tfEnd').hidden = false;
     } else if (st.phase === 'done') status += st.runner === myId ? '' : `<span>Wachten op ${st.seats.find(x => x.id === st.runner)?.name || ''}…</span>`;
-    else if (myTurn && st.phase === 'swap') status += `<span>${tfLine(['Je had te veel slagen: kies een kaart voor {0}. Je krijgt de hoogste kaart van die kleur terug.', st.swaps[0].to])}</span>`;
+    else if (myTurn && st.phase === 'swap') status += `<span>${tfLine(['Je had te veel slagen: kies een kaart voor {0}. Je krijgt een hogere kaart van die kleur terug, of je eigen kaart.', st.swaps[0].to])}</span>`;
     else if (myTurn && st.phase === 'trump') status += '<span>Jij moet 8 slagen halen: kies de troef!</span>';
     else if (myTurn && st.phase === 'kitty') status += `<span>Kies 4 kaarten om weg te leggen. Daarna krijg je de 4 kaarten van de pot.</span>`;
     else if (myTurn) status += `<span>Jij bent aan de beurt!</span> <span>Jij hebt ${me.tricks} van de ${me.target} slagen.</span>`;
