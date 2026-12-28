@@ -5906,34 +5906,42 @@ window.HELP = {
 "3 spelers, 52 kaarten. Iedereen krijgt 16 kaarten, 4 gaan in de pot."
 ],
 [
+"👑",
+"Wie na de deler zit, kiest na de eerste 6 kaarten: een troefkleur, geen troef of geen slagen. Elke keuze mag je maar één keer doen."
+],
+[
 "🎯",
-"Elk heeft een doel: de deler 8 slagen, de volgende 5, de laatste 3. Het doel schuift elke ronde door."
+"Wie kiest moet 8 slagen halen, de volgende 5 en de deler 3. Elke slag meer is +1, elke slag te weinig is −1."
+],
+[
+"⬇️",
+"Bij 'geen slagen' is het andersom: hoogstens 3, 5 en 8. Elke slag minder is +1, elke slag te veel is −1."
 ],
 [
 "🔁",
-"Had je vorige ronde te veel slagen? Geef een kaart aan wie te weinig had, en krijg zijn hoogste van die kleur terug. Heeft hij niets hogers? Dan krijg je je eigen kaart terug."
+"Won je vorige ronde punten en is er troef? Dan mag je voor elk punt een kaart ruilen met wie punten verloor. Je krijgt de hoogste van die kleur, of je eigen kaart terug. Troef mag je niet geven."
 ],
 [
-"👑",
-"Wie 8 moet halen kiest de troef, legt 4 kaarten weg en pakt dan pas de pot."
+"🗑️",
+"Wie koos pakt de 4 kaarten van de pot, legt er 4 weg en begint."
 ],
 [
 "👆",
-"Beken kleur als je kunt. Kan dat niet, dan mag alles: troef wint van de rest."
-],
-[
-"➕",
-"Elke slag boven je doel is +1, elke slag te weinig is −1. Wie 12 slagen of meer haalt, wint meteen!"
+"Beken kleur als je kunt. Kan dat niet, dan mag alles. Troef wint van de rest."
 ],
 [
 "🏆",
-"Na de laatste ronde wint wie de meeste punten heeft."
+"Een heel spel is 18 rondes: iedereen kiest 6 keer. De meeste punten wint."
 ]
 ],
 "tips": [
 [
 "👑",
 "Kies als troef de kleur waar je de meeste en hoogste kaarten van hebt."
+],
+[
+"⬇️",
+"Bewaar 'geen slagen' voor een hand met veel lage kaarten."
 ],
 [
 "🗑️",
@@ -5956,34 +5964,42 @@ window.HELP = {
 "3 graczy, 52 karty. Każdy dostaje 16 kart, 4 idą do puli."
 ],
 [
+"👑",
+"Gracz po rozdającym wybiera grę po pierwszych 6 kartach: kolor atu, bez atu albo bez lew. Każdy wybór tylko raz."
+],
+[
 "🎯",
-"Każdy ma cel: rozdający 8 lew, następny 5, ostatni 3. Cel przesuwa się co rozdanie."
+"Kto wybiera, musi wziąć 8 lew, następny 5, a rozdający 3. Każda lewa więcej to +1, każda brakująca to −1."
+],
+[
+"⬇️",
+"W grze bez lew jest odwrotnie: najwyżej 3, 5 i 8. Każda lewa mniej to +1, każda za dużo to −1."
 ],
 [
 "🔁",
-"Miałaś/eś za dużo lew? Daj kartę temu, kto miał za mało, i dostaniesz jego najwyższą w tym kolorze. Nie ma wyższej? Wtedy wraca do ciebie twoja karta."
+"Masz punkty na plusie z poprzedniego rozdania i jest atu? Za każdy punkt możesz wymienić kartę z tym, kto był na minusie. Dostajesz najwyższą w tym kolorze albo swoją z powrotem. Atu nie można oddać."
 ],
 [
-"👑",
-"Kto ma wziąć 8, wybiera atu, odkłada 4 karty i dopiero potem bierze pulę."
+"🗑️",
+"Kto wybierał, bierze 4 karty z puli, odkłada 4 i zaczyna."
 ],
 [
 "👆",
-"Dokładaj do koloru, jeśli możesz. Jeśli nie, możesz zagrać cokolwiek: atu bije resztę."
-],
-[
-"➕",
-"Każda lewa ponad cel to +1, każda brakująca to −1. Kto weźmie 12 lew albo więcej, wygrywa od razu!"
+"Dokładaj do koloru, jeśli możesz. Jeśli nie, możesz zagrać cokolwiek. Atu bije resztę."
 ],
 [
 "🏆",
-"Po ostatnim rozdaniu wygrywa ten, kto ma najwięcej punktów."
+"Cała gra to 18 rozdań: każdy wybiera 6 razy. Wygrywa ten, kto ma najwięcej punktów."
 ]
 ],
 "tips": [
 [
 "👑",
 "Wybierz atu w kolorze, w którym masz najwięcej i najwyższych kart."
+],
+[
+"⬇️",
+"Zachowaj „bez lew” na rękę z wieloma niskimi kartami."
 ],
 [
 "🗑️",
@@ -6006,34 +6022,42 @@ window.HELP = {
 "3 players, 52 cards. Everyone gets 16 cards, 4 go into the kitty."
 ],
 [
+"👑",
+"The player after the dealer picks the game after the first 6 cards: a trump suit, no trumps or no tricks. You can make each choice only once."
+],
+[
 "🎯",
-"Everyone has a target: the dealer 8 tricks, the next 5, the last 3. The targets move on every round."
+"Whoever picks must take 8 tricks, the next player 5 and the dealer 3. Each trick more is +1, each trick short is −1."
+],
+[
+"⬇️",
+"In 'no tricks' it is the other way round: at most 3, 5 and 8. Each trick fewer is +1, each trick too many is −1."
 ],
 [
 "🔁",
-"Too many tricks last round? Give a card to whoever had too few, and get back their highest of that suit. Nothing higher? Then you get your own card back."
+"Did you win points last round, and are there trumps? For each point you may swap a card with whoever lost points. You get their highest of that suit, or your own card back. You can't give a trump."
 ],
 [
-"👑",
-"Whoever must take 8 picks trumps, puts away 4 cards and only then takes the kitty."
+"🗑️",
+"Whoever picked takes the 4 kitty cards, puts 4 away and starts."
 ],
 [
 "👆",
-"Follow suit if you can. If not, play anything: trumps beat the rest."
-],
-[
-"➕",
-"Each trick above your target is +1, each one short is −1. Take 12 tricks or more and you win at once!"
+"Follow suit if you can. If you can't, play anything. Trumps beat the rest."
 ],
 [
 "🏆",
-"After the last round, whoever has the most points wins."
+"A full game is 18 rounds: everyone picks 6 times. The most points wins."
 ]
 ],
 "tips": [
 [
 "👑",
 "Pick trumps in the suit where you have the most and highest cards."
+],
+[
+"⬇️",
+"Save 'no tricks' for a hand with many low cards."
 ],
 [
 "🗑️",
@@ -6056,34 +6080,42 @@ window.HELP = {
 "3 hráči, 52 kariet. Každý dostane 16 kariet, 4 idú do kôpky."
 ],
 [
+"👑",
+"Hráč po rozdávajúcom vyberá hru po prvých 6 kartách: tromfovú farbu, bez tromfu alebo bez štychov. Každá voľba len raz."
+],
+[
 "🎯",
-"Každý má cieľ: rozdávajúci 8 štychov, ďalší 5, posledný 3. Cieľ sa každé kolo posúva."
+"Kto vyberá, musí získať 8 štychov, ďalší 5 a rozdávajúci 3. Každý štych navyše je +1, každý chýbajúci je −1."
+],
+[
+"⬇️",
+"V hre bez štychov je to naopak: najviac 3, 5 a 8. Každý štych menej je +1, každý navyše je −1."
 ],
 [
 "🔁",
-"Mal/a si priveľa štychov? Daj kartu tomu, kto mal málo, a dostaneš jeho najvyššiu tej farby. Nemá vyššiu? Potom sa ti vráti tvoja karta."
+"Máš plusové body z minulého kola a hrá sa s tromfom? Za každý bod môžeš vymeniť kartu s tým, kto bol v mínuse. Dostaneš jeho najvyššiu v tej farbe alebo späť svoju. Tromf dať nemôžeš."
 ],
 [
-"👑",
-"Kto má získať 8, vyberie tromf, odloží 4 karty a až potom vezme kôpku."
+"🗑️",
+"Kto vyberal, vezme 4 karty z kôpky, 4 odloží a začína."
 ],
 [
 "👆",
-"Priznaj farbu, ak môžeš. Ak nie, zahraj čokoľvek: tromf bije ostatné."
-],
-[
-"➕",
-"Každý štych nad cieľ je +1, každý chýbajúci −1. Kto získa 12 štychov alebo viac, hneď vyhráva!"
+"Priznaj farbu, ak môžeš. Ak nie, môžeš zahrať čokoľvek. Tromf bije ostatné."
 ],
 [
 "🏆",
-"Po poslednom kole vyhráva ten, kto má najviac bodov."
+"Celá hra má 18 kôl: každý vyberá 6-krát. Vyhráva ten, kto má najviac bodov."
 ]
 ],
 "tips": [
 [
 "👑",
 "Vyber tromf vo farbe, z ktorej máš najviac a najvyšších kariet."
+],
+[
+"⬇️",
+"„Bez štychov” si nechaj na ruku s mnohými nízkymi kartami."
 ],
 [
 "🗑️",
