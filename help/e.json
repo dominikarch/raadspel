@@ -28,7 +28,7 @@
     ],
     [
      "👆",
-     "Beken kleur als je kunt. De tweede speler moet hoger spelen in die kleur als dat kan, en bij 'geen slagen' juist lager. De derde mag kiezen. Heb je de kleur niet, dan moet je troef spelen. Heb je ook geen troef, dan mag alles. Troef wint van de rest."
+     "Beken kleur als je kunt. De tweede speler moet hoger spelen in die kleur als dat kan, behalve bij 'geen slagen'. De derde mag kiezen. Heb je de kleur niet, dan moet je troef spelen. Heb je ook geen troef, dan mag alles. Troef wint van de rest."
     ],
     [
      "🏆",
@@ -86,7 +86,7 @@
     ],
     [
      "👆",
-     "Dokładaj do koloru, jeśli możesz. Drugi gracz musi przebić w tym kolorze, jeśli może, a w grze bez lew zagrać niżej. Trzeci ma wolny wybór. Nie masz koloru? Musisz zagrać atu. Nie masz też atu? Możesz zagrać cokolwiek. Atu bije resztę."
+     "Dokładaj do koloru, jeśli możesz. Drugi gracz musi przebić w tym kolorze, jeśli może, ale nie w grze bez lew. Trzeci ma wolny wybór. Nie masz koloru? Musisz zagrać atu. Nie masz też atu? Możesz zagrać cokolwiek. Atu bije resztę."
     ],
     [
      "🏆",
@@ -144,7 +144,7 @@
     ],
     [
      "👆",
-     "Follow suit if you can. The second player must play higher in that suit if they can, or lower in 'no tricks'. The third may choose. If you don't have the suit, you must play a trump. No trump either? Play anything. Trumps beat the rest."
+     "Follow suit if you can. The second player must play higher in that suit if they can, except in 'no tricks'. The third may choose. If you don't have the suit, you must play a trump. No trump either? Play anything. Trumps beat the rest."
     ],
     [
      "🏆",
@@ -202,7 +202,7 @@
     ],
     [
      "👆",
-     "Priznaj farbu, ak môžeš. Druhý hráč musí zahrať vyššiu kartu tej farby, ak môže, a v hre bez štychov nižšiu. Tretí si môže vybrať. Ak farbu nemáš, musíš zahrať tromf. Nemáš ani tromf? Môžeš zahrať čokoľvek. Tromf bije ostatné."
+     "Priznaj farbu, ak môžeš. Druhý hráč musí zahrať vyššiu kartu tej farby, ak môže, ale nie v hre bez štychov. Tretí si môže vybrať. Ak farbu nemáš, musíš zahrať tromf. Nemáš ani tromf? Môžeš zahrať čokoľvek. Tromf bije ostatné."
     ],
     [
      "🏆",

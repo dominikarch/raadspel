@@ -12392,7 +12392,7 @@
   // back that player's highest card of the suit, or their own card if there is nothing higher. Then the caller takes the
   // pot (everyone sees it), puts 4 cards away and leads. Follow suit if you can; without the suit you must
   // play a trump if you have one. The second card of a trick must be higher in the suit if it can
-  // (lower in "no tricks"), the third is free
+  // (not in "no tricks"), the third is free
   // (both Dominik's choice). + a point per trick over your target,
   // − per trick under; the other way round in "no tricks".
   const TF_ORDER = '23456789TJQKA';
@@ -12484,9 +12484,9 @@
     const must = tfMust(st, same);
     return must.length ? must : same;
   }
-  // przebijanie, only for the second card of a trick: following suit, it must be higher if it can (in "no tricks"
-  // lower); the third card is free
-  const tfMust = (st, same) => st.trick.length === 1 ? same.filter(c => st.game === 'l' ? tfRank(c) < tfRank(st.trick[0].c) : tfRank(c) > tfRank(st.trick[0].c)) : [];
+  // przebijanie, only for the second card of a trick: following suit, it must be higher if it can; the third card is
+  // free, and in "no tricks" every card is
+  const tfMust = (st, same) => st.trick.length === 1 && st.game !== 'l' ? same.filter(c => tfRank(c) > tfRank(st.trick[0].c)) : [];
   function tfWinner(st, trick) {
     let best = trick[0];
     for (const t of trick.slice(1)) {
@@ -12587,7 +12587,7 @@
     else status += `<span>${st.seats[st.turn].dog ? '🐶 ' : ''}${st.seats[st.turn].name} is aan de beurt…</span>`;
     if (myTurn && st.phase === 'play' && st.trick.length) {
       const same = me.cards.filter(c => c[1] === st.trick[0].c[1]), n = tfMust(st, same).length;
-      if (n && n < same.length) status += st.game === 'l' ? ' <span>Je moet lager spelen.</span>' : ' <span>Je moet hoger spelen.</span>';
+      if (n && n < same.length) status += ' <span>Je moet hoger spelen.</span>';
       const tr = me.cards.filter(c => c[1] === st.trump).length;
       if (!same.length && tr && tr < me.cards.length) status += ' <span>Je moet troef spelen.</span>';
     }
