@@ -5927,7 +5927,7 @@ window.HELP = {
 ],
 [
 "👆",
-"Beken kleur als je kunt. Kan dat niet, dan mag alles. Troef wint van de rest."
+"Beken kleur als je kunt, en speel hoger als je een hogere kaart van die kleur hebt. Is er al getroefd? Dan hoeft hoger niet. Heb je de kleur niet, dan mag alles. Troef wint van de rest."
 ],
 [
 "🏆",
@@ -5985,7 +5985,7 @@ window.HELP = {
 ],
 [
 "👆",
-"Dokładaj do koloru, jeśli możesz. Jeśli nie, możesz zagrać cokolwiek. Atu bije resztę."
+"Dokładaj do koloru i przebijaj, jeśli masz wyższą kartę w tym kolorze. Ktoś już zagrał atu? Wtedy nie musisz przebijać. Nie masz koloru? Możesz zagrać cokolwiek. Atu bije resztę."
 ],
 [
 "🏆",
@@ -6043,7 +6043,7 @@ window.HELP = {
 ],
 [
 "👆",
-"Follow suit if you can. If you can't, play anything. Trumps beat the rest."
+"Follow suit if you can, and play higher if you have a higher card of that suit. Already trumped? Then you don't have to go higher. If you don't have the suit, play anything. Trumps beat the rest."
 ],
 [
 "🏆",
@@ -6101,7 +6101,7 @@ window.HELP = {
 ],
 [
 "👆",
-"Priznaj farbu, ak môžeš. Ak nie, môžeš zahrať čokoľvek. Tromf bije ostatné."
+"Priznaj farbu, ak môžeš, a zahraj vyššiu, ak máš vyššiu kartu tej farby. Už niekto zahral tromf? Potom vyššiu nemusíš. Ak farbu nemáš, môžeš zahrať čokoľvek. Tromf bije ostatné."
 ],
 [
 "🏆",
