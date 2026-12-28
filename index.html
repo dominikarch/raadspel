@@ -7203,16 +7203,9 @@
   const WV_HERO = { red: 'Vuurmeisje', blue: 'Waterjongen', green: 'Plantenheld', yellow: 'Bliksemkind', multi: 'Regenboogheld', grey: 'Spookheld' };
   const WV_VILLAIN = { red: 'Lavaschurk', blue: 'IJskoning', green: 'Gifslang', yellow: 'Donderrobot', multi: 'Superschurk' };
   const WV_ACT = { recruit: 'Werven', warp: 'Wisselwereld', snap: 'Knip!', spy: 'Spion', counter: 'Tegen!' };
-  // Evolutie has no pictures of its own yet: an emoji on the colour of the card stands in
-  const WV_EMOJI = { organ: '🦾', virus: '👾', med: '💉', overtime: '⏰', second: '💬', suit: '🥼', quarantine: '🚧' };
-  const WV_PAINT = { red: '#e8344e', green: '#2fb06c', blue: '#2f8de0', yellow: '#f5b800', grey: '#9aa0a6', treat: '#b05cff' };
-  const wvEmojiImg = c => {
-    const fill = c.color === 'multi' ? 'url(#g)' : WV_PAINT[c.color || 'treat'], e = WV_EMOJI[c.t || c.kind];
-    return 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><linearGradient id="g" x2="1" y2="1"><stop stop-color="#e8344e"/><stop offset=".35" stop-color="#f5b800"/><stop offset=".65" stop-color="#2fb06c"/><stop offset="1" stop-color="#2f8de0"/></linearGradient></defs><rect width="100" height="100" fill="#fff"/><circle cx="50" cy="50" r="46" fill="${fill}"/><circle cx="50" cy="50" r="34" fill="#fff" opacity=".8"/><text x="50" y="52" font-size="48" text-anchor="middle" dominant-baseline="central">${e}</text></svg>`);
-  };
   const wvImg = id => {
     const c = WV[id];
-    if (c.evo && !(c.kind === 'organ' && c.color !== 'grey')) return wvEmojiImg(c);
+    if (c.evo && c.kind !== 'treat' && !(c.kind === 'organ' && c.color !== 'grey')) return 'cards/e-' + c.kind + '-' + c.color + '.jpg';
     if (c.hero) return 'cards/h-' + (c.kind === 'treat' ? 't-' + c.t : c.kind === 'ally' ? 'ally' : (c.kind === 'organ' ? 'hero' : c.kind) + '-' + c.color) + '.jpg';
     return 'cards/' + (c.kind === 'treat' ? 't-' + c.t : (c.kind === 'med' ? 'med' : c.kind) + '-' + c.color) + '.jpg';
   };
