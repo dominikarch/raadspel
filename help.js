@@ -5915,7 +5915,7 @@ window.HELP = {
 ],
 [
 "👑",
-"Wie 8 moet halen kiest de troef, pakt de pot en legt 4 kaarten weg."
+"Wie 8 moet halen kiest de troef, legt 4 kaarten weg en pakt dan pas de pot."
 ],
 [
 "👆",
@@ -5965,7 +5965,7 @@ window.HELP = {
 ],
 [
 "👑",
-"Kto ma wziąć 8, wybiera atu, bierze pulę i odkłada 4 karty."
+"Kto ma wziąć 8, wybiera atu, odkłada 4 karty i dopiero potem bierze pulę."
 ],
 [
 "👆",
@@ -6015,7 +6015,7 @@ window.HELP = {
 ],
 [
 "👑",
-"Whoever must take 8 picks trumps, takes the kitty and puts away 4 cards."
+"Whoever must take 8 picks trumps, puts away 4 cards and only then takes the kitty."
 ],
 [
 "👆",
@@ -6065,7 +6065,7 @@ window.HELP = {
 ],
 [
 "👑",
-"Kto má získať 8, vyberie tromf, vezme kôpku a odloží 4 karty."
+"Kto má získať 8, vyberie tromf, odloží 4 karty a až potom vezme kôpku."
 ],
 [
 "👆",

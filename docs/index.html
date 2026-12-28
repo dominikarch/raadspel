@@ -912,13 +912,14 @@ window.LANG_TEXTS = [
   ["Jij ruilt een kaart met {0}", "Wymieniasz kartę z: {0}", "You swap a card with {0}"],
   ["{0} kiest troef: {1}", "{0} wybiera atu: {1}", "{0} picks trumps: {1}"],
   ["Jij kiest troef: {0}", "Wybierasz atu: {0}", "You pick trumps: {0}"],
-  ["{0} legt 4 kaarten weg", "{0} odkłada 4 karty", "{0} puts away 4 cards"],
-  ["Jij legt 4 kaarten weg", "Odkładasz 4 karty", "You put away 4 cards"],
+  ["{0} legt 4 kaarten weg en pakt de pot", "{0} odkłada 4 karty i bierze pulę", "{0} puts away 4 cards and takes the kitty"],
+  ["Jij legt 4 kaarten weg en pakt de pot", "Odkładasz 4 karty i bierzesz pulę", "You put away 4 cards and take the kitty"],
   ["{0} pakt 12 slagen of meer!", "{0} bierze 12 lew albo więcej!", "{0} takes 12 tricks or more!"],
   ["Jij pakt 12 slagen of meer!", "Bierzesz 12 lew albo więcej!", "You take 12 tricks or more!"],
   ["Je had te veel slagen: kies een kaart voor {0}. Je krijgt de hoogste kaart van die kleur terug.", "Miałaś/eś za dużo lew: wybierz kartę dla: {0}. Dostaniesz z powrotem najwyższą kartę w tym kolorze.", "You had too many tricks: pick a card for {0}. You get back the highest card of that suit."],
   ["Jij moet 8 slagen halen: kies de troef!", "Musisz wziąć 8 lew: wybierz atu!", "You must take 8 tricks: pick trumps!"],
-  ["De 4 kaarten van de pot zitten in je hand. Kies 4 kaarten om weg te leggen.", "4 karty z puli są w twojej ręce. Wybierz 4 karty do odłożenia.", "The 4 kitty cards are in your hand. Pick 4 cards to put away."],
+  ["Kies 4 kaarten om weg te leggen. Daarna krijg je de 4 kaarten van de pot.", "Wybierz 4 karty do odłożenia. Potem dostaniesz 4 karty z puli.", "Pick 4 cards to put away. Then you get the 4 kitty cards."],
+  ["Uit de pot kreeg je:", "Z puli masz:", "You got from the kitty:"],
   ["Jij hebt {0} van de {1} slagen.", "Masz {0} z {1} lew.", "You have {0} of {1} tricks."],
   ["Weg leggen ({0}/4)", "Odłóż ({0}/4)", "Put away ({0}/4)"],
   ["Ronde", "Rozdanie", "Round"],
@@ -2156,13 +2157,14 @@ window.LANG_SK = {
 "Jij ruilt een kaart met {0}": "Vymieňaš kartu s: {0}",
 "{0} kiest troef: {1}": "{0} vyberá tromf: {1}",
 "Jij kiest troef: {0}": "Vyberáš tromf: {0}",
-"{0} legt 4 kaarten weg": "{0} odkladá 4 karty",
-"Jij legt 4 kaarten weg": "Odkladáš 4 karty",
+"{0} legt 4 kaarten weg en pakt de pot": "{0} odkladá 4 karty a berie kôpku",
+"Jij legt 4 kaarten weg en pakt de pot": "Odkladáš 4 karty a berieš kôpku",
 "{0} pakt 12 slagen of meer!": "{0} získa 12 štychov alebo viac!",
 "Jij pakt 12 slagen of meer!": "Získaš 12 štychov alebo viac!",
 "Je had te veel slagen: kies een kaart voor {0}. Je krijgt de hoogste kaart van die kleur terug.": "Mal/a si priveľa štychov: vyber kartu pre: {0}. Dostaneš späť najvyššiu kartu tej farby.",
 "Jij moet 8 slagen halen: kies de troef!": "Musíš získať 8 štychov: vyber tromf!",
-"De 4 kaarten van de pot zitten in je hand. Kies 4 kaarten om weg te leggen.": "4 karty z kôpky máš v ruke. Vyber 4 karty na odloženie.",
+"Kies 4 kaarten om weg te leggen. Daarna krijg je de 4 kaarten van de pot.": "Vyber 4 karty na odloženie. Potom dostaneš 4 karty z kôpky.",
+"Uit de pot kreeg je:": "Z kôpky máš:",
 "Jij hebt {0} van de {1} slagen.": "Máš {0} z {1} štychov.",
 "Weg leggen ({0}/4)": "Odložiť ({0}/4)",
 "Ronde": "Kolo",
@@ -9585,7 +9587,7 @@ window.HELP = {
 ],
 [
 "👑",
-"Wie 8 moet halen kiest de troef, pakt de pot en legt 4 kaarten weg."
+"Wie 8 moet halen kiest de troef, legt 4 kaarten weg en pakt dan pas de pot."
 ],
 [
 "👆",
@@ -9635,7 +9637,7 @@ window.HELP = {
 ],
 [
 "👑",
-"Kto ma wziąć 8, wybiera atu, bierze pulę i odkłada 4 karty."
+"Kto ma wziąć 8, wybiera atu, odkłada 4 karty i dopiero potem bierze pulę."
 ],
 [
 "👆",
@@ -9685,7 +9687,7 @@ window.HELP = {
 ],
 [
 "👑",
-"Whoever must take 8 picks trumps, takes the kitty and puts away 4 cards."
+"Whoever must take 8 picks trumps, puts away 4 cards and only then takes the kitty."
 ],
 [
 "👆",
@@ -9735,7 +9737,7 @@ window.HELP = {
 ],
 [
 "👑",
-"Kto má získať 8, vyberie tromf, vezme kôpku a odloží 4 karty."
+"Kto má získať 8, vyberie tromf, odloží 4 karty a až potom vezme kôpku."
 ],
 [
 "👆",
@@ -12646,7 +12648,7 @@ window.CARD = (function () {
       <button class="level w2" id="goTogether">👫 Samen spelen<small>Met een vriend op een ander apparaat</small></button>
     </div>
     <button class="back" id="changeName" hidden>Ik ben iemand anders</button>
-    <p class="version" id="version">versie 28-12 18.13</p>
+    <p class="version" id="version">versie 28-12 18.39</p>
   </section>
 
   <!-- Naam -->
@@ -23918,7 +23920,8 @@ window.CARD = (function () {
 
   // ----- 🎯 3-5-8 (three players, 52 cards, 16 each, 4 in the kitty). Targets: the dealer 8 tricks, the next one 5, the
   // last one 3. Whoever was over their target last hand gives a card to whoever was under, and gets back that player's
-  // highest card of the same suit (one per trick). The 8-player picks trumps and swaps 4 cards with the kitty. Follow
+  // highest card of the same suit (one per trick). The 8-player picks trumps, puts 4 cards away and only then takes the
+  // 4 kitty cards. Follow
   // suit if you can. Per hand: + a point per trick over your target, − per trick under. 12 tricks or more wins at once.
   const TF_ORDER = '23456789TJQKA';
   const tf = { st: null, me: 0, setup: { hands: 6 }, sel: [], shownV: '' };
@@ -23958,7 +23961,7 @@ window.CARD = (function () {
       const over = st.seats.map((x, i) => ({ i, n: x.diff })).filter(o => o.n > 0), under = st.seats.map((x, i) => ({ i, n: -x.diff })).filter(o => o.n > 0);
       for (const o of over) for (const u of under) { const n = Math.min(o.n, u.n); if (n > 0) { st.swaps.push({ from: o.i, to: u.i, n }); o.n -= n; u.n -= n; } }
     }
-    st.trump = null; st.trick = []; st.lastTrick = null; st.trickNo = 0; st.over = null; st.result = null;
+    st.trump = null; st.got = null; st.trick = []; st.lastTrick = null; st.trickNo = 0; st.over = null; st.result = null;
     st.phase = st.swaps.length ? 'swap' : 'trump';
     st.turn = st.swaps.length ? st.swaps[0].from : st.dealer;
     st.log = ['{0} deelt en moet 8 slagen halen', st.dealer];
@@ -23987,15 +23990,15 @@ window.CARD = (function () {
   }
   function tfTrump(st, s) {
     st.trump = s; st.phase = 'kitty';
-    const D = st.seats[st.dealer]; D.cards = tfSort(D.cards.concat(st.kitty));
     st.log = ['{0} kiest troef: {1}', st.dealer, TS_SUIT[s]];
     st.v++;
   }
   function tfDiscard(st, cards) {
     const D = st.seats[st.dealer];
     for (const c of cards) D.cards.splice(D.cards.indexOf(c), 1);
+    st.got = tfSort(st.kitty); D.cards = tfSort(D.cards.concat(st.got));       // the kitty, not seen before the 4 went away
     st.kitty = cards; st.phase = 'play'; st.turn = (st.dealer + 1) % 3;
-    st.log = ['{0} legt 4 kaarten weg', st.dealer];
+    st.log = ['{0} legt 4 kaarten weg en pakt de pot', st.dealer];
     st.v++;
   }
   function tfLegal(st, hand) {
@@ -24095,9 +24098,11 @@ window.CARD = (function () {
     } else if (st.phase === 'done') status += st.runner === myId ? '' : `<span>Wachten op ${st.seats.find(x => x.id === st.runner)?.name || ''}…</span>`;
     else if (myTurn && st.phase === 'swap') status += `<span>${tfLine(['Je had te veel slagen: kies een kaart voor {0}. Je krijgt de hoogste kaart van die kleur terug.', st.swaps[0].to])}</span>`;
     else if (myTurn && st.phase === 'trump') status += '<span>Jij moet 8 slagen halen: kies de troef!</span>';
-    else if (myTurn && st.phase === 'kitty') status += `<span>De 4 kaarten van de pot zitten in je hand. Kies 4 kaarten om weg te leggen.</span>`;
+    else if (myTurn && st.phase === 'kitty') status += `<span>Kies 4 kaarten om weg te leggen. Daarna krijg je de 4 kaarten van de pot.</span>`;
     else if (myTurn) status += `<span>Jij bent aan de beurt!</span> <span>Jij hebt ${me.tricks} van de ${me.target} slagen.</span>`;
     else status += `<span>${st.seats[st.turn].dog ? '🐶 ' : ''}${st.seats[st.turn].name} is aan de beurt…</span>`;
+    if (st.phase === 'play' && st.got && st.dealer === tf.me && st.got.every(c => me.cards.includes(c)) && me.cards.length === 16)   // until the first card is played
+      status += `<br><span>Uit de pot kreeg je:</span> <b translate="no">${st.got.map(c => tfName(c) + TS_SUIT[c[1]]).join(' ')}</b>`;
     if (myTurn && st.phase === 'play' && helpTipsOn()) {
       const need = me.target - me.tricks;
       status += `<span class="tip">${need > 0 ? `💡 Je hebt nog ${need} ${need > 1 ? 'slagen' : 'slag'} nodig: speel hoge kaarten en troef.` : '💡 Je doel is gehaald! Extra slagen zijn ook goed: elke slag erbij is een punt.'}</span>`;
