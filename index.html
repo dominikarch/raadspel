@@ -12391,7 +12391,7 @@
   // suit, whoever won points last round may first give cards (not trumps) to whoever lost points, one per point, and gets
   // back that player's highest card of the suit, or their own card if there is nothing higher. Then the caller takes the
   // pot (everyone sees it), puts 4 cards away and leads. Follow suit if you can, with a higher card if you
-  // have one (Dominik's family rule). + a point per trick over your target,
+  // have one; without the suit you must play a trump (both Dominik's family rules). + a point per trick over your target,
   // − per trick under; the other way round in "no tricks".
   const TF_ORDER = '23456789TJQKA';
   const tf = { st: null, me: 0, setup: { hands: 18 }, sel: [], shownV: '' };
@@ -12478,7 +12478,7 @@
   function tfLegal(st, hand) {
     if (!st.trick.length) return hand.slice();
     const same = hand.filter(c => c[1] === st.trick[0].c[1]);
-    if (!same.length) return hand.slice();
+    if (!same.length) { const tr = hand.filter(c => c[1] === st.trump); return tr.length ? tr : hand.slice(); }   // no card of the suit: trump if you have one
     const up = tfHigher(st, same);
     return up.length ? up : same;
   }
@@ -12585,6 +12585,8 @@
     if (myTurn && st.phase === 'play' && st.trick.length) {
       const same = me.cards.filter(c => c[1] === st.trick[0].c[1]), n = tfHigher(st, same).length;
       if (n && n < same.length) status += ' <span>Je moet hoger spelen.</span>';
+      const tr = me.cards.filter(c => c[1] === st.trump).length;
+      if (!same.length && tr && tr < me.cards.length) status += ' <span>Je moet troef spelen.</span>';
     }
     if (myTurn && st.phase === 'play' && helpTipsOn()) {
       const need = me.target - me.tricks;

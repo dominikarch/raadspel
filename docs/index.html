@@ -920,6 +920,7 @@ window.LANG_TEXTS = [
   ["Geen troef", "Bez atu", "No trumps"],
   ["Geen slagen", "Bez lew", "No tricks"],
   ["De pot", "Pula", "The kitty"],
+  ["Je moet troef spelen.", "Musisz zagrać atu.", "You must play a trump."],
   ["Je moet hoger spelen.", "Musisz przebić.", "You must play higher."],
   ["jou", "tobą", "you"],
   ["Niet ruilen", "Bez wymiany", "Don't swap"],
@@ -2182,6 +2183,7 @@ window.LANG_SK = {
 "Geen troef": "Bez tromfu",
 "Geen slagen": "Bez štychov",
 "De pot": "Kôpka",
+"Je moet troef spelen.": "Musíš zahrať tromf.",
 "Je moet hoger spelen.": "Musíš zahrať vyššiu kartu.",
 "jou": "tebou",
 "Niet ruilen": "Bez výmeny",
@@ -9633,7 +9635,7 @@ window.HELP = {
 ],
 [
 "👆",
-"Beken kleur als je kunt, en speel hoger als je een hogere kaart van die kleur hebt. Is er al getroefd? Dan hoeft hoger niet. Heb je de kleur niet, dan mag alles. Troef wint van de rest."
+"Beken kleur als je kunt, en speel hoger als je een hogere kaart van die kleur hebt. Is er al getroefd? Dan hoeft hoger niet. Heb je de kleur niet, dan moet je troef spelen. Heb je ook geen troef, dan mag alles. Troef wint van de rest."
 ],
 [
 "🏆",
@@ -9651,7 +9653,7 @@ window.HELP = {
 ],
 [
 "🗑️",
-"Leg korte kleuren weg: zonder die kleur mag je troef spelen."
+"Leg korte kleuren weg: zonder die kleur speel je troef."
 ],
 [
 "🎯",
@@ -9691,7 +9693,7 @@ window.HELP = {
 ],
 [
 "👆",
-"Dokładaj do koloru i przebijaj, jeśli masz wyższą kartę w tym kolorze. Ktoś już zagrał atu? Wtedy nie musisz przebijać. Nie masz koloru? Możesz zagrać cokolwiek. Atu bije resztę."
+"Dokładaj do koloru i przebijaj, jeśli masz wyższą kartę w tym kolorze. Ktoś już zagrał atu? Wtedy nie musisz przebijać. Nie masz koloru? Musisz zagrać atu. Nie masz też atu? Możesz zagrać cokolwiek. Atu bije resztę."
 ],
 [
 "🏆",
@@ -9709,7 +9711,7 @@ window.HELP = {
 ],
 [
 "🗑️",
-"Odkładaj krótkie kolory: bez tego koloru możesz grać atu."
+"Odkładaj krótkie kolory: bez tego koloru grasz atu."
 ],
 [
 "🎯",
@@ -9749,7 +9751,7 @@ window.HELP = {
 ],
 [
 "👆",
-"Follow suit if you can, and play higher if you have a higher card of that suit. Already trumped? Then you don't have to go higher. If you don't have the suit, play anything. Trumps beat the rest."
+"Follow suit if you can, and play higher if you have a higher card of that suit. Already trumped? Then you don't have to go higher. If you don't have the suit, you must play a trump. No trump either? Play anything. Trumps beat the rest."
 ],
 [
 "🏆",
@@ -9767,7 +9769,7 @@ window.HELP = {
 ],
 [
 "🗑️",
-"Put away short suits: without that suit you may play trumps."
+"Put away short suits: without that suit you play trumps."
 ],
 [
 "🎯",
@@ -9807,7 +9809,7 @@ window.HELP = {
 ],
 [
 "👆",
-"Priznaj farbu, ak môžeš, a zahraj vyššiu, ak máš vyššiu kartu tej farby. Už niekto zahral tromf? Potom vyššiu nemusíš. Ak farbu nemáš, môžeš zahrať čokoľvek. Tromf bije ostatné."
+"Priznaj farbu, ak môžeš, a zahraj vyššiu, ak máš vyššiu kartu tej farby. Už niekto zahral tromf? Potom vyššiu nemusíš. Ak farbu nemáš, musíš zahrať tromf. Nemáš ani tromf? Môžeš zahrať čokoľvek. Tromf bije ostatné."
 ],
 [
 "🏆",
@@ -9825,7 +9827,7 @@ window.HELP = {
 ],
 [
 "🗑️",
-"Odkladaj krátke farby: bez tej farby môžeš hrať tromf."
+"Odkladaj krátke farby: bez tej farby hráš tromf."
 ],
 [
 "🎯",
@@ -12715,7 +12717,7 @@ window.CARD = (function () {
       <button class="level w2" id="goTogether">👫 Samen spelen<small>Met een vriend op een ander apparaat</small></button>
     </div>
     <button class="back" id="changeName" hidden>Ik ben iemand anders</button>
-    <p class="version" id="version">versie 28-12 18.52</p>
+    <p class="version" id="version">versie 28-12 18.55</p>
   </section>
 
   <!-- Naam -->
@@ -23991,7 +23993,7 @@ window.CARD = (function () {
   // suit, whoever won points last round may first give cards (not trumps) to whoever lost points, one per point, and gets
   // back that player's highest card of the suit, or their own card if there is nothing higher. Then the caller takes the
   // pot (everyone sees it), puts 4 cards away and leads. Follow suit if you can, with a higher card if you
-  // have one (Dominik's family rule). + a point per trick over your target,
+  // have one; without the suit you must play a trump (both Dominik's family rules). + a point per trick over your target,
   // − per trick under; the other way round in "no tricks".
   const TF_ORDER = '23456789TJQKA';
   const tf = { st: null, me: 0, setup: { hands: 18 }, sel: [], shownV: '' };
@@ -24078,7 +24080,7 @@ window.CARD = (function () {
   function tfLegal(st, hand) {
     if (!st.trick.length) return hand.slice();
     const same = hand.filter(c => c[1] === st.trick[0].c[1]);
-    if (!same.length) return hand.slice();
+    if (!same.length) { const tr = hand.filter(c => c[1] === st.trump); return tr.length ? tr : hand.slice(); }   // no card of the suit: trump if you have one
     const up = tfHigher(st, same);
     return up.length ? up : same;
   }
@@ -24185,6 +24187,8 @@ window.CARD = (function () {
     if (myTurn && st.phase === 'play' && st.trick.length) {
       const same = me.cards.filter(c => c[1] === st.trick[0].c[1]), n = tfHigher(st, same).length;
       if (n && n < same.length) status += ' <span>Je moet hoger spelen.</span>';
+      const tr = me.cards.filter(c => c[1] === st.trump).length;
+      if (!same.length && tr && tr < me.cards.length) status += ' <span>Je moet troef spelen.</span>';
     }
     if (myTurn && st.phase === 'play' && helpTipsOn()) {
       const need = me.target - me.tricks;
